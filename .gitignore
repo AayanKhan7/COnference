@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Production build & caches
+dist/
+.vite/
+*.tsbuildinfo
+
+# Environment & logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# Editor & OS metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
