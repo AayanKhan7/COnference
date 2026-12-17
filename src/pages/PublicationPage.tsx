@@ -1,66 +1,73 @@
-import { BookCheck, FileCheck2, ShieldAlert } from 'lucide-react';
+import { BookCheck, Building, FileCheck2, Info, ShieldAlert } from 'lucide-react';
 import { conferenceConfig } from '../config/conference';
 import { PageHeader } from '../components/PageHeader';
 import { PageMeta } from '../components/PageMeta';
 
 export function PublicationPage() {
-  const { association } = conferenceConfig;
+  const { proposedAssociations } = conferenceConfig;
 
   return (
     <>
       <PageMeta
-        title="Publication & Indexing"
-        description="Conference proceedings standards, IEEE Pune Section association, peer-review ethics, and indexing status for TECHTONIC 2027."
+        title="Publication & Proposed Associations"
+        description="Proposed university and publisher associations, peer-review policy, and publication confirmation status for ImCReTE 2027."
       />
       <PageHeader
         eyebrow="Scholarly Dissemination"
-        title="Publication & Indexing"
-        subtitle="Publication eligibility, editorial review policies, and official proceedings partner confirmation status."
+        title="Publication & Proposed Associations"
+        subtitle="Proposed international university and publishing associations, editorial ethics, and confirmation status for ImCReTE 2027."
         breadcrumbs={[
           { label: 'Program' },
-          { label: 'Publication & Indexing' },
+          { label: 'Publication & Associations' },
         ]}
       />
 
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-        <section className="bg-secondary bg-engineering-grid-dark text-white rounded-lg p-6 sm:p-8 lg:p-10 space-y-4">
-          {association.enabled && (
-            <div className="inline-flex items-center bg-white rounded-md px-3 py-1.5">
-              <img
-                src="/images/ieee-pune-section.png"
-                alt="IEEE Pune Section"
-                className="h-6 w-auto object-contain"
-              />
-            </div>
-          )}
+        {/* Proposed Associations Section — Clearly marked Proposed */}
+        <section className="space-y-5">
+          <div className="bg-surface border border-border rounded-lg p-5 flex items-start gap-3 text-sm text-text-muted">
+            <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+            <p>
+              Per the official college notice dated <strong>{conferenceConfig.noticeDate}</strong>,
+              the academic and publishing associations listed below are currently{' '}
+              <strong>proposed</strong>. Final proceedings publication and indexing database
+              confirmations will be published here once formal agreements are executed.
+            </p>
+          </div>
 
-          <div className="space-y-2 max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-              {association.enabled
-                ? `${association.label} ${association.partnerName}`
-                : 'Proceedings Partner Status'}
-            </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
-              Proceedings &amp; Indexing Partner Confirmation
-            </h2>
-            <p className="text-sm sm:text-base text-white/80 leading-relaxed">
-              Organized in association with <strong>{association.partnerName}</strong> (supported by{' '}
-              {association.studentBranchName}). All accepted and presented manuscripts will be
-              considered for proceedings publication subject to technical quality, plagiarism
-              screening, and scoping approval.
-            </p>
-            <p className="text-xs sm:text-sm font-medium text-white/75 pt-1">
-              Conference Record Number:{' '}
-              <span className="text-white font-semibold">
-                {association.conferenceRecordNumber ?? 'To be announced'}
-              </span>{' '}
-              &bull; Final indexing database inclusions will be published only upon written
-              confirmation.
-            </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {proposedAssociations.map((assoc) => (
+              <article
+                key={assoc.id}
+                className="bg-white border border-border border-l-4 border-l-secondary rounded-lg p-6 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-text-subtle">
+                    {assoc.role}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded bg-primary-tint border border-primary/20 text-[11px] font-bold uppercase tracking-wider text-primary">
+                    {assoc.status}
+                  </span>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 rounded-md bg-surface border border-border text-secondary flex items-center justify-center shrink-0">
+                    <Building className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h2 className="font-display text-lg sm:text-xl font-bold text-secondary">
+                      {assoc.name}
+                    </h2>
+                    <p className="text-sm text-text-muted mt-0.5">{assoc.locationOrScope}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Peer-Review & Publication Standards */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="border border-border rounded-lg p-6 bg-white space-y-2.5">
             <FileCheck2 className="w-5 h-5 text-primary" aria-hidden="true" />
             <h3 className="font-display text-base font-bold text-secondary">
@@ -68,19 +75,19 @@ export function PublicationPage() {
             </h3>
             <p className="text-sm text-text-muted leading-relaxed">
               Only original, peer-reviewed papers meeting formatting compliance, similarity
-              thresholds, full author registration, and conference presentation requirements qualify
-              for proceedings inclusion.
+              thresholds, full author registration, and conference presentation (online or offline)
+              will qualify for proceedings consideration.
             </p>
           </div>
 
           <div className="border border-border rounded-lg p-6 bg-white space-y-2.5">
             <BookCheck className="w-5 h-5 text-primary" aria-hidden="true" />
             <h3 className="font-display text-base font-bold text-secondary">
-              Review &amp; Acceptance Policy
+              Editorial Review Standards
             </h3>
             <p className="text-sm text-text-muted leading-relaxed">
-              Submissions are evaluated by domain experts on originality, technical methodology,
-              experimental rigor, and relevance to TECHTONIC 2027 research tracks.
+              All manuscripts undergo independent evaluation on technical rigor, originality,
+              clarity, and multidisciplinary relevance prior to acceptance decisions.
             </p>
           </div>
 
@@ -91,10 +98,10 @@ export function PublicationPage() {
             </h3>
             <p className="text-sm text-text-muted leading-relaxed">
               Plagiarism, self-plagiarism, simultaneous submissions, or fabricated results are
-              strictly prohibited and lead to immediate rejection.
+              strictly prohibited and lead to immediate desk rejection.
             </p>
           </div>
-        </div>
+        </section>
       </div>
     </>
   );

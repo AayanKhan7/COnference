@@ -37,12 +37,12 @@ export function SchedulePage() {
     <>
       <PageMeta
         title="Conference Schedule"
-        description="Day-wise technical schedule, keynote lectures, and track presentation framework for TECHTONIC 2027."
+        description="Day-wise technical schedule framework for ImCReTE 2027 (2nd & 3rd April 2027, Hybrid Mode) at TAE Pune."
       />
       <PageHeader
-        eyebrow="Program Structure"
+        eyebrow="2nd & 3rd April 2027 • Hybrid Mode"
         title="Conference Schedule"
-        subtitle="Day-wise sessions covering inaugural ceremonies, keynotes, parallel technical tracks, panels, and closing awards."
+        subtitle="Tentative two-day hybrid program outline for Friday, 2nd April and Saturday, 3rd April 2027."
         breadcrumbs={[
           { label: 'Program' },
           { label: 'Conference Schedule' },

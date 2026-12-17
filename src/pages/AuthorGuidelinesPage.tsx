@@ -8,7 +8,7 @@ export function AuthorGuidelinesPage() {
     <>
       <PageMeta
         title="Author Guidelines"
-        description="Manuscript preparation guidelines, formatting standards, similarity policy, and camera-ready submission workflow for TECHTONIC 2027."
+        description="Manuscript preparation guidelines, formatting standards, similarity policy, and camera-ready submission workflow for ImCReTE 2027."
       />
       <PageHeader
         eyebrow="For Prospective Authors"
@@ -31,7 +31,7 @@ export function AuthorGuidelinesPage() {
               <ul className="space-y-2.5 text-sm text-text-muted">
                 {[
                   'Manuscripts must be written in clear, grammatically accurate academic English.',
-                  'Papers must strictly adhere to the official two-column TECHTONIC 2027 template (DOCX / LaTeX) hosted on the Downloads page once finalized.',
+                  'Papers must strictly adhere to the official ImCReTE 2027 manuscript template (DOCX / LaTeX) hosted on the Downloads page once finalized.',
                   'All figures, tables, charts, and mathematical formulas must be sharp, sequentially numbered, and referenced inside the main text.',
                   'References must be formatted consistently and cite verified primary scholarly literature.',
                 ].map((item) => (

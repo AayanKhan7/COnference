@@ -11,12 +11,12 @@ export function PaperSubmissionPage() {
     <>
       <PageMeta
         title="Paper Submission"
-        description="Paper submission workflow, portal availability, and author checklist for TECHTONIC 2027 at TAE Pune."
+        description="Paper submission workflow, portal availability, and author checklist for ImCReTE 2027 at TAE Pune."
       />
       <PageHeader
         eyebrow="Manuscript Portal"
         title="Paper Submission"
-        subtitle="Submission workflow, platform readiness, and author pre-submission checklist for TECHTONIC 2027."
+        subtitle="Submission workflow, platform readiness, and author pre-submission checklist for ImCReTE 2027."
         breadcrumbs={[
           { label: 'Authors' },
           { label: 'Paper Submission' },
@@ -84,8 +84,8 @@ export function PaperSubmissionPage() {
             {[
               {
                 step: '01',
-                title: 'Identify Track',
-                text: 'Match your paper to one of the twelve proposed TECHTONIC 2027 domains.',
+                title: 'Identify Domain',
+                text: 'Match your manuscript to ImCReTE 2027 multidisciplinary engineering domains.',
               },
               {
                 step: '02',

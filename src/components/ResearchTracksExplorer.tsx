@@ -121,8 +121,8 @@ export function ResearchTracksExplorer({
         <div className="inline-flex items-start sm:items-center gap-2 text-xs text-text-muted bg-surface border border-border rounded-md px-3.5 py-2">
           <Info className="w-4 h-4 text-primary shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
           <span>
-            Proposed domains for TECHTONIC 2027 (subject to final confirmation by the Technical
-            Program Committee). Showing {filteredTracks.length} of {tracks.length} tracks.
+            Indicative multidisciplinary domains (official ImCReTE 2027 conference tracks will be
+            announced once ratified). Showing {filteredTracks.length} of {tracks.length} domains.
           </span>
         </div>
 

@@ -40,6 +40,7 @@ export function PageMeta({ title, description, includeEventSchema = false }: Pag
         startDate: conferenceConfig.dates.startDateISO,
         endDate: conferenceConfig.dates.endDateISO ?? conferenceConfig.dates.startDateISO,
         eventStatus: 'https://schema.org/EventScheduled',
+        eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
         location: {
           '@type': 'Place',
           name: conferenceConfig.venue.institutionName,

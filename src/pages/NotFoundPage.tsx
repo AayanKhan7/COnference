@@ -7,7 +7,7 @@ export function NotFoundPage() {
     <>
       <PageMeta
         title="Page Not Found"
-        description="The requested page on the TECHTONIC 2027 conference portal could not be found."
+        description="The requested page on the ImCReTE 2027 conference portal could not be found."
       />
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
         <div className="max-w-md mx-auto space-y-5">
@@ -18,8 +18,8 @@ export function NotFoundPage() {
             Page Not Found
           </h1>
           <p className="text-sm sm:text-base text-text-muted leading-relaxed">
-            The conference page you requested is not available. Return to the TECHTONIC 2027
-            homepage to view Call for Papers, Research Tracks, and Important Dates.
+            The conference page you requested is not available. Return to the ImCReTE 2027
+            homepage to view Call for Papers, Committees, and Important Dates.
           </p>
           <Link
             to="/"

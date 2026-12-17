@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
+  Building2,
   Calendar,
   CheckCircle2,
   Compass,
@@ -12,10 +13,12 @@ import {
   MapPin,
   Mic2,
   ShieldCheck,
+  UserCheck,
   Users,
 } from 'lucide-react';
 import {
   conferenceConfig,
+  conferenceLeadership,
   importantDates,
   keynoteSpeakers,
   researchTracks,
@@ -24,73 +27,52 @@ import { AnnouncementsBar } from '../components/AnnouncementsBar';
 import { CountdownStrip } from '../components/CountdownStrip';
 import { ImportantDatesTimeline } from '../components/ImportantDatesTimeline';
 import { PageMeta } from '../components/PageMeta';
-import { TechtonicLogo } from '../components/TechtonicLogo';
 import { TrackIcon } from '../components/TrackIcon';
 
 export function HomePage() {
   const [brochureNotice, setBrochureNotice] = useState(false);
 
-  const { venue, institution, association, brochure, submissionPortal } = conferenceConfig;
+  const { venue, institution, brochure, submissionPortal, proposedAssociations, organizers } =
+    conferenceConfig;
   const previewTracks = researchTracks.slice(0, 6);
+  const leaders = conferenceLeadership[0]?.members ?? [];
 
   return (
     <>
       <PageMeta
         title="Home"
-        description={`${conferenceConfig.shortName} — ${conferenceConfig.fullTitle}, hosted by Trinity Academy of Engineering, Pune.`}
+        description={`${conferenceConfig.shortName} — ${conferenceConfig.fullTitle} (${conferenceConfig.dates.displayText}, ${conferenceConfig.participationMode.displayText}) hosted by ${venue.institutionName}.`}
         includeEventSchema
       />
 
-      {/* 1. ORIGINAL EDITORIAL HERO — TAE Institutional Identity */}
+      {/* 1. HERO SECTION — Typographic ImCReTE 2027 Identity + TAE Institutional Framing */}
       <section className="relative bg-white bg-engineering-grid border-b border-border overflow-x-clip">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-18">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Masthead */}
+            {/* Left Typographic Masthead */}
             <div className="lg:col-span-7 min-w-0 space-y-5">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center px-2.5 py-1 rounded bg-primary-tint border border-primary/20 text-[11px] font-bold uppercase tracking-wider text-primary">
                   {conferenceConfig.edition}
                 </span>
-                {association.enabled && (
-                  <a
-                    href={association.partnerUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-white border border-[#00629B]/25 hover:border-[#00629B]/50 transition-colors"
-                  >
-                    <img
-                      src="/images/ieee-logo.svg"
-                      alt="IEEE"
-                      className="h-3.5 w-auto object-contain"
-                    />
-                    <span className="text-[11px] font-semibold text-[#005587]">
-                      {association.label} {association.partnerName}
-                    </span>
-                  </a>
-                )}
+                <span className="inline-flex items-center px-2.5 py-1 rounded bg-surface border border-border text-[11px] font-semibold text-secondary">
+                  {conferenceConfig.dates.displayText} &bull; {conferenceConfig.participationMode.displayText}
+                </span>
               </div>
 
-              <p className="text-xs sm:text-sm font-medium text-text-subtle">
-                Hosted by <span className="text-secondary font-semibold">{venue.institutionName}</span>{' '}
-                &bull; {venue.trustName}
-              </p>
-
               <div className="space-y-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="shrink-0 hidden sm:block">
-                    <TechtonicLogo size="lg" showWordmark={false} />
-                  </div>
-                  <div className="shrink-0 sm:hidden">
-                    <TechtonicLogo size="sm" showWordmark={false} />
-                  </div>
-                  <h1 className="font-display text-[30px] sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.025em] text-secondary leading-[1.05]">
-                    TECHTONIC <span className="text-primary">2027</span>
-                  </h1>
-                </div>
+                <p className="text-xs sm:text-sm font-medium text-text-subtle">
+                  Jointly organized by <span className="text-secondary font-semibold">{organizers}</span>
+                </p>
+
+                {/* Pure Typographic Wordmark — No Invented Conference Logo */}
+                <h1 className="font-display text-[36px] sm:text-5xl lg:text-[58px] font-extrabold tracking-[-0.03em] text-secondary leading-[1.03]">
+                  ImCReTE <span className="text-primary">2027</span>
+                </h1>
 
                 <div className="flex items-center gap-2.5 pt-0.5" aria-hidden="true">
-                  <span className="w-8 h-[2px] bg-primary" />
-                  <span className="w-3 h-[2px] bg-accent" />
+                  <span className="w-10 h-[2px] bg-primary" />
+                  <span className="w-4 h-[2px] bg-accent" />
                 </div>
 
                 <p className="font-display text-lg sm:text-xl lg:text-[23px] font-semibold text-text leading-snug max-w-2xl">
@@ -103,9 +85,9 @@ export function HomePage() {
                   </p>
                 ) : (
                   <p className="text-sm sm:text-base text-text-muted leading-relaxed max-w-xl">
-                    An international scholarly platform uniting academicians, doctoral researchers,
-                    and engineering practitioners across intelligent computing and core engineering
-                    disciplines.
+                    Convening international researchers, faculty, and industry practitioners for
+                    the fourth edition at Trinity Academy of Engineering, Pune in Hybrid Mode
+                    (online and offline participation).
                   </p>
                 )}
               </div>
@@ -140,11 +122,11 @@ export function HomePage() {
                 </button>
 
                 <Link
-                  to="/tracks"
+                  to="/organizing-committee"
                   className="inline-flex items-center justify-center sm:justify-start gap-1.5 px-2 py-2 text-sm font-semibold text-secondary hover:text-primary transition-colors"
                 >
-                  <Compass className="w-4 h-4" aria-hidden="true" />
-                  <span>Explore Conference Tracks</span>
+                  <Users className="w-4 h-4" aria-hidden="true" />
+                  <span>Leadership &amp; Committee</span>
                 </Link>
               </div>
 
@@ -157,9 +139,29 @@ export function HomePage() {
                   <span>{brochure.unavailableReason}</span>
                 </div>
               )}
+
+              {/* Proposed Associations Strip */}
+              <div className="pt-2 border-t border-border/80 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-text-muted">
+                <span className="font-semibold uppercase tracking-wider text-secondary">
+                  Proposed Associations:
+                </span>
+                {proposedAssociations.map((assoc) => (
+                  <span
+                    key={assoc.id}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-surface border border-border text-xs font-medium text-secondary"
+                  >
+                    <span>
+                      {assoc.name}, {assoc.locationOrScope}
+                    </span>
+                    <span className="text-[10px] font-semibold text-primary uppercase">
+                      (Proposed)
+                    </span>
+                  </span>
+                ))}
+              </div>
             </div>
 
-            {/* Right Framed Campus & Accreditations Showcase */}
+            {/* Right Framed Campus & Institutional Recognition Card */}
             <div className="lg:col-span-5 min-w-0">
               <div className="border border-border rounded-lg overflow-hidden bg-white shadow-xs">
                 <div className="h-1 bg-gradient-to-r from-primary via-secondary to-accent" />
@@ -179,28 +181,13 @@ export function HomePage() {
                 <div className="px-4 py-3 bg-surface border-t border-border flex flex-wrap items-center justify-between gap-3">
                   <div className="min-w-0">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-text-subtle">
-                      Recognition &amp; Association
+                      Host Recognition
                     </p>
                     <p className="text-xs font-semibold text-secondary mt-0.5">
-                      {institution.naacGrade} &bull; DTE: {institution.dteCode}
+                      {institution.naacGrade} &bull; SPPU &bull; DTE: {institution.dteCode}
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                    {association.enabled && (
-                      <a
-                        href={association.partnerUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title={association.partnerName}
-                        className="bg-white border border-border rounded px-1.5 py-1"
-                      >
-                        <img
-                          src="/images/ieee-pune-section.png"
-                          alt="IEEE Pune Section"
-                          className="h-5 sm:h-6 w-auto object-contain"
-                        />
-                      </a>
-                    )}
                     <img
                       src="/images/naac-logo.png"
                       alt="NAAC A+ Accredited"
@@ -224,13 +211,13 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. COMPACT EVENT & CONDITIONAL COUNTDOWN STRIP */}
+      {/* 2. EVENT INFO & LIVE IST COUNTDOWN TO 2ND APRIL 2027 */}
       <CountdownStrip />
 
       {/* 3. ANNOUNCEMENTS BAR */}
       <AnnouncementsBar />
 
-      {/* 4. ABOUT PREVIEW */}
+      {/* 4. ABOUT & ORGANIZERS PREVIEW */}
       <section className="py-12 sm:py-16 bg-white border-b border-border">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -238,17 +225,19 @@ export function HomePage() {
               <div className="flex items-center gap-2">
                 <span className="w-6 h-[2px] bg-primary" aria-hidden="true" />
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-                  About the Conference
+                  4th Edition &bull; Host &amp; Organizers
                 </p>
               </div>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-secondary tracking-tight">
-                Bridging Engineering Rigor &amp; Cognitive Innovation
+                Multidisciplinary Research, Technology &amp; Engineering
               </h2>
               <p className="text-sm sm:text-base text-text-muted leading-relaxed">
-                TECHTONIC 2027 is organized by {venue.institutionName} ({venue.trustName}), Pune.
-                It convenes researchers, academicians, and industry leaders to advance peer-reviewed
-                engineering methodologies across intelligent software, electronics, robotics, and
-                resilient physical infrastructure.
+                ImCReTE 2027 is jointly organized by the{' '}
+                <strong>Department of Computer Engineering</strong> and the{' '}
+                <strong>Research &amp; Development (R&amp;D) Cell</strong> at{' '}
+                {venue.institutionName} ({venue.trustName}). Scheduled for{' '}
+                <strong>2nd &amp; 3rd April 2027</strong> in <strong>Hybrid Mode</strong>, the
+                conference supports both on-campus and virtual participation.
               </p>
 
               <div className="flex flex-wrap gap-3 pt-1">
@@ -256,13 +245,14 @@ export function HomePage() {
                   to="/about-conference"
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-secondary hover:bg-secondary-light text-white text-xs sm:text-sm font-semibold transition-colors"
                 >
-                  <span>About Conference</span>
+                  <span>About ImCReTE 2027</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
                 <Link
                   to="/about-tae"
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md border border-border bg-white hover:bg-surface text-secondary text-xs sm:text-sm font-semibold transition-colors"
                 >
+                  <Building2 className="w-4 h-4 text-primary" aria-hidden="true" />
                   <span>About TAE &amp; KJEI</span>
                 </Link>
               </div>
@@ -290,10 +280,64 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. CALL FOR PAPERS & AUTHOR WORKFLOW PREVIEW */}
+      {/* 5. CONFERENCE LEADERSHIP PREVIEW (From Official Notice) */}
       <section className="py-12 sm:py-16 bg-surface border-b border-border">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2 mb-1.5">
+                <span className="w-6 h-[2px] bg-primary" aria-hidden="true" />
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+                  Official Appointments
+                </p>
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-secondary tracking-tight">
+                Conference Leadership
+              </h2>
+              <p className="text-sm text-text-muted mt-1">
+                Convener, Coordinator, and Co-Conveners appointed per official notice dated{' '}
+                {conferenceConfig.noticeDate}.
+              </p>
+            </div>
+            <Link
+              to="/organizing-committee"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dark shrink-0"
+            >
+              <span>Full Department-Wise Committee</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {leaders.map((leader) => (
+              <article
+                key={leader.id}
+                className="bg-white border border-border rounded-lg p-5 flex items-start gap-3.5"
+              >
+                <div className="w-10 h-10 rounded-md bg-primary-tint text-primary flex items-center justify-center shrink-0">
+                  <UserCheck className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-primary">
+                    {leader.designation}
+                  </span>
+                  <h3 className="font-display text-base font-bold text-secondary leading-snug mt-0.5 break-words">
+                    {leader.name}
+                  </h3>
+                  {leader.department && (
+                    <p className="text-xs text-text-muted mt-1">{leader.department}</p>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. CALL FOR PAPERS PREVIEW */}
+      <section className="py-12 sm:py-16 bg-white border-b border-border">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white border border-border rounded-lg p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="bg-surface border border-border rounded-lg p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 min-w-0 space-y-4">
               <div className="flex items-center gap-2">
                 <span className="w-6 h-[2px] bg-primary" aria-hidden="true" />
@@ -302,18 +346,19 @@ export function HomePage() {
                 </p>
               </div>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-secondary tracking-tight">
-                Invitation for Original Research Contributions
+                Invitation for Multidisciplinary Research Submissions
               </h2>
               <p className="text-sm sm:text-base text-text-muted leading-relaxed">
-                Authors are invited to prepare original, unpublished manuscripts across our twelve
-                interdisciplinary tracks. Submissions undergo similarity screening and peer review.
+                Researchers, faculty, doctoral scholars, and engineers are invited to prepare
+                original, unpublished manuscripts for ImCReTE 2027. Official theme, track
+                confirmations, and submission deadlines will be announced shortly.
               </p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-text-muted pt-1">
                 {[
-                  'Full papers, case studies & reviews',
-                  'Strict plagiarism & ethics compliance',
-                  'Structured peer-review workflow',
-                  'Dedicated author templates & checklists',
+                  'Original, unpublished research papers',
+                  'Hybrid presentation (online & offline)',
+                  'Peer-reviewed evaluation & ethics check',
+                  'Proposed Springer / ASME & Langbustech Univ. association',
                 ].map((pt) => (
                   <li key={pt} className="flex items-start gap-2">
                     <CheckCircle2
@@ -326,21 +371,23 @@ export function HomePage() {
               </ul>
             </div>
 
-            <div className="lg:col-span-5 min-w-0 bg-surface border border-border rounded-lg p-5 space-y-4">
+            <div className="lg:col-span-5 min-w-0 bg-white border border-border rounded-lg p-5 space-y-4">
               <div className="space-y-2.5 text-xs">
                 <div className="flex items-center justify-between border-b border-border pb-2">
-                  <span className="text-text-subtle font-medium">Submission Portal</span>
+                  <span className="text-text-subtle font-medium">Conference Dates</span>
                   <span className="font-semibold text-secondary">
-                    {submissionPortal.available ? 'Open' : 'Opening Soon (TBA)'}
+                    {conferenceConfig.dates.displayText}
                   </span>
                 </div>
                 <div className="flex items-center justify-between border-b border-border pb-2">
                   <span className="text-text-subtle font-medium">Submission Deadline</span>
-                  <span className="font-semibold text-secondary">To be announced</span>
+                  <span className="font-semibold text-primary">To be announced</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-text-subtle font-medium">Proceedings &amp; Indexing</span>
-                  <span className="font-semibold text-secondary">To be announced</span>
+                  <span className="text-text-subtle font-medium">Submission Portal</span>
+                  <span className="font-semibold text-secondary">
+                    {submissionPortal.available ? 'Open' : 'To be announced'}
+                  </span>
                 </div>
               </div>
 
@@ -364,31 +411,31 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 6. RESEARCH TRACKS PREVIEW */}
-      <section className="py-12 sm:py-16 bg-white border-b border-border">
+      {/* 7. MULTIDISCIPLINARY DOMAINS PREVIEW */}
+      <section className="py-12 sm:py-16 bg-surface border-b border-border">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="max-w-2xl">
               <div className="flex items-center gap-2 mb-1.5">
                 <span className="w-6 h-[2px] bg-primary" aria-hidden="true" />
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-                  Technical Domains
+                  Indicative Scope (Tracks TBA)
                 </p>
               </div>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-secondary tracking-tight">
-                Twelve Interdisciplinary Research Tracks
+                Multidisciplinary Research Domains
               </h2>
               <p className="text-sm sm:text-base text-text-muted mt-1.5">
-                Preview of proposed research domains spanning AI, electronics, robotics, and core
-                sustainable engineering.
+                Indicative engineering and computing domains aligned with participating TAE
+                departments; official ImCReTE 2027 track titles will be confirmed separately.
               </p>
             </div>
             <Link
               to="/tracks"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dark shrink-0"
             >
-              <span>Filter All 12 Tracks &amp; Subtopics</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <Compass className="w-4 h-4" aria-hidden="true" />
+              <span>Filter All Domains &rarr;</span>
             </Link>
           </div>
 
@@ -397,14 +444,14 @@ export function HomePage() {
               <Link
                 key={track.id}
                 to="/tracks"
-                className="group bg-surface hover:bg-white border border-border hover:border-primary/40 rounded-lg p-5 transition-colors flex flex-col justify-between"
+                className="group bg-white border border-border hover:border-primary/40 rounded-lg p-5 transition-colors flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-primary tabular-nums">
-                      Track {track.number} &bull; {track.departmentTag}
+                      Domain {track.number} &bull; {track.departmentTag}
                     </span>
-                    <div className="w-8 h-8 rounded bg-white border border-border text-secondary group-hover:text-primary flex items-center justify-center">
+                    <div className="w-8 h-8 rounded bg-surface border border-border text-secondary group-hover:text-primary flex items-center justify-center">
                       <TrackIcon name={track.icon} className="w-4 h-4" />
                     </div>
                   </div>
@@ -416,7 +463,7 @@ export function HomePage() {
                   </p>
                 </div>
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-secondary group-hover:text-primary">
-                  <span>Inspect subtopics</span>
+                  <span>View subtopics</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
               </Link>
@@ -425,8 +472,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. IMPORTANT DATES TIMELINE PREVIEW */}
-      <section className="py-12 sm:py-16 bg-surface border-b border-border">
+      {/* 8. IMPORTANT DATES TIMELINE PREVIEW */}
+      <section className="py-12 sm:py-16 bg-white border-b border-border">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
@@ -453,24 +500,22 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 8. SPEAKERS, COMMITTEES, PUBLICATION & VENUE PORTAL CARDS */}
-      <section className="py-12 sm:py-16 bg-white">
+      {/* 9. SPEAKERS, PUBLICATION & VENUE QUICK PORTALS */}
+      <section className="py-12 sm:py-16 bg-surface">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <article className="border border-border rounded-lg p-6 bg-surface flex flex-col justify-between">
+            <article className="border border-border rounded-lg p-6 bg-white flex flex-col justify-between">
               <div className="space-y-2.5">
                 <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
                   <Mic2 className="w-4 h-4" aria-hidden="true" />
                   Speakers &amp; Program
                 </div>
                 <h2 className="font-display text-xl font-bold text-secondary">
-                  {keynoteSpeakers.length > 0
-                    ? 'Keynote Speakers'
-                    : 'Keynote Speakers (TBA)'}
+                  {keynoteSpeakers.length > 0 ? 'Keynote Speakers' : 'Keynote Speakers (TBA)'}
                 </h2>
                 <p className="text-sm text-text-muted leading-relaxed">
-                  Distinguished plenary speakers and the two-day technical program schedule will be
-                  published once finalized.
+                  Invited keynote speakers and the two-day hybrid program for 2nd &amp; 3rd April
+                  2027 will be updated upon confirmation.
                 </p>
               </div>
               <div className="mt-5 pt-4 border-t border-border flex items-center justify-between text-xs font-semibold">
@@ -483,18 +528,18 @@ export function HomePage() {
               </div>
             </article>
 
-            <article className="border border-border rounded-lg p-6 bg-surface flex flex-col justify-between">
+            <article className="border border-border rounded-lg p-6 bg-white flex flex-col justify-between">
               <div className="space-y-2.5">
                 <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
                   <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-                  Publication &amp; Registration
+                  Proposed Associations
                 </div>
                 <h2 className="font-display text-xl font-bold text-secondary">
-                  Proceedings &amp; Fee Structure
+                  Publication &amp; Fees
                 </h2>
                 <p className="text-sm text-text-muted leading-relaxed">
-                  Review our peer-review policies, IEEE Pune Section association details, and
-                  author registration categories.
+                  View proposed university and publisher associations (Langbustech University, USA
+                  &amp; Springer/ASME) and registration categories.
                 </p>
               </div>
               <div className="mt-5 pt-4 border-t border-border flex items-center justify-between text-xs font-semibold">
@@ -507,27 +552,26 @@ export function HomePage() {
               </div>
             </article>
 
-            <article className="border border-border rounded-lg p-6 bg-surface flex flex-col justify-between">
+            <article className="border border-border rounded-lg p-6 bg-white flex flex-col justify-between">
               <div className="space-y-2.5">
                 <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
-                  <Users className="w-4 h-4" aria-hidden="true" />
-                  Governance &amp; Venue
+                  <MapPin className="w-4 h-4" aria-hidden="true" />
+                  Venue &amp; Contact
                 </div>
                 <h2 className="font-display text-xl font-bold text-secondary">
-                  Committees &amp; TAE Campus
+                  TAE Campus &amp; FAQs
                 </h2>
                 <p className="text-sm text-text-muted leading-relaxed">
-                  Explore institutional leadership, advisory boards, directions to Bopdev Ghat
-                  campus, and conference FAQs.
+                  Directions to Trinity Academy of Engineering, Pune, nearby accommodation guidance,
+                  and answers to author FAQs.
                 </p>
               </div>
               <div className="mt-5 pt-4 border-t border-border flex items-center justify-between text-xs font-semibold">
-                <Link to="/organizing-committee" className="text-primary hover:text-primary-dark">
-                  Committees &rarr;
+                <Link to="/venue" className="text-primary hover:text-primary-dark">
+                  Venue &amp; Travel &rarr;
                 </Link>
-                <Link to="/venue" className="text-secondary hover:text-primary inline-flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Venue &rarr;</span>
+                <Link to="/contact" className="text-secondary hover:text-primary">
+                  Contact &amp; FAQ &rarr;
                 </Link>
               </div>
             </article>

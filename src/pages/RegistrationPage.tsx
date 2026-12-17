@@ -10,12 +10,12 @@ export function RegistrationPage() {
     <>
       <PageMeta
         title="Registration & Fees"
-        description="Registration categories, fee schedule, eligibility, and policies for TECHTONIC 2027 at Trinity Academy of Engineering, Pune."
+        description="Registration categories, fee schedule, eligibility, and policies for ImCReTE 2027 at Trinity Academy of Engineering, Pune."
       />
       <PageHeader
         eyebrow="Author & Delegate Enrollment"
         title="Registration & Fees"
-        subtitle="Registration categories, fee schedule status, payment guidance, and refund policies for TECHTONIC 2027."
+        subtitle="Registration categories, fee schedule status, hybrid participation notes, and refund policies for ImCReTE 2027."
         breadcrumbs={[
           { label: 'Authors' },
           { label: 'Registration & Fees' },

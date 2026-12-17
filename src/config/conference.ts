@@ -3,6 +3,7 @@ import type {
   ArchiveEdition,
   CommitteeGroup,
   ConferenceConfig,
+  DepartmentCommitteeGroup,
   DownloadResource,
   FaqItem,
   GalleryPhoto,
@@ -14,22 +15,30 @@ import type {
 } from '../types/conference';
 
 export const conferenceConfig: ConferenceConfig = {
-  shortName: 'TECHTONIC 2027',
+  shortName: 'ImCReTE 2027',
+  namePrefix: 'ImCReTE',
   year: 2027,
-  edition: 'Inaugural International Conference',
+  edition: '4th International Conference',
+  editionOrdinal: '4th Edition',
   fullTitle:
-    'International Conference on Transformative Engineering and Cognitive Technologies for a New Intelligent Century',
+    '4th International Multidisciplinary Conference on Research, Technology & Engineering',
   theme: null,
+  organizers:
+    'Department of Computer Engineering and Research & Development (R&D) Cell, Trinity Academy of Engineering, Pune',
+  noticeDate: '17 December 2026',
   stage: 'pre-launch',
   dates: {
-    confirmed: false,
-    displayText: 'Dates to be announced',
-    startDateISO: null,
-    endDateISO: null,
+    confirmed: true,
+    displayText: '2nd & 3rd April 2027',
+    daysText: 'Friday & Saturday',
+    // Exact commencement time is configurable here (IST +05:30).
+    startDateISO: '2027-04-02T09:00:00+05:30',
+    endDateISO: '2027-04-03T17:00:00+05:30',
+    commencementTimeLabel: '09:00 AM IST (Configurable)',
   },
   venue: {
     shortName: 'TAE Campus, Pune',
-    institutionName: 'Trinity Academy of Engineering (TAE)',
+    institutionName: 'Trinity Academy of Engineering, Pune',
     trustName: "KJ's Educational Institutes (KJEI)",
     addressLine1: 'Sr. No. 25 & 27, Kondhwa-Saswad Road',
     addressLine2: 'Bopdev Ghat, Pisoli',
@@ -41,8 +50,9 @@ export const conferenceConfig: ConferenceConfig = {
       'https://www.google.com/maps?q=Trinity+Academy+of+Engineering+Pune&output=embed',
   },
   participationMode: {
-    confirmed: false,
-    displayText: 'Mode to be announced',
+    confirmed: true,
+    displayText: 'Hybrid Mode',
+    detailText: 'Online & Offline Participation',
   },
   institution: {
     officialWebsite: 'https://www.kjei.edu.in/trinityacademy/',
@@ -55,7 +65,7 @@ export const conferenceConfig: ConferenceConfig = {
     phones: ['+91 8446101199', '+91 8446091199'],
     principalEmail: 'principal.tae@kjei.edu.in',
     officeEmail: 'os.tae@kjei.edu.in',
-    conferenceEmailStatus: 'Dedicated conference secretariat email to be announced',
+    conferenceEmailStatus: 'Dedicated ImCReTE 2027 secretariat email to be announced',
     socialLinks: {
       facebook: 'https://www.facebook.com/KJEITAE',
       instagram: 'https://www.instagram.com/trinityacademy_pune/',
@@ -64,21 +74,30 @@ export const conferenceConfig: ConferenceConfig = {
       twitter: 'https://www.twitter.com/TrinityPune?s=08',
     },
   },
-  association: {
-    enabled: true,
-    label: 'In Association with',
-    partnerName: 'IEEE Pune Section',
-    partnerUrl: 'https://ieeepunesection.org/',
-    studentBranchName: 'IEEE TAE Student Branch',
-    conferenceRecordNumber: null,
-  },
+  // Explicitly marked as Proposed in official notice dated 17 December 2026
+  proposedAssociations: [
+    {
+      id: 'assoc-langbustech',
+      name: 'Langbustech University',
+      locationOrScope: 'New Jersey, USA',
+      role: 'Academic Partner (Proposed)',
+      status: 'Proposed',
+    },
+    {
+      id: 'assoc-publisher',
+      name: 'Springer / ASME Publisher',
+      locationOrScope: 'Proceedings & Publication',
+      role: 'Publishing Partner (Proposed)',
+      status: 'Proposed',
+    },
+  ],
   submissionPortal: {
     available: false,
     label: 'Submit Research Paper',
-    platformName: 'Microsoft CMT / Submission Portal (To be announced)',
+    platformName: 'Paper Submission Portal (To be announced)',
     url: null,
     unavailableReason:
-      'The online manuscript submission portal will be activated upon official release of the Call for Papers and conference dates.',
+      'The online paper submission portal and submission deadlines will be published following formal Call for Papers release.',
   },
   registrationPortal: {
     available: false,
@@ -86,58 +105,62 @@ export const conferenceConfig: ConferenceConfig = {
     platformName: 'Delegate & Author Registration (To be announced)',
     url: null,
     unavailableReason:
-      'Author and participant registration will open following acceptance notifications and official fee confirmation.',
+      'Registration categories and fee schedules for ImCReTE 2027 will open after formal schedule and fee approval.',
   },
   brochure: {
     available: false,
     url: null,
     unavailableReason:
-      'The official TECHTONIC 2027 brochure PDF is under preparation and will be enabled for download once finalized.',
+      'The official ImCReTE 2027 conference brochure PDF is currently under preparation and will be enabled once released.',
   },
 };
 
 export const announcements: AnnouncementItem[] = [
   {
     id: 'ann-1',
-    category: 'Notice',
-    title: 'TECHTONIC 2027 Official Portal Live',
+    category: 'Official Notice',
+    title: 'ImCReTE 2027 Scheduled for 2nd & 3rd April 2027 (Hybrid Mode)',
     summary:
-      'Preliminary conference portal hosted by Trinity Academy of Engineering, Pune. Official conference dates, portal links, and committee rosters will be announced shortly.',
-    dateLabel: 'Current Update',
-    link: '/call-for-papers',
-    linkLabel: 'Call for Papers',
+      'Per official college notice dated 17 December 2026, the 4th International Multidisciplinary Conference on Research, Technology & Engineering will be hosted at Trinity Academy of Engineering, Pune in Hybrid Mode.',
+    dateLabel: '17 Dec 2026',
+    link: '/important-dates',
+    linkLabel: 'View Important Dates',
   },
   {
     id: 'ann-2',
-    category: 'Call for Papers',
-    title: 'Twelve Proposed Interdisciplinary Tracks Published',
+    category: 'Leadership',
+    title: 'Conference Convener, Coordinator & Organizing Committee Announced',
     summary:
-      'Authors can review proposed tracks across AI, Data Science, Cybersecurity, VLSI, Robotics, Mechanical, Civil, and Sustainable Energy Systems.',
-    dateLabel: 'Tentative Scope',
-    link: '/tracks',
-    linkLabel: 'Explore Tracks',
+      'Jointly organized by the Department of Computer Engineering and Research & Development (R&D) Cell, TAE Pune, with faculty representatives across seven departments.',
+    dateLabel: '17 Dec 2026',
+    link: '/organizing-committee',
+    linkLabel: 'View Committees',
   },
   {
     id: 'ann-3',
-    category: 'Deadline',
-    title: 'Submission & Important Dates Schedule',
+    category: 'Publication',
+    title: 'Proposed Academic & Publishing Associations',
     summary:
-      'Manuscript submission opening, deadline, acceptance notification, and registration windows are currently under review.',
-    dateLabel: 'To be announced',
-    link: '/important-dates',
-    linkLabel: 'Important Dates',
+      'Proposed associations include Langbustech University, New Jersey, USA, and Springer / ASME Publisher (subject to formal confirmation).',
+    dateLabel: 'Proposed',
+    link: '/publication',
+    linkLabel: 'Publication Info',
   },
   {
     id: 'ann-4',
-    category: 'Registration',
-    title: 'Author Guidelines & Publication Standards',
+    category: 'Call for Papers',
+    title: 'Tracks, Submission Deadlines & Registration Fees To Be Announced',
     summary:
-      'Prospective contributors may inspect manuscript preparation rules, ethical standards, and publication eligibility policies.',
-    dateLabel: 'Author Info',
-    link: '/author-guidelines',
-    linkLabel: 'Author Guidelines',
+      'Confirmed conference theme, research tracks, manuscript submission portal, and registration fee structure will be published once finalized.',
+    dateLabel: 'Upcoming',
+    link: '/call-for-papers',
+    linkLabel: 'Call for Papers',
   },
 ];
+
+// Official ImCReTE 2027 tracks are not yet specified in the 17 Dec 2026 notice.
+// Kept configurable here as indicative multidisciplinary domains until ratified.
+export const tracksConfirmed = false;
 
 export const researchTracks: ResearchTrack[] = [
   {
@@ -153,8 +176,7 @@ export const researchTracks: ResearchTrack[] = [
       'Deep Learning & Neural Architectures',
       'Explainable, Responsible & Trustworthy AI',
       'Natural Language Processing & Large Language Models',
-      'Reinforcement Learning & Multi-Agent Systems',
-      'Federated & Privacy-Preserving Learning',
+      'Reinforcement & Federated Learning',
     ],
   },
   {
@@ -171,7 +193,6 @@ export const researchTracks: ResearchTrack[] = [
       'Predictive Modeling & Time-Series Forecasting',
       'Knowledge Graphs & Semantic Analytics',
       'Healthcare, FinTech & Urban Data Analytics',
-      'Data Visualization & Decision Support Systems',
     ],
   },
   {
@@ -188,7 +209,6 @@ export const researchTracks: ResearchTrack[] = [
       'Applied Cryptography & Blockchain Systems',
       'Cloud-Native, Edge & Serverless Architectures',
       'Zero-Trust Security & Digital Forensics',
-      'AI-Driven Cyber Threat Intelligence',
     ],
   },
   {
@@ -205,7 +225,6 @@ export const researchTracks: ResearchTrack[] = [
       'Medical Image Analysis & Biometrics',
       'Multimodal Perception & Spatial Computing',
       'Real-Time Video Analytics & Edge Vision',
-      'Augmented & Virtual Reality Applications',
     ],
   },
   {
@@ -213,7 +232,7 @@ export const researchTracks: ResearchTrack[] = [
     id: 'track-05',
     title: 'Internet of Things and Embedded Systems',
     category: 'Electronics & Robotics',
-    departmentTag: 'E&TC / Embedded',
+    departmentTag: 'E&TC Engineering',
     icon: 'cpu',
     shortDescription:
       'Low-power sensor networks, edge intelligence, VLSI accelerators, and real-time systems.',
@@ -221,7 +240,6 @@ export const researchTracks: ResearchTrack[] = [
       'Smart Sensor Networks & LPWAN Protocols',
       'Edge AI & TinyML Hardware Implementations',
       'VLSI Design, FPGA & ASIC Architectures',
-      'Real-Time Operating Systems & Firmware Security',
       'Cyber-Physical Systems & Digital Twins',
     ],
   },
@@ -238,8 +256,7 @@ export const researchTracks: ResearchTrack[] = [
       '5G/6G Wireless & Massive MIMO Systems',
       'Signal, Speech & Image Processing',
       'RF, Microwave & Smart Antenna Design',
-      'Optical Fiber & Photonic Communications',
-      'Satellite & Vehicular Communication Networks',
+      'Optical & Vehicular Communication Networks',
     ],
   },
   {
@@ -247,7 +264,7 @@ export const researchTracks: ResearchTrack[] = [
     id: 'track-07',
     title: 'Robotics and Industrial Automation',
     category: 'Electronics & Robotics',
-    departmentTag: 'Robotics / Mechanical',
+    departmentTag: 'Mechanical / Robotics',
     icon: 'bot',
     shortDescription:
       'Autonomous navigation, precision control, human-robot collaboration, and Industry 4.0.',
@@ -255,8 +272,7 @@ export const researchTracks: ResearchTrack[] = [
       'Autonomous Mobile Robots & SLAM',
       'Mechatronics & Intelligent Control Systems',
       'Human-Robot Interaction & Cobots',
-      'Industrial Automation & PLC/SCADA Modernization',
-      'Unmanned Aerial & Ground Vehicles',
+      'Industrial Automation & Unmanned Systems',
     ],
   },
   {
@@ -272,7 +288,6 @@ export const researchTracks: ResearchTrack[] = [
       'Additive Manufacturing & Smart Materials',
       'CAD/CAM, FEA & Computational Fluid Dynamics',
       'Precision Machining & Sustainable Manufacturing',
-      'Thermal Sciences & HVAC Optimization',
       'Condition Monitoring & Predictive Maintenance',
     ],
   },
@@ -289,7 +304,6 @@ export const researchTracks: ResearchTrack[] = [
       'Resilient Structures & Earthquake Engineering',
       'Smart Cities, GIS & Transportation Modeling',
       'Green Concrete & Sustainable Construction Materials',
-      'Geotechnical & Water Resource Engineering',
       'Structural Health Monitoring with IoT',
     ],
   },
@@ -298,32 +312,30 @@ export const researchTracks: ResearchTrack[] = [
     id: 'track-10',
     title: 'Sustainable Engineering and Energy Systems',
     category: 'Core & Sustainable Engineering',
-    departmentTag: 'Energy & Environment',
+    departmentTag: 'Multidisciplinary Engineering',
     icon: 'leaf',
     shortDescription:
       'Renewable power integration, electric mobility, smart microgrids, and low-carbon tech.',
     subtopics: [
       'Solar, Wind & Hybrid Renewable Systems',
-      'Electric Vehicles, Battery Management & Power Electronics',
+      'Electric Vehicles & Battery Management',
       'Smart Grids & Energy Storage Optimization',
-      'Circular Economy & Environmental Engineering',
-      'Carbon Footprint Reduction & Green Computing',
+      'Circular Economy & Green Computing',
     ],
   },
   {
     number: '11',
     id: 'track-11',
-    title: 'Emerging Computing Technologies',
+    title: 'Emerging Computing & Applied Sciences',
     category: 'Interdisciplinary',
-    departmentTag: 'Emerging Tech',
+    departmentTag: 'MCA / First Year Engg.',
     icon: 'atom',
     shortDescription:
-      'Quantum algorithms, neuromorphic hardware, and high-performance distributed computing.',
+      'Quantum algorithms, high-performance computing, computational mathematics, and applied sciences.',
     subtopics: [
       'Quantum Computing Algorithms & Cryptography',
       'High-Performance & GPU Cluster Computing',
-      'Neuromorphic & Bio-Inspired Computing',
-      'Web3, Distributed Ledgers & Decentralized Systems',
+      'Computational Mathematics & Applied Physics',
       'Software Engineering for Complex Systems',
     ],
   },
@@ -332,16 +344,15 @@ export const researchTracks: ResearchTrack[] = [
     id: 'track-12',
     title: 'Interdisciplinary Research and Innovation',
     category: 'Interdisciplinary',
-    departmentTag: 'Applied Sciences',
+    departmentTag: 'R&D Cell / All Depts.',
     icon: 'layers',
     shortDescription:
-      'Cross-domain engineering convergence addressing societal challenges in education and health.',
+      'Cross-domain engineering convergence addressing societal, educational, and healthcare challenges.',
     subtopics: [
       'AgriTech & Precision Rural Engineering',
       'Assistive Technologies & Healthcare Engineering',
-      'Educational Technology & Cognitive Learning Systems',
-      'Technology Management & Engineering Entrepreneurship',
-      'Ethics, Policy & Societal Impact of Intelligent Systems',
+      'Engineering Education & Cognitive Systems',
+      'Technology Entrepreneurship & Policy',
     ],
   },
 ];
@@ -391,101 +402,122 @@ export const importantDates: ImportantDateItem[] = [
   },
   {
     id: 'date-conference',
-    milestone: 'Conference Commencement',
-    dateDisplay: 'To be announced',
-    status: 'tba',
-    description: 'Inaugural ceremony, keynote lectures, and technical sessions at TAE, Pune.',
+    milestone: 'Conference Dates (ImCReTE 2027)',
+    dateDisplay: '2nd & 3rd April 2027',
+    status: 'upcoming',
+    description:
+      'Friday & Saturday — Two-day international conference in Hybrid Mode at Trinity Academy of Engineering, Pune.',
   },
 ];
 
 export const keynoteSpeakers: SpeakerProfile[] = [];
 
-export const organizingCommittees: CommitteeGroup[] = [
+export const institutionalLeadership: CommitteeGroup[] = [
   {
-    id: 'chief-patrons',
-    title: 'Chief Patrons',
-    subtitle: "Institutional leadership guiding KJ's Educational Institutes, Pune",
+    id: 'chief-patron',
+    title: 'Institutional Leadership',
+    subtitle: "Executive patronage guiding KJ's Educational Institutes and Trinity Academy of Engineering",
     layout: 'leadership',
-    emptyMessage: 'Chief Patron details to be announced.',
+    emptyMessage: 'Institutional leadership details to be announced.',
     members: [
       {
-        id: 'cp-1',
+        id: 'inst-1',
         name: 'Hon. Shri. Kalyan J. Jadhav',
-        designation: 'Founder President',
+        designation: 'Founder President (Chief Patron)',
         affiliation: "KJ's Educational Institutes (KJEI), Pune",
+      },
+      {
+        id: 'inst-2',
+        name: 'Dr. Rupesh J. Patil',
+        designation: 'Principal (Patron)',
+        affiliation: 'Trinity Academy of Engineering, Pune (NAAC A+ | Affiliated to SPPU)',
       },
     ],
   },
+];
+
+export const conferenceLeadership: CommitteeGroup[] = [
   {
-    id: 'patrons',
-    title: 'Patrons',
-    subtitle: 'Executive governance and academic leadership of KJEI & TAE',
+    id: 'conf-leadership',
+    title: 'Conference Leadership',
+    subtitle:
+      'Official Convener, Coordinator, and Co-Conveners appointed for ImCReTE 2027 (Notice dated 17 December 2026)',
     layout: 'leadership',
-    emptyMessage: 'Patron details to be announced.',
+    emptyMessage: 'Conference leadership details to be announced.',
     members: [
       {
-        id: 'pat-1',
-        name: 'Mr. Vinod Jadhav',
-        designation: 'Treasurer',
-        affiliation: "KJ's Educational Institutes (KJEI), Pune",
+        id: 'lead-1',
+        name: 'Prof. Lagdive Rambhau Baburao',
+        designation: 'Convener',
+        department: 'Computer Engineering',
+        affiliation: 'Department of Computer Engineering, Trinity Academy of Engineering, Pune',
       },
       {
-        id: 'pat-2',
-        name: 'Mrs. Harshada Jadhav',
-        designation: 'Managing Director',
-        affiliation: "KJ's Educational Institutes (KJEI), Pune",
+        id: 'lead-2',
+        name: 'Dr. M. K. Chaudhary',
+        designation: 'Coordinator',
+        department: 'Mechanical Engineering',
+        affiliation: 'Department of Mechanical Engineering, Trinity Academy of Engineering, Pune',
       },
       {
-        id: 'pat-3',
-        name: 'Mrs. Vibhavari Jadhav Deshmukh',
-        designation: 'Managing Director',
-        affiliation: "KJ's Educational Institutes (KJEI), Pune",
+        id: 'lead-3',
+        name: 'Dr. Adagale Sushadevi Shamrao',
+        designation: 'Co-Convener',
+        department: 'Computer Engineering',
+        affiliation: 'Department of Computer Engineering, Trinity Academy of Engineering, Pune',
       },
       {
-        id: 'pat-4',
-        name: 'Maj. Gen. Sameer Kalla',
-        designation: 'Executive Director',
-        affiliation: "KJ's Educational Institutes (KJEI), Pune",
-      },
-      {
-        id: 'pat-5',
-        name: 'Dr. Rupesh J. Patil',
-        designation: 'Principal',
-        affiliation: 'Trinity Academy of Engineering, Pune',
+        id: 'lead-4',
+        name: 'Dr. Khan Shabeena W.',
+        designation: 'Co-Convener',
+        department: 'MCA',
+        affiliation: 'Department of MCA, Trinity Academy of Engineering, Pune',
       },
     ],
   },
+];
+
+export const departmentOrganizingCommittee: DepartmentCommitteeGroup[] = [
   {
-    id: 'general-chairs',
-    title: 'General Chairs',
-    subtitle: 'Overall academic direction and conference stewardship',
-    layout: 'list',
-    members: [],
-    emptyMessage: 'General Chairs will be listed upon official institutional appointment.',
+    id: 'dept-comp',
+    department: 'Computer Engineering',
+    members: [
+      { name: 'Dr. Adagale Sushadevi Shamrao', roleNote: 'Co-Convener & Committee Member' },
+      { name: 'Mrs. Joshi Shweta Anand' },
+    ],
   },
   {
-    id: 'conveners',
-    title: 'Conference Conveners',
-    subtitle: 'Coordination of conference tracks, logistics, and institutional operations',
-    layout: 'list',
-    members: [],
-    emptyMessage: 'Conference Conveners will be announced shortly.',
+    id: 'dept-civil',
+    department: 'Civil Engineering',
+    members: [{ name: 'Prof. K. H. Ghorpade' }],
   },
   {
-    id: 'organizing-committee',
-    title: 'Organizing Committee',
-    subtitle: 'Departmental coordinators and faculty organizing team at TAE, Pune',
-    layout: 'list',
-    members: [],
-    emptyMessage: 'Organizing Committee roster is currently being constituted.',
+    id: 'dept-entc',
+    department: 'E&TC Engineering',
+    members: [{ name: 'Dr. Patil Kranti D.' }, { name: 'Mr. Yawle Rajesh U.' }],
   },
   {
-    id: 'publication-committee',
-    title: 'Publication Committee',
-    subtitle: 'Editorial compliance, formatting verification, and proceedings coordination',
-    layout: 'list',
-    members: [],
-    emptyMessage: 'Publication Committee appointments to be announced.',
+    id: 'dept-it',
+    department: 'IT Engineering',
+    members: [{ name: 'Dr. Sagale Lakhan Maruti' }, { name: 'Ms. Shaikh Sumaira Anjum' }],
+  },
+  {
+    id: 'dept-mech',
+    department: 'Mechanical Engineering',
+    members: [{ name: 'Dr. M. K. Chaudhary', roleNote: 'Coordinator & Committee Member' }],
+  },
+  {
+    id: 'dept-mca',
+    department: 'MCA',
+    members: [
+      { name: 'Dr. K. K. Misal' },
+      { name: 'Dr. Khan Shabeena W.', roleNote: 'Co-Convener & Committee Member' },
+    ],
+  },
+  {
+    id: 'dept-fe',
+    department: 'First Year Engineering',
+    members: [{ name: 'Dr. Ebhad Swagat Sadashiv' }, { name: 'Dr. Pawar Suvarna S.' }],
   },
 ];
 
@@ -493,20 +525,20 @@ export const advisoryCommittees: CommitteeGroup[] = [
   {
     id: 'international-advisory',
     title: 'International Advisory Committee',
-    subtitle: 'Global academicians, researchers, and industry experts guiding international outreach',
+    subtitle: 'Global academicians and research leaders advising ImCReTE 2027',
     layout: 'list',
     members: [],
     emptyMessage:
-      'International Advisory Committee members will be published following official confirmations.',
+      'International Advisory Committee members will be announced once officially confirmed.',
   },
   {
     id: 'national-advisory',
     title: 'National Advisory Committee',
-    subtitle: 'Senior faculty and academic leaders from premier Indian universities and institutes',
+    subtitle: 'Senior faculty and domain leaders from Indian universities and R&D institutes',
     layout: 'list',
     members: [],
     emptyMessage:
-      'National Advisory Committee members will be published following official confirmations.',
+      'National Advisory Committee members will be announced once officially confirmed.',
   },
 ];
 
@@ -514,20 +546,20 @@ export const technicalProgramCommittees: CommitteeGroup[] = [
   {
     id: 'tpc-chairs',
     title: 'Technical Program Committee Chairs',
-    subtitle: 'Oversight of peer-review rigor, track balance, and editorial decisions',
+    subtitle: 'Oversight of peer-review rigor, track evaluation, and editorial quality',
     layout: 'list',
     members: [],
     emptyMessage:
-      'Technical Program Committee Chairs will be announced prior to Call for Papers opening.',
+      'Technical Program Committee Chairs will be announced once finalized.',
   },
   {
     id: 'tpc-reviewers',
     title: 'Track Chairs & Peer-Review Board',
-    subtitle: 'Domain experts across all twelve engineering and cognitive technology tracks',
+    subtitle: 'Subject-matter reviewers across multidisciplinary engineering and technology domains',
     layout: 'list',
     members: [],
     emptyMessage:
-      'Track Chairs and Reviewer Board roster is currently under formation.',
+      'Track Chairs and Reviewer Board appointments will be published prior to CFP opening.',
   },
 ];
 
@@ -567,7 +599,7 @@ export const registrationCategories: RegistrationCategory[] = [
   {
     id: 'reg-international',
     category: 'International Participants',
-    eligibility: 'Authors and delegates affiliated with institutions outside India',
+    eligibility: 'Authors and online/offline delegates affiliated with institutions outside India',
     earlyBirdINR: '—',
     regularINR: '—',
     internationalUSD: 'To be announced',
@@ -577,29 +609,29 @@ export const registrationCategories: RegistrationCategory[] = [
 export const downloadResources: DownloadResource[] = [
   {
     id: 'dl-brochure',
-    title: 'TECHTONIC 2027 Official Conference Brochure',
+    title: 'ImCReTE 2027 Official Conference Brochure',
     description:
-      'Complete overview of conference scope, tracks, leadership, important dates, and institutional profile.',
+      'Complete overview of the 4th edition, conference scope, leadership, important dates, and host institution.',
     fileType: 'PDF',
     available: false,
     url: null,
-    statusNote: 'Available once official brochure is approved',
+    statusNote: 'Available once official brochure is released',
   },
   {
     id: 'dl-paper-template',
     title: 'Manuscript Preparation Template (DOCX / LaTeX)',
     description:
-      'Standard two-column conference manuscript formatting template aligned with proceedings requirements.',
+      'Formatted conference paper template aligned with finalized publisher guidelines.',
     fileType: 'DOCX / ZIP',
     available: false,
     url: null,
-    statusNote: 'To be published upon proceedings partner confirmation',
+    statusNote: 'To be published upon publishing partner confirmation',
   },
   {
     id: 'dl-ppt-template',
     title: 'Author Presentation Slide Template',
     description:
-      'Official TECHTONIC 2027 widescreen (16:9) presentation deck template for technical presenters.',
+      'Official ImCReTE 2027 presentation template for hybrid (online and offline) paper presenters.',
     fileType: 'PPTX',
     available: false,
     url: null,
@@ -609,114 +641,91 @@ export const downloadResources: DownloadResource[] = [
     id: 'dl-copyright',
     title: 'Author Copyright & Publication Consent Form',
     description:
-      'Mandatory publication agreement required during camera-ready manuscript submission for accepted papers.',
+      'Publication agreement required during camera-ready manuscript submission for accepted papers.',
     fileType: 'PDF',
     available: false,
     url: null,
-    statusNote: 'Pending final proceedings partner confirmation',
+    statusNote: 'Pending final publishing partner confirmation',
   },
 ];
 
 export const scheduleFramework: ScheduleDay[] = [
   {
     id: 'day-1',
-    dayLabel: 'Day 01',
-    dateLabel: 'Date to be announced',
+    dayLabel: 'Day 01 — Friday',
+    dateLabel: '2nd April 2027',
     tentative: true,
     slots: [
       {
         id: 'd1-s1',
-        timeRange: '09:00 – 09:45',
-        title: 'Registration Desk & Delegate Check-In',
+        timeRange: 'Time TBA',
+        title: 'Delegate Registration & Hybrid Check-In',
         type: 'Break',
-        venue: 'Main Auditorium Foyer, TAE',
+        venue: 'Trinity Academy of Engineering, Pune & Online Portal',
       },
       {
         id: 'd1-s2',
-        timeRange: '09:45 – 10:45',
+        timeRange: 'Time TBA',
         title: 'Inaugural Ceremony & Welcome Address',
         type: 'Ceremony',
-        venue: 'Central Auditorium, TAE',
-        speakerOrChair: 'Patrons & General Chairs (TBA)',
+        venue: 'TAE Campus Auditorium & Hybrid Stream',
+        speakerOrChair: 'Convener, Coordinator & Institutional Leadership',
       },
       {
         id: 'd1-s3',
-        timeRange: '10:45 – 11:45',
-        title: 'Opening Keynote Address (Speaker To Be Announced)',
+        timeRange: 'Time TBA',
+        title: 'Keynote Session I (Speaker To Be Announced)',
         type: 'Keynote',
-        venue: 'Central Auditorium, TAE',
+        venue: 'TAE Campus Auditorium & Hybrid Stream',
       },
       {
         id: 'd1-s4',
-        timeRange: '12:00 – 13:30',
-        title: 'Technical Paper Sessions — Computing, AI & Data Science Tracks',
+        timeRange: 'Time TBA',
+        title: 'Technical Paper Presentation Sessions — Day 1',
         type: 'Technical Session',
-        trackId: 'track-01',
-        venue: 'Academic Seminar Halls (TBA)',
-      },
-      {
-        id: 'd1-s5',
-        timeRange: '13:30 – 14:30',
-        title: 'Networking Lunch Break',
-        type: 'Break',
-        venue: 'Campus Dining Hall',
-      },
-      {
-        id: 'd1-s6',
-        timeRange: '14:30 – 16:30',
-        title: 'Technical Paper Sessions & Invited Workshop — Electronics & Embedded Systems',
-        type: 'Workshop',
-        trackId: 'track-05',
-        venue: 'Departmental Labs & Seminar Rooms (TBA)',
+        venue: 'Departmental Seminar Halls & Online Rooms (TBA)',
       },
     ],
   },
   {
     id: 'day-2',
-    dayLabel: 'Day 02',
-    dateLabel: 'Date to be announced',
+    dayLabel: 'Day 02 — Saturday',
+    dateLabel: '3rd April 2027',
     tentative: true,
     slots: [
       {
         id: 'd2-s1',
-        timeRange: '09:30 – 10:30',
-        title: 'Plenary Keynote Lecture (Speaker To Be Announced)',
+        timeRange: 'Time TBA',
+        title: 'Keynote Session II (Speaker To Be Announced)',
         type: 'Keynote',
-        venue: 'Central Auditorium, TAE',
+        venue: 'TAE Campus Auditorium & Hybrid Stream',
       },
       {
         id: 'd2-s2',
-        timeRange: '10:45 – 13:00',
-        title: 'Technical Paper Sessions — Robotics, Core & Sustainable Engineering Tracks',
+        timeRange: 'Time TBA',
+        title: 'Technical Paper Presentation Sessions — Day 2',
         type: 'Technical Session',
-        trackId: 'track-09',
-        venue: 'Academic Seminar Halls (TBA)',
+        venue: 'Departmental Seminar Halls & Online Rooms (TBA)',
       },
       {
         id: 'd2-s3',
-        timeRange: '13:00 – 14:00',
-        title: 'Lunch Break',
-        type: 'Break',
-        venue: 'Campus Dining Hall',
+        timeRange: 'Time TBA',
+        title: 'Panel Discussion & Interdisciplinary Colloquium',
+        type: 'Panel',
+        venue: 'TAE Campus Auditorium & Hybrid Stream',
       },
       {
         id: 'd2-s4',
-        timeRange: '14:00 – 15:15',
-        title: 'Academic–Industry Panel Discussion',
-        type: 'Panel',
-        venue: 'Central Auditorium, TAE',
-      },
-      {
-        id: 'd2-s5',
-        timeRange: '15:30 – 16:45',
-        title: 'Valedictory Function, Best Paper Recognition & Closing Ceremony',
+        timeRange: 'Time TBA',
+        title: 'Valedictory Function & Closing Ceremony',
         type: 'Ceremony',
-        venue: 'Central Auditorium, TAE',
+        venue: 'TAE Campus Auditorium & Hybrid Stream',
       },
     ],
   },
 ];
 
+// Archive of prior ImCReTE editions (1st–3rd editions) is kept empty until verified records are provided.
 export const previousEditions: ArchiveEdition[] = [];
 
 export const galleryPhotos: GalleryPhoto[] = [
@@ -761,32 +770,32 @@ export const galleryPhotos: GalleryPhoto[] = [
 export const conferenceFaqs: FaqItem[] = [
   {
     id: 'faq-1',
-    question: 'When will the official conference dates and paper submission portal open?',
+    question: 'When and where is ImCReTE 2027 being held?',
     answer:
-      'The Organizing Committee is finalizing the official conference calendar and manuscript portal (such as Microsoft CMT). Dates and submission links will be published on the Important Dates and Paper Submission pages once formally approved.',
+      'ImCReTE 2027 (4th International Multidisciplinary Conference on Research, Technology & Engineering) is scheduled for 2nd & 3rd April 2027 (Friday and Saturday) at Trinity Academy of Engineering, Pune in Hybrid Mode (both online and offline participation).',
   },
   {
     id: 'faq-2',
-    question: 'Who is eligible to submit a research paper to TECHTONIC 2027?',
+    question: 'Who is organizing ImCReTE 2027?',
     answer:
-      'Academicians, faculty members, Ph.D. research scholars, postgraduate/undergraduate students, and industry practitioners worldwide may submit original, unpublished research aligned with the proposed conference tracks.',
+      'ImCReTE 2027 is jointly organized by the Department of Computer Engineering and the Research & Development (R&D) Cell of Trinity Academy of Engineering, Pune, supported by faculty organizing committee members across seven engineering and MCA departments.',
   },
   {
     id: 'faq-3',
-    question: 'Where can I download the manuscript template and conference brochure?',
+    question: 'What are the proposed university and publishing associations?',
     answer:
-      'Official manuscript templates (DOCX/LaTeX), presentation decks, and the conference brochure will be hosted on the Downloads & Resources page as soon as proceedings partner specifications are confirmed.',
+      'As per the official notice dated 17 December 2026, Langbustech University (New Jersey, USA) and Springer / ASME Publisher are proposed associations. Official confirmation and indexing details will be published once finalized.',
   },
   {
     id: 'faq-4',
-    question: 'What are the publication and indexing arrangements for accepted papers?',
+    question: 'When will paper submission deadlines, tracks, and registration fees be announced?',
     answer:
-      'All accepted and presented manuscripts will be considered for proceedings inclusion subject to peer-review quality standards. Official publisher and indexing confirmations will be announced exclusively upon formal agreement.',
+      'The official conference theme, confirmed track list, submission portal, deadlines, and registration fee structure are currently under committee finalization and will be updated across the website as soon as released.',
   },
   {
     id: 'faq-5',
-    question: 'What mode will TECHTONIC 2027 be conducted in?',
+    question: 'Can international and outstation participants attend online?',
     answer:
-      'The participation mode (in-person at Trinity Academy of Engineering, Pune or hybrid) is currently under finalization and will be updated across the homepage and Venue page.',
+      'Yes. ImCReTE 2027 will be conducted in Hybrid Mode, supporting both in-person attendance at the TAE campus in Pune and online presentation/participation.',
   },
 ];

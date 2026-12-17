@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Menu, Phone, X } from 'lucide-react';
 import { conferenceConfig } from '../config/conference';
-import { TechtonicLogo } from './TechtonicLogo';
+import { ConferenceWordmark } from './ConferenceWordmark';
 
 interface NavSubItem {
   label: string;
@@ -20,7 +20,7 @@ const navItems: NavItem[] = [
   {
     label: 'About',
     children: [
-      { label: 'About the Conference', to: '/about-conference' },
+      { label: 'About ImCReTE 2027', to: '/about-conference' },
       { label: 'About TAE & KJEI', to: '/about-tae' },
     ],
   },
@@ -28,10 +28,10 @@ const navItems: NavItem[] = [
     label: 'Program',
     children: [
       { label: 'Call for Papers', to: '/call-for-papers' },
-      { label: 'Research Tracks & Subtopics', to: '/tracks' },
+      { label: 'Research Tracks', to: '/tracks' },
       { label: 'Important Dates', to: '/important-dates' },
       { label: 'Conference Schedule', to: '/schedule' },
-      { label: 'Publication & Indexing', to: '/publication' },
+      { label: 'Publication & Associations', to: '/publication' },
     ],
   },
   {
@@ -154,8 +154,8 @@ export function Header() {
         <div className="h-[66px] flex items-center justify-between gap-3">
           <Link
             to="/"
-            className="flex items-center gap-2 min-w-0 shrink-0 focus-visible:rounded-md"
-            aria-label="TECHTONIC 2027 Home — Trinity Academy of Engineering, Pune"
+            className="flex items-center gap-2.5 min-w-0 shrink-0 focus-visible:rounded-md"
+            aria-label="ImCReTE 2027 Home — Trinity Academy of Engineering, Pune"
           >
             <img
               src="/images/trinity-logo.png"
@@ -163,10 +163,9 @@ export function Header() {
               className="h-9 sm:h-11 w-auto object-contain shrink-0"
             />
             <span className="h-6 w-px bg-border shrink-0" aria-hidden="true" />
-            <TechtonicLogo size="sm" showSubtitle={false} />
+            <ConferenceWordmark size="sm" showSubtitle={false} />
           </Link>
 
-          {/* Desktop Navigation (7 top-level items fit cleanly at 1024px+ with zero crowding) */}
           <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {navItems.map((item) => {
               const active = isGroupActive(item);
@@ -242,7 +241,6 @@ export function Header() {
             })}
           </nav>
 
-          {/* Primary Action & Mobile Drawer Trigger */}
           <div className="flex items-center gap-2 shrink-0">
             <Link
               to={primaryCtaLink}

@@ -7,12 +7,12 @@ export function PrivacyPolicyPage() {
     <>
       <PageMeta
         title="Privacy Policy"
-        description="Privacy policy for the TECHTONIC 2027 conference portal hosted by Trinity Academy of Engineering, Pune."
+        description="Privacy policy for the ImCReTE 2027 conference portal hosted by Trinity Academy of Engineering, Pune."
       />
       <PageHeader
         eyebrow="Legal & Governance"
         title="Privacy Policy"
-        subtitle="Information practices for visitors, authors, and participants of TECHTONIC 2027."
+        subtitle="Information practices for visitors, authors, and participants of ImCReTE 2027."
         breadcrumbs={[{ label: 'Privacy Policy' }]}
       />
 

@@ -8,7 +8,7 @@ export function DownloadsPage() {
     <>
       <PageMeta
         title="Downloads & Resources"
-        description="Centralized author resources, brochure, paper templates, presentation templates, and copyright forms for TECHTONIC 2027."
+        description="Centralized author resources, brochure, paper templates, presentation templates, and copyright forms for ImCReTE 2027."
       />
       <PageHeader
         eyebrow="Author Resources"

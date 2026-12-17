@@ -7,23 +7,23 @@ import {
   GitBranch,
   ShieldAlert,
 } from 'lucide-react';
-import { conferenceConfig, researchTracks } from '../config/conference';
+import { conferenceConfig } from '../config/conference';
 import { PageHeader } from '../components/PageHeader';
 import { PageMeta } from '../components/PageMeta';
 
 export function CallForPapersPage() {
-  const { submissionPortal } = conferenceConfig;
+  const { submissionPortal, dates, participationMode, organizers } = conferenceConfig;
 
   return (
     <>
       <PageMeta
         title="Call for Papers"
-        description="Call for Papers for TECHTONIC 2027 at Trinity Academy of Engineering, Pune."
+        description={`Call for Papers for ${conferenceConfig.shortName} (${dates.displayText}) at Trinity Academy of Engineering, Pune.`}
       />
       <PageHeader
         eyebrow="Author Invitation"
-        title="Call for Papers — TECHTONIC 2027"
-        subtitle="Researchers, academicians, doctoral scholars, and industry practitioners are invited to contribute original research across twelve technical tracks."
+        title={`Call for Papers — ${conferenceConfig.shortName}`}
+        subtitle={`Submit original multidisciplinary research for the 4th edition (${dates.displayText}, ${participationMode.displayText}), jointly organized by ${organizers}.`}
         breadcrumbs={[
           { label: 'Program' },
           { label: 'Call for Papers' },
@@ -38,10 +38,11 @@ export function CallForPapersPage() {
                 Invitation to Researchers &amp; Academicians
               </h2>
               <p className="text-sm sm:text-base text-text-muted leading-relaxed">
-                {conferenceConfig.venue.institutionName}, Pune invites original, unpublished full
-                manuscripts for <strong>{conferenceConfig.shortName}</strong>. All accepted works
-                must present substantiated theoretical, computational, or experimental engineering
-                contributions and must not be under review elsewhere.
+                {conferenceConfig.venue.institutionName} invites original, unpublished full
+                manuscripts for <strong>{conferenceConfig.shortName}</strong> (
+                {conferenceConfig.fullTitle}). Official conference theme and confirmed research
+                tracks will be released shortly; authors may review indicative multidisciplinary
+                domains in the meantime.
               </p>
             </section>
 
@@ -53,19 +54,19 @@ export function CallForPapersPage() {
                 {[
                   {
                     title: 'Full Research Papers',
-                    desc: 'Complete empirical, theoretical, or hardware-validated engineering studies.',
+                    desc: 'Complete theoretical, empirical, or experimental engineering studies.',
                   },
                   {
                     title: 'Applied & Industry Case Studies',
-                    desc: 'Real-world deployments, architectural evaluations, and measurable industrial engineering solutions.',
+                    desc: 'Real-world deployments, architectural evaluations, and industrial engineering solutions.',
                   },
                   {
                     title: 'Systematic Technical Reviews',
-                    desc: 'Rigorous comparative surveys synthesizing emerging methods and open research challenges.',
+                    desc: 'Rigorous comparative analyses synthesizing emerging methods and open challenges.',
                   },
                   {
-                    title: 'Interdisciplinary Innovations',
-                    desc: 'Cross-domain engineering works bridging cognitive algorithms with physical or sustainable systems.',
+                    title: 'Multidisciplinary Innovations',
+                    desc: 'Cross-departmental research integrating computing, hardware, and core engineering.',
                   },
                 ].map((cat) => (
                   <div
@@ -86,10 +87,10 @@ export function CallForPapersPage() {
               </h2>
               <ul className="space-y-2.5 text-sm text-text-muted">
                 {[
-                  'Manuscripts must be written in clear academic English and formatted using the official conference template.',
+                  'Manuscripts must be written in clear academic English and formatted using the official conference template once published.',
                   'All submissions undergo similarity screening prior to review; high similarity or duplicate submissions are rejected.',
-                  'Figures, tables, and equations must be crisp, clearly labeled, and properly cited.',
-                  'At least one author of each accepted manuscript must register and present the work.',
+                  'Figures, tables, and equations must be sharp, sequentially numbered, and properly cited.',
+                  'At least one author of each accepted manuscript must register and present (online or offline in Hybrid Mode).',
                 ].map((rule) => (
                   <li key={rule} className="flex items-start gap-2.5">
                     <CheckCircle2
@@ -133,19 +134,25 @@ export function CallForPapersPage() {
               <h2 className="font-display text-lg font-bold text-secondary">Submission Summary</h2>
               <dl className="space-y-3 text-sm">
                 <div className="border-b border-border pb-2.5">
-                  <dt className="text-xs text-text-subtle">Submission Deadline</dt>
-                  <dd className="font-semibold text-secondary mt-0.5">To be announced</dd>
+                  <dt className="text-xs text-text-subtle">Conference Dates</dt>
+                  <dd className="font-semibold text-secondary mt-0.5">
+                    {dates.displayText} ({dates.daysText})
+                  </dd>
                 </div>
                 <div className="border-b border-border pb-2.5">
+                  <dt className="text-xs text-text-subtle">Participation Mode</dt>
+                  <dd className="font-semibold text-secondary mt-0.5">
+                    {participationMode.displayText} ({participationMode.detailText})
+                  </dd>
+                </div>
+                <div className="border-b border-border pb-2.5">
+                  <dt className="text-xs text-text-subtle">Submission Deadline</dt>
+                  <dd className="font-semibold text-primary mt-0.5">To be announced</dd>
+                </div>
+                <div>
                   <dt className="text-xs text-text-subtle">Submission Platform</dt>
                   <dd className="font-semibold text-secondary mt-0.5">
                     {submissionPortal.platformName}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-text-subtle">Proposed Tracks</dt>
-                  <dd className="font-semibold text-secondary mt-0.5">
-                    {researchTracks.length} Interdisciplinary Domains
                   </dd>
                 </div>
               </dl>
@@ -184,7 +191,7 @@ export function CallForPapersPage() {
                   to="/tracks"
                   className="w-full inline-flex items-center justify-between px-3.5 py-2.5 rounded-md border border-border bg-white hover:bg-surface-alt text-xs font-semibold text-secondary"
                 >
-                  <span>Explore Research Tracks</span>
+                  <span>Explore Indicative Domains</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
                 <Link

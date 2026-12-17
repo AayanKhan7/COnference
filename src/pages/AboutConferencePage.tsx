@@ -8,16 +8,16 @@ export function AboutConferencePage() {
   return (
     <>
       <PageMeta
-        title="About the Conference"
-        description={`Learn about the vision, objectives, scope, and academic outcomes of ${conferenceConfig.shortName} at Trinity Academy of Engineering, Pune.`}
+        title="About ImCReTE 2027"
+        description={`Learn about ${conferenceConfig.shortName} (${conferenceConfig.fullTitle}), scheduled for ${conferenceConfig.dates.displayText} in ${conferenceConfig.participationMode.displayText}.`}
       />
       <PageHeader
-        eyebrow="Conference Overview"
+        eyebrow={`${conferenceConfig.edition} • ${conferenceConfig.dates.displayText}`}
         title={`About ${conferenceConfig.shortName}`}
         subtitle={conferenceConfig.fullTitle}
         breadcrumbs={[
           { label: 'About' },
-          { label: 'About the Conference' },
+          { label: 'About ImCReTE 2027' },
         ]}
       />
 
@@ -25,20 +25,25 @@ export function AboutConferencePage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 min-w-0 space-y-4">
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-secondary">
-              Scholarly Vision &amp; Purpose
+              4th Edition — Vision &amp; Organization
             </h2>
             <p className="text-sm sm:text-base text-text-muted leading-relaxed">
-              <strong>{conferenceConfig.shortName}</strong> is designed as a rigorous international
-              forum hosted by {conferenceConfig.venue.institutionName} under{' '}
-              {conferenceConfig.venue.trustName}, Pune, in association with{' '}
-              {conferenceConfig.association.partnerName}. The conference addresses the convergence
-              of transformative engineering systems and cognitive technologies.
+              <strong>{conferenceConfig.shortName}</strong> is the{' '}
+              {conferenceConfig.edition.toLowerCase()} hosted by{' '}
+              {conferenceConfig.venue.institutionName} ({conferenceConfig.venue.trustName}). Jointly
+              organized by the{' '}
+              <strong>
+                Department of Computer Engineering and Research &amp; Development (R&amp;D) Cell
+              </strong>
+              , the conference takes place on{' '}
+              <strong>{conferenceConfig.dates.displayText}</strong> ({conferenceConfig.dates.daysText}
+              ) in <strong>{conferenceConfig.participationMode.displayText}</strong> (online and
+              offline participation).
             </p>
             <p className="text-sm sm:text-base text-text-muted leading-relaxed">
-              By bringing together researchers from computer science, artificial intelligence,
-              electronics, robotics, mechanical, civil, and sustainable energy domains, TECHTONIC
-              2027 seeks to catalyze reproducible scientific methodologies and translational
-              engineering impact.
+              Designed as a truly multidisciplinary forum, ImCReTE 2027 connects Computer, IT,
+              Electronics &amp; Telecommunication, Mechanical, Civil, MCA, and Applied Sciences
+              researchers to share advances in research, technology, and engineering.
             </p>
           </div>
 
@@ -57,24 +62,28 @@ export function AboutConferencePage() {
             <GraduationCap className="w-5 h-5 text-primary" aria-hidden="true" />
             <h3 className="font-display text-lg font-bold text-secondary">Research Objectives</h3>
             <p className="text-sm text-text-muted leading-relaxed">
-              Facilitate rigorous peer-reviewed knowledge exchange bridging foundational theory,
-              experimental benchmarking, and deployable engineering systems.
+              Promote peer-reviewed scientific inquiry across engineering, computing, and applied
+              technologies, bridging academic research and practical deployment.
             </p>
           </div>
           <div className="bg-surface border border-border rounded-lg p-6 space-y-2">
             <Compass className="w-5 h-5 text-primary" aria-hidden="true" />
-            <h3 className="font-display text-lg font-bold text-secondary">Multidisciplinary Scope</h3>
+            <h3 className="font-display text-lg font-bold text-secondary">
+              Hybrid Global Access
+            </h3>
             <p className="text-sm text-text-muted leading-relaxed">
-              Span twelve specialized tracks covering cognitive computing, cybersecurity, embedded
-              hardware, industrial automation, smart infrastructure, and green energy.
+              Conducted in Hybrid Mode so researchers can present in person at TAE Pune or join
+              virtually from international institutions.
             </p>
           </div>
           <div className="bg-surface border border-border rounded-lg p-6 space-y-2">
             <Award className="w-5 h-5 text-primary" aria-hidden="true" />
-            <h3 className="font-display text-lg font-bold text-secondary">Academic Outcomes</h3>
+            <h3 className="font-display text-lg font-bold text-secondary">
+              Proposed Collaborations
+            </h3>
             <p className="text-sm text-text-muted leading-relaxed">
-              Cultivate international academic partnerships, mentored doctoral research dialogue,
-              and high-integrity scholarly proceedings.
+              Proposed academic and publishing associations include Langbustech University (New
+              Jersey, USA) and Springer / ASME Publisher, subject to formal confirmation.
             </p>
           </div>
         </div>
@@ -88,10 +97,10 @@ export function AboutConferencePage() {
             <span>Explore Host Institution (TAE &amp; KJEI)</span>
           </Link>
           <Link
-            to="/call-for-papers"
+            to="/organizing-committee"
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-border bg-white hover:bg-surface text-secondary text-sm font-semibold transition-colors"
           >
-            <span>View Call for Papers</span>
+            <span>View Conference Leadership</span>
           </Link>
         </div>
       </div>

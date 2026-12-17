@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { conferenceConfig } from '../config/conference';
-import { TechtonicLogo } from './TechtonicLogo';
+import { ConferenceWordmark } from './ConferenceWordmark';
 
 export function Footer() {
-  const { institution, association, venue, shortName } = conferenceConfig;
+  const { institution, venue, shortName, organizers, proposedAssociations } = conferenceConfig;
 
   return (
     <footer className="bg-secondary text-white border-t-4 border-primary mt-auto">
@@ -20,27 +20,21 @@ export function Footer() {
                   className="h-10 w-auto object-contain"
                 />
               </div>
-              <TechtonicLogo size="sm" variant="light" />
+              <ConferenceWordmark size="sm" variant="light" />
             </div>
 
-            {association.enabled && (
-              <div className="inline-flex items-center gap-2.5 bg-white rounded-md px-2.5 py-1.5">
-                <img
-                  src="/images/ieee-pune-section.png"
-                  alt="IEEE Pune Section"
-                  className="h-5 w-auto object-contain"
-                />
-                <span className="text-[11px] font-semibold text-secondary">
-                  {association.label} {association.partnerName}
-                </span>
-              </div>
-            )}
-
-            <p className="text-xs sm:text-[13px] text-white/75 leading-relaxed">
-              {conferenceConfig.fullTitle}. Hosted by {venue.trustName}&apos;s{' '}
-              {venue.institutionName}, Pune ({institution.naacGrade}, DTE Code:{' '}
-              {institution.dteCode}).
+            <p className="text-xs sm:text-[13px] text-white/80 leading-relaxed">
+              {conferenceConfig.fullTitle}. Jointly organized by {organizers}.
             </p>
+
+            <div className="rounded-md bg-white/5 border border-white/10 p-3 space-y-1">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-accent">
+                Proposed Associations
+              </p>
+              <p className="text-xs text-white/80 leading-relaxed">
+                {proposedAssociations.map((a) => `${a.name} (${a.locationOrScope})`).join(' • ')}
+              </p>
+            </div>
 
             <div className="flex flex-wrap gap-2">
               {(
@@ -73,7 +67,7 @@ export function Footer() {
             <ul className="space-y-2 text-[13px] text-white/75">
               <li>
                 <Link to="/about-conference" className="hover:text-white transition-colors">
-                  About Conference
+                  About ImCReTE 2027
                 </Link>
               </li>
               <li>
@@ -112,7 +106,7 @@ export function Footer() {
           {/* Column 3: Authors & Governance */}
           <div className="lg:col-span-3 min-w-0 space-y-3">
             <h2 className="font-display text-xs font-semibold uppercase tracking-wider text-accent">
-              Authors &amp; Governance
+              Authors &amp; Committees
             </h2>
             <ul className="space-y-2 text-[13px] text-white/75">
               <li>
@@ -132,17 +126,17 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/downloads" className="hover:text-white transition-colors">
-                  Downloads &amp; Templates
+                  Downloads &amp; Resources
                 </Link>
               </li>
               <li>
                 <Link to="/publication" className="hover:text-white transition-colors">
-                  Publication &amp; Indexing
+                  Publication &amp; Associations
                 </Link>
               </li>
               <li>
                 <Link to="/organizing-committee" className="hover:text-white transition-colors">
-                  Committees
+                  Organizing Committee
                 </Link>
               </li>
               <li>
@@ -190,7 +184,7 @@ export function Footer() {
                   </a>
                 </div>
               </div>
-              <div className="flex flex-wrap gap-4 pt-1">
+              <div className="pt-1">
                 <a
                   href={institution.officialWebsite}
                   target="_blank"
@@ -200,17 +194,6 @@ export function Footer() {
                   <span>kjei.edu.in/trinityacademy</span>
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
-                {association.enabled && (
-                  <a
-                    href={association.partnerUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-white hover:text-accent transition-colors"
-                  >
-                    <span>ieeepunesection.org</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
-                )}
               </div>
             </div>
           </div>
@@ -218,8 +201,8 @@ export function Footer() {
 
         <div className="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-white/65">
           <p>
-            &copy; {conferenceConfig.year} {shortName} &mdash; {venue.institutionName},{' '}
-            {venue.trustName}, Pune.
+            &copy; {conferenceConfig.year} {shortName} ({conferenceConfig.edition}) &mdash;{' '}
+            {venue.institutionName}, {venue.trustName}.
           </p>
           <div className="flex items-center gap-4">
             <Link to="/privacy-policy" className="hover:text-white transition-colors">

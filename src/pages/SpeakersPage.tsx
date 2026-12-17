@@ -12,12 +12,12 @@ export function SpeakersPage() {
     <>
       <PageMeta
         title="Keynote Speakers"
-        description="Distinguished keynote and plenary speakers for TECHTONIC 2027 at Trinity Academy of Engineering, Pune."
+        description="Distinguished keynote and plenary speakers for ImCReTE 2027 at Trinity Academy of Engineering, Pune."
       />
       <PageHeader
         eyebrow="Plenary & Invited Lectures"
         title="Keynote Speakers"
-        subtitle="Distinguished researchers, academicians, and industry leaders invited to address TECHTONIC 2027."
+        subtitle="Distinguished researchers, academicians, and industry leaders invited to address ImCReTE 2027."
         breadcrumbs={[
           { label: 'Committees' },
           { label: 'Keynote Speakers' },

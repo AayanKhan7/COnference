@@ -9,12 +9,12 @@ export function ImportantDatesPage() {
     <>
       <PageMeta
         title="Important Dates"
-        description="Official milestone timeline for manuscript submission, acceptance notification, registration, and conference dates for TECHTONIC 2027."
+        description="Official milestone timeline for ImCReTE 2027 (2nd & 3rd April 2027, Hybrid Mode) at Trinity Academy of Engineering, Pune."
       />
       <PageHeader
         eyebrow="Schedule & Milestones"
         title="Important Dates"
-        subtitle="Key submission, peer-review, registration, and conference commencement milestones for TECHTONIC 2027."
+        subtitle="Conference dates (2nd & 3rd April 2027) and upcoming submission and registration milestones for ImCReTE 2027."
         breadcrumbs={[
           { label: 'Program' },
           { label: 'Important Dates' },
@@ -25,8 +25,9 @@ export function ImportantDatesPage() {
         <div className="bg-surface border border-border rounded-lg p-4 flex items-start gap-3 text-sm text-text-muted">
           <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
           <p>
-            Official dates are under institutional confirmation. Unconfirmed milestones display{' '}
-            <strong>To be announced</strong> and will be updated centrally once ratified.
+            Conference dates are confirmed for <strong>2nd &amp; 3rd April 2027</strong> (Friday
+            &amp; Saturday, Hybrid Mode). Submission and registration milestones marked{' '}
+            <strong>To be announced</strong> will be updated once finalized.
           </p>
         </div>
 

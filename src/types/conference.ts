@@ -43,18 +43,32 @@ export interface BrochureAsset {
   unavailableReason: string;
 }
 
+export interface ProposedAssociation {
+  id: string;
+  name: string;
+  locationOrScope: string;
+  role: 'Academic Partner (Proposed)' | 'Publishing Partner (Proposed)';
+  status: 'Proposed';
+}
+
 export interface ConferenceConfig {
   shortName: string;
+  namePrefix: string;
   year: number;
   edition: string;
+  editionOrdinal: string;
   fullTitle: string;
   theme: string | null;
+  organizers: string;
+  noticeDate: string;
   stage: ConferenceStage;
   dates: {
     confirmed: boolean;
     displayText: string;
+    daysText: string;
     startDateISO: string | null;
     endDateISO: string | null;
+    commencementTimeLabel: string;
   };
   venue: {
     shortName: string;
@@ -70,6 +84,7 @@ export interface ConferenceConfig {
   participationMode: {
     confirmed: boolean;
     displayText: string;
+    detailText: string;
   };
   institution: {
     officialWebsite: string;
@@ -91,14 +106,7 @@ export interface ConferenceConfig {
       twitter: string;
     };
   };
-  association: {
-    enabled: boolean;
-    label: string;
-    partnerName: string;
-    partnerUrl: string;
-    studentBranchName: string;
-    conferenceRecordNumber: string | null;
-  };
+  proposedAssociations: ProposedAssociation[];
   submissionPortal: ConferencePortal;
   registrationPortal: ConferencePortal;
   brochure: BrochureAsset;
@@ -106,7 +114,7 @@ export interface ConferenceConfig {
 
 export interface AnnouncementItem {
   id: string;
-  category: 'Notice' | 'Call for Papers' | 'Deadline' | 'Registration' | 'Schedule';
+  category: 'Official Notice' | 'Call for Papers' | 'Leadership' | 'Dates' | 'Publication';
   title: string;
   summary: string;
   dateLabel: string;
@@ -150,8 +158,8 @@ export interface CommitteeMember {
   id: string;
   name: string;
   designation: string;
+  department?: string;
   affiliation: string;
-  location?: string;
 }
 
 export interface CommitteeGroup {
@@ -161,6 +169,15 @@ export interface CommitteeGroup {
   layout: 'leadership' | 'list';
   members: CommitteeMember[];
   emptyMessage: string;
+}
+
+export interface DepartmentCommitteeGroup {
+  id: string;
+  department: string;
+  members: {
+    name: string;
+    roleNote?: string;
+  }[];
 }
 
 export interface RegistrationCategory {

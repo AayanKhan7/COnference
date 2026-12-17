@@ -9,12 +9,12 @@ export function TechnicalProgramCommitteePage() {
     <>
       <PageMeta
         title="Technical Program Committee"
-        description="Technical Program Committee Chairs and Peer-Review Board for TECHTONIC 2027 at Trinity Academy of Engineering, Pune."
+        description="Technical Program Committee Chairs and Peer-Review Board for ImCReTE 2027 at Trinity Academy of Engineering, Pune."
       />
       <PageHeader
         eyebrow="Peer-Review Governance"
         title="Technical Program Committee"
-        subtitle="Track chairs and domain peer reviewers upholding technical rigor across all twelve tracks."
+        subtitle="Track chairs and domain peer reviewers upholding technical rigor across ImCReTE 2027."
         breadcrumbs={[
           { label: 'Committees' },
           { label: 'Technical Program Committee' },

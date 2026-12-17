@@ -12,7 +12,7 @@ export function ContactFaqPage() {
     <>
       <PageMeta
         title="Contact & FAQ"
-        description="Official contact details, conference secretariat information, and frequently asked questions for TECHTONIC 2027 at TAE Pune."
+        description="Official contact details, conference secretariat information, and frequently asked questions for ImCReTE 2027 at TAE Pune."
       />
       <PageHeader
         eyebrow="Support & Inquiries"

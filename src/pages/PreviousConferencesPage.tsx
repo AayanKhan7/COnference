@@ -9,12 +9,12 @@ export function PreviousConferencesPage() {
     <>
       <PageMeta
         title="Previous Conferences"
-        description="Archive of past TECHTONIC international conference editions hosted by Trinity Academy of Engineering, Pune."
+        description="Archive of earlier ImCReTE conference editions associated with Trinity Academy of Engineering, Pune."
       />
       <PageHeader
         eyebrow="Conference Archive"
         title="Previous Conferences"
-        subtitle="Historical archive of TECHTONIC editions, published proceedings links, and event highlights."
+        subtitle="Historical archive for the 1st–3rd ImCReTE editions leading up to the 4th edition in April 2027."
         breadcrumbs={[
           { label: 'Explore' },
           { label: 'Previous Conferences' },
@@ -41,13 +41,13 @@ export function PreviousConferencesPage() {
             <Info className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
             <div className="space-y-2">
               <h3 className="font-display text-lg font-bold text-secondary">
-                Inaugural Edition — TECHTONIC 2027
+                4th International Edition — ImCReTE 2027 (2nd &amp; 3rd April 2027)
               </h3>
               <p className="text-sm sm:text-base text-text-muted leading-relaxed max-w-3xl">
-                TECHTONIC 2027 is the inaugural edition of this international conference series at
-                Trinity Academy of Engineering, Pune. Verified statistics, proceedings links,
-                brochures, and keynote highlights from completed editions will be archived here
-                following the 2027 conference.
+                ImCReTE 2027 marks the 4th edition of the International Multidisciplinary
+                Conference on Research, Technology &amp; Engineering. Verified proceedings links,
+                brochures, and archival records from earlier editions will be published here once
+                compiled by the organizing committee.
               </p>
             </div>
           </div>

@@ -18,7 +18,7 @@ export function VenuePage() {
     <>
       <PageMeta
         title="Venue & Accommodation"
-        description="Campus address, directions, Pune transit connectivity, and accommodation guidance for TECHTONIC 2027 at TAE Pune."
+        description="Campus address, directions, Pune transit connectivity, and accommodation guidance for ImCReTE 2027 (Hybrid Mode) at TAE Pune."
       />
       <PageHeader
         eyebrow="Travel & Campus Guide"

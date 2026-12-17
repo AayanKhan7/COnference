@@ -9,7 +9,7 @@ export function AdvisoryCommitteePage() {
     <>
       <PageMeta
         title="Advisory Committee"
-        description="International and National Advisory Committees for TECHTONIC 2027 at Trinity Academy of Engineering, Pune."
+        description="International and National Advisory Committees for ImCReTE 2027 at Trinity Academy of Engineering, Pune."
       />
       <PageHeader
         eyebrow="Academic Counsel"
