@@ -21,6 +21,7 @@ import {
   conferenceLeadership,
   importantDates,
   keynoteSpeakers,
+  previousEditions,
   researchTracks,
 } from '../config/conference';
 import { AnnouncementsBar } from '../components/AnnouncementsBar';
@@ -500,11 +501,83 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 9. SPEAKERS, PUBLICATION & VENUE QUICK PORTALS */}
-      <section className="py-12 sm:py-16 bg-surface">
+      {/* 9. OUR CONFERENCE LEGACY — Editorial Preview of Previous Conferences */}
+      <section id="legacy" className="scroll-mt-24 py-12 sm:py-16 bg-surface border-b border-border">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-2 mb-1.5">
+                <span className="w-6 h-[2px] bg-primary" aria-hidden="true" />
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+                  Trinity Academy of Engineering
+                </p>
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-secondary tracking-tight">
+                Our Conference Legacy
+              </h2>
+              <p className="text-sm sm:text-base text-text-muted mt-1.5">
+                Advancing research, innovation and academic collaboration through institutional
+                international conferences hosted at TAE, Pune.
+              </p>
+            </div>
+            <Link
+              to="/previous-conferences"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dark shrink-0"
+            >
+              <span>View All Previous Conferences</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="bg-white border border-border rounded-lg divide-y divide-border">
+            {previousEditions.map((item) => (
+              <article
+                key={item.id}
+                className="p-5 sm:px-6 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6 min-w-0">
+                  <div className="shrink-0 sm:w-32">
+                    <span className="font-display text-lg font-extrabold text-primary tabular-nums">
+                      {item.year}
+                    </span>
+                    <p className="text-xs text-text-subtle">{item.date}</p>
+                  </div>
+
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-display text-base sm:text-lg font-bold text-secondary">
+                        {item.name}
+                      </h3>
+                      {item.editionLabel && (
+                        <span className="px-2 py-0.5 rounded bg-surface border border-border text-[11px] font-semibold text-text-subtle">
+                          {item.editionLabel}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs sm:text-sm text-text-muted leading-snug">
+                      {item.fullTitle}
+                    </p>
+                  </div>
+                </div>
+
+                <Link
+                  to={`/previous-conferences/${item.slug}`}
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-secondary hover:text-primary whitespace-nowrap shrink-0"
+                >
+                  <span>View conference details</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. SPEAKERS, PUBLICATION & VENUE QUICK PORTALS */}
+      <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <article className="border border-border rounded-lg p-6 bg-white flex flex-col justify-between">
+            <article className="border border-border rounded-lg p-6 bg-surface flex flex-col justify-between">
               <div className="space-y-2.5">
                 <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
                   <Mic2 className="w-4 h-4" aria-hidden="true" />
@@ -528,7 +601,7 @@ export function HomePage() {
               </div>
             </article>
 
-            <article className="border border-border rounded-lg p-6 bg-white flex flex-col justify-between">
+            <article className="border border-border rounded-lg p-6 bg-surface flex flex-col justify-between">
               <div className="space-y-2.5">
                 <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
                   <ShieldCheck className="w-4 h-4" aria-hidden="true" />
@@ -552,7 +625,7 @@ export function HomePage() {
               </div>
             </article>
 
-            <article className="border border-border rounded-lg p-6 bg-white flex flex-col justify-between">
+            <article className="border border-border rounded-lg p-6 bg-surface flex flex-col justify-between">
               <div className="space-y-2.5">
                 <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
                   <MapPin className="w-4 h-4" aria-hidden="true" />

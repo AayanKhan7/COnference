@@ -725,8 +725,103 @@ export const scheduleFramework: ScheduleDay[] = [
   },
 ];
 
-// Archive of prior ImCReTE editions (1st–3rd editions) is kept empty until verified records are provided.
-export const previousEditions: ArchiveEdition[] = [];
+// Verified historical conference archive (reverse chronological order).
+// Optional poster/brochure/committee/speaker/gallery fields remain null/empty until source files are added.
+export const previousEditions: ArchiveEdition[] = [
+  {
+    id: 'arch-imcrete-2026',
+    slug: 'imcrete-2026',
+    name: 'ImCReTE 2026',
+    editionLabel: '3rd Edition',
+    isImcreteSeries: true,
+    fullTitle:
+      '3rd International Multidisciplinary Conference on Research, Technology & Engineering',
+    year: 2026,
+    date: '11th April 2026',
+    description:
+      'Third edition of the ImCReTE international multidisciplinary conference series hosted by Trinity Academy of Engineering, Pune in Hybrid Mode in association with University of Colombo, Sri Lanka.',
+    institution: 'Trinity Academy of Engineering, Pune',
+    mode: 'Hybrid Mode',
+    convener: null,
+    associations: ['University of Colombo, Sri Lanka'],
+    isbn: '978-81-999684-1-7',
+    publicationNotice:
+      'The archived conference poster announced ISBN proceedings (ISBN: 978-81-999684-1-7) and publication opportunities for selected papers in Springer, subject to its stated policies.',
+    posterImage: null,
+    brochureUrl: null,
+    websiteUrl: 'https://kjei.edu.in/imcrete2026/index.html',
+    researchAreas: [
+      'Multidisciplinary Research',
+      'Technology & Engineering',
+      'Applied Sciences & Computing',
+    ],
+    speakers: [],
+    committeeMembers: [],
+    galleryImages: [],
+  },
+  {
+    id: 'arch-icseti-2023',
+    slug: 'icseti-2023',
+    name: 'ICSETI 2023',
+    editionLabel: 'TAE Hosted Conference',
+    isImcreteSeries: false,
+    fullTitle: 'International Conference on Science, Engineering & Technological Innovations',
+    year: 2023,
+    date: '30th September 2023',
+    description:
+      'Focused on research, technological advancements and innovation across engineering, science and management. Organized by Trinity Academy of Engineering, Pune (separate conference series).',
+    institution: 'Trinity Academy of Engineering, Pune',
+    mode: null,
+    convener: 'Dr. Mukund B. Wagh',
+    associations: [],
+    isbn: null,
+    publicationNotice: null,
+    posterImage: null,
+    brochureUrl: null,
+    websiteUrl: null,
+    researchAreas: ['Engineering', 'Science', 'Management', 'Technological Innovations'],
+    speakers: [],
+    committeeMembers: [
+      {
+        name: 'Dr. Mukund B. Wagh',
+        role: 'Convener',
+        department: 'Trinity Academy of Engineering, Pune',
+      },
+    ],
+    galleryImages: [],
+  },
+  {
+    id: 'arch-icgrthe-2023',
+    slug: 'icgrthe-2023',
+    name: 'ICGRTHE 2023',
+    editionLabel: 'TAE Hosted Conference',
+    isImcreteSeries: false,
+    fullTitle: 'International Conference on Global Research Trends in Higher Education',
+    year: 2023,
+    date: '30th September 2023',
+    description:
+      'Focused on multidisciplinary academic research across arts, social sciences, humanities and higher education. Organized by Trinity Academy of Engineering, Pune (separate conference series).',
+    institution: 'Trinity Academy of Engineering, Pune',
+    mode: null,
+    convener: 'Dr. Manoj K. Chaudhary',
+    associations: [],
+    isbn: null,
+    publicationNotice: null,
+    posterImage: null,
+    brochureUrl: null,
+    websiteUrl: null,
+    researchAreas: ['Arts', 'Social Sciences', 'Humanities', 'Higher Education'],
+    speakers: [],
+    committeeMembers: [
+      {
+        name: 'Dr. Manoj K. Chaudhary',
+        role: 'Convener',
+        department: 'Trinity Academy of Engineering, Pune',
+      },
+    ],
+    galleryImages: [],
+  },
+];
 
 export const galleryPhotos: GalleryPhoto[] = [
   {

@@ -22,6 +22,8 @@ const navItems: NavItem[] = [
     children: [
       { label: 'About ImCReTE 2027', to: '/about-conference' },
       { label: 'About TAE & KJEI', to: '/about-tae' },
+      { label: 'Campus Gallery', to: '/gallery' },
+      { label: 'Venue & Accommodation', to: '/venue' },
     ],
   },
   {
@@ -53,11 +55,12 @@ const navItems: NavItem[] = [
     ],
   },
   {
-    label: 'Explore',
+    label: 'Previous Conferences',
     children: [
-      { label: 'Previous Conferences', to: '/previous-conferences' },
-      { label: 'Campus Gallery', to: '/gallery' },
-      { label: 'Venue & Accommodation', to: '/venue' },
+      { label: 'All Conferences', to: '/previous-conferences' },
+      { label: 'ImCReTE 2026', to: '/previous-conferences/imcrete-2026' },
+      { label: 'ICSETI 2023', to: '/previous-conferences/icseti-2023' },
+      { label: 'ICGRTHE 2023', to: '/previous-conferences/icgrthe-2023' },
     ],
   },
   { label: 'Contact & FAQ', to: '/contact' },
@@ -104,7 +107,12 @@ export function Header() {
     if (item.to) {
       return item.to === '/' ? location.pathname === '/' : location.pathname.startsWith(item.to);
     }
-    return item.children?.some((child) => location.pathname === child.to);
+    return item.children?.some(
+      (child) =>
+        location.pathname === child.to ||
+        (child.to === '/previous-conferences' &&
+          location.pathname.startsWith('/previous-conferences'))
+    );
   };
 
   return (
@@ -183,7 +191,7 @@ export function Header() {
                       aria-haspopup="menu"
                       aria-expanded={isOpen}
                       onClick={() => setOpenDropdown(isOpen ? null : item.label)}
-                      className={`inline-flex items-center gap-1 px-2.5 xl:px-3 py-2 rounded-md text-[13px] xl:text-[13.5px] font-medium whitespace-nowrap transition-colors ${
+                      className={`inline-flex items-center gap-1 px-2 xl:px-3 py-2 rounded-md text-[12.5px] xl:text-[13.5px] font-medium whitespace-nowrap transition-colors ${
                         active
                           ? 'text-primary bg-primary-tint font-semibold'
                           : 'text-text hover:text-primary hover:bg-surface'
@@ -229,7 +237,7 @@ export function Header() {
                 <Link
                   key={item.label}
                   to={item.to ?? '/'}
-                  className={`px-2.5 xl:px-3 py-2 rounded-md text-[13px] xl:text-[13.5px] font-medium whitespace-nowrap transition-colors ${
+                  className={`px-2 xl:px-3 py-2 rounded-md text-[12.5px] xl:text-[13.5px] font-medium whitespace-nowrap transition-colors ${
                     active
                       ? 'text-primary bg-primary-tint font-semibold'
                       : 'text-text hover:text-primary hover:bg-surface'
@@ -244,7 +252,7 @@ export function Header() {
           <div className="flex items-center gap-2 shrink-0">
             <Link
               to={primaryCtaLink}
-              className="hidden sm:inline-flex items-center justify-center px-3.5 xl:px-4 py-2 rounded-md bg-primary hover:bg-primary-dark text-white text-[13px] font-semibold whitespace-nowrap transition-colors"
+              className="hidden sm:inline-flex items-center justify-center px-3 xl:px-4 py-2 rounded-md bg-primary hover:bg-primary-dark text-white text-[12.5px] xl:text-[13px] font-semibold whitespace-nowrap transition-colors"
             >
               {primaryCtaLabel}
             </Link>

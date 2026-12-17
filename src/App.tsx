@@ -15,6 +15,7 @@ import { ImportantDatesPage } from './pages/ImportantDatesPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { OrganizingCommitteePage } from './pages/OrganizingCommitteePage';
 import { PaperSubmissionPage } from './pages/PaperSubmissionPage';
+import { PreviousConferenceDetailPage } from './pages/PreviousConferenceDetailPage';
 import { PreviousConferencesPage } from './pages/PreviousConferencesPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { PublicationPage } from './pages/PublicationPage';
@@ -78,6 +79,7 @@ export function App() {
             <Route path="/publication" element={<PublicationPage />} />
             <Route path="/downloads" element={<DownloadsPage />} />
             <Route path="/previous-conferences" element={<PreviousConferencesPage />} />
+            <Route path="/previous-conferences/:slug" element={<PreviousConferenceDetailPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/venue" element={<VenuePage />} />
             <Route path="/contact" element={<ContactFaqPage />} />

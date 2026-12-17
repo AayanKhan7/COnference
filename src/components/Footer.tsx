@@ -140,6 +140,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/previous-conferences" className="hover:text-white transition-colors">
+                  Previous Conferences
+                </Link>
+              </li>
+              <li>
                 <Link to="/gallery" className="hover:text-white transition-colors">
                   Campus Gallery
                 </Link>

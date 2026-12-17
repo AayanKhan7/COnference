@@ -219,12 +219,28 @@ export interface ScheduleDay {
 }
 
 export interface ArchiveEdition {
+  id: string;
+  slug: string;
+  name: string;
+  editionLabel: string | null;
+  isImcreteSeries: boolean;
+  fullTitle: string;
   year: number;
-  title: string;
-  dates: string;
-  highlights: string[];
-  brochureUrl?: string;
-  proceedingsUrl?: string;
+  date: string;
+  description: string;
+  institution: string;
+  mode: string | null;
+  convener: string | null;
+  associations: string[];
+  isbn: string | null;
+  publicationNotice: string | null;
+  posterImage: string | null;
+  brochureUrl: string | null;
+  websiteUrl: string | null;
+  researchAreas: string[];
+  speakers: { name: string; affiliation: string; role?: string }[];
+  committeeMembers: { name: string; role: string; department?: string }[];
+  galleryImages: { src: string; alt: string; caption: string }[];
 }
 
 export interface GalleryPhoto {
