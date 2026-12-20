@@ -12,9 +12,8 @@ export function TechnicalProgramCommitteePage() {
         description="Technical Program Committee Chairs and Peer-Review Board for ImCReTE 2027 at Trinity Academy of Engineering, Pune."
       />
       <PageHeader
-        eyebrow="Peer-Review Governance"
         title="Technical Program Committee"
-        subtitle="Track chairs and domain peer reviewers upholding technical rigor across ImCReTE 2027."
+        subtitle="Meet the chairs and reviewers responsible for paper selection."
         breadcrumbs={[
           { label: 'Committees' },
           { label: 'Technical Program Committee' },

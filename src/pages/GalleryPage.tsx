@@ -11,9 +11,8 @@ export function GalleryPage() {
         description="Verified photographs of Trinity Academy of Engineering campus, central library, and academic facilities in Pune."
       />
       <PageHeader
-        eyebrow="Visual Showcase"
         title="Campus & Academic Gallery"
-        subtitle="Verified photography of Trinity Academy of Engineering, Pune. Filter by category or open any photograph in full view."
+        subtitle="A look around the campus, library and laboratories at Trinity Academy of Engineering."
         breadcrumbs={[
           { label: 'Explore' },
           { label: 'Gallery' },

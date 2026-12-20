@@ -55,7 +55,7 @@ const navItems: NavItem[] = [
     ],
   },
   {
-    label: 'Previous Conferences',
+    label: 'Archive',
     children: [
       { label: 'All Conferences', to: '/previous-conferences' },
       { label: 'ImCReTE 2026', to: '/previous-conferences/imcrete-2026' },
@@ -63,7 +63,7 @@ const navItems: NavItem[] = [
       { label: 'ICGRTHE 2023', to: '/previous-conferences/icgrthe-2023' },
     ],
   },
-  { label: 'Contact & FAQ', to: '/contact' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 export function Header() {
@@ -82,10 +82,14 @@ export function Header() {
     function handleOutsideClick(event: MouseEvent) {
       if (navRef.current && !navRef.current.contains(event.target as Node)) {
         setOpenDropdown(null);
+        setMobileOpen(false);
       }
     }
     function handleEscape(event: KeyboardEvent) {
       if (event.key === 'Escape') {
+        navRef.current?.querySelector<HTMLButtonElement>(
+          'nav[aria-label="Main navigation"] button[aria-expanded="true"], button[aria-label="Close navigation menu"]'
+        )?.focus();
         setOpenDropdown(null);
         setMobileOpen(false);
       }
@@ -118,7 +122,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-border" ref={navRef}>
       {/* Institutional Utility Strip */}
-      <div className="bg-secondary text-white text-xs overflow-hidden">
+      <div className="bg-secondary text-white text-label overflow-hidden">
         <div className="max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
             <span className="font-semibold tracking-wide truncate">
@@ -130,7 +134,7 @@ export function Header() {
             <span className="text-white/85 hidden sm:inline truncate">
               Trinity Academy of Engineering, Pune
             </span>
-            <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded bg-primary text-[10px] font-semibold tracking-wide text-white shrink-0">
+            <span className="hidden lg:inline-flex items-center px-2 py-0.5 rounded bg-white/10 text-label font-semibold tracking-wide text-white shrink-0">
               {conferenceConfig.institution.naacGrade}
             </span>
           </div>
@@ -159,7 +163,7 @@ export function Header() {
 
       {/* Main Sticky Navigation */}
       <div className="max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="h-[66px] flex items-center justify-between gap-3">
+        <div className="h-[76px] flex items-center justify-between gap-3">
           <Link
             to="/"
             className="flex items-center gap-2.5 min-w-0 shrink-0 focus-visible:rounded-md"
@@ -183,15 +187,15 @@ export function Header() {
                   <div
                     key={item.label}
                     className="relative"
-                    onMouseEnter={() => setOpenDropdown(item.label)}
-                    onMouseLeave={() => setOpenDropdown(null)}
+                    onBlur={(event) => {
+                      if (!event.currentTarget.contains(event.relatedTarget)) setOpenDropdown(null);
+                    }}
                   >
                     <button
                       type="button"
-                      aria-haspopup="menu"
                       aria-expanded={isOpen}
                       onClick={() => setOpenDropdown(isOpen ? null : item.label)}
-                      className={`inline-flex items-center gap-1 px-2 xl:px-3 py-2 rounded-md text-[12.5px] xl:text-[13.5px] font-medium whitespace-nowrap transition-colors ${
+                      className={`inline-flex items-center gap-1 px-2 xl:px-3 py-2 rounded-md text-xs font-medium whitespace-nowrap transition-colors ${
                         active
                           ? 'text-primary bg-primary-tint font-semibold'
                           : 'text-text hover:text-primary hover:bg-surface'
@@ -207,7 +211,7 @@ export function Header() {
                     </button>
 
                     {isOpen && (
-                      <div role="menu" className="absolute left-0 top-full pt-1.5 w-64 z-50">
+                      <div className="absolute left-0 top-full pt-1.5 w-64 z-50">
                         <div className="bg-white border border-border rounded-lg shadow-sm py-1.5">
                           {item.children.map((sub) => {
                             const subActive = location.pathname === sub.to;
@@ -215,8 +219,8 @@ export function Header() {
                               <Link
                                 key={sub.to}
                                 to={sub.to}
-                                role="menuitem"
-                                className={`block px-4 py-2 text-[13.5px] transition-colors ${
+                                aria-current={subActive ? 'page' : undefined}
+                                className={`block px-4 py-2 text-xs transition-colors ${
                                   subActive
                                     ? 'bg-primary-tint text-primary font-semibold'
                                     : 'text-text hover:bg-surface hover:text-primary'
@@ -237,7 +241,8 @@ export function Header() {
                 <Link
                   key={item.label}
                   to={item.to ?? '/'}
-                  className={`px-2 xl:px-3 py-2 rounded-md text-[12.5px] xl:text-[13.5px] font-medium whitespace-nowrap transition-colors ${
+                  aria-current={location.pathname === item.to ? 'page' : undefined}
+                  className={`px-2 xl:px-3 py-2 rounded-md text-xs font-medium whitespace-nowrap transition-colors ${
                     active
                       ? 'text-primary bg-primary-tint font-semibold'
                       : 'text-text hover:text-primary hover:bg-surface'
@@ -252,9 +257,9 @@ export function Header() {
           <div className="flex items-center gap-2 shrink-0">
             <Link
               to={primaryCtaLink}
-              className="hidden sm:inline-flex items-center justify-center px-3 xl:px-4 py-2 rounded-md bg-primary hover:bg-primary-dark text-white text-[12.5px] xl:text-[13px] font-semibold whitespace-nowrap transition-colors"
+              className="hidden sm:inline-flex items-center justify-center px-3 xl:px-4 py-2 rounded-md bg-primary hover:bg-primary-dark text-white text-xs font-semibold whitespace-nowrap transition-colors"
             >
-              {primaryCtaLabel}
+              {primaryCtaLabel} <ArrowUpRight className="ml-2 w-4 h-4" />
             </Link>
 
             <button
@@ -276,7 +281,7 @@ export function Header() {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-border bg-white max-h-[calc(100vh-104px)] overflow-y-auto shadow-sm">
+        <div className="lg:hidden border-t border-border bg-white max-h-[calc(100dvh-113px)] overflow-y-auto shadow-sm">
           <nav aria-label="Mobile navigation" className="px-4 py-4 space-y-1">
             {navItems.map((item) => {
               if (item.children) {
@@ -301,6 +306,7 @@ export function Header() {
                           <Link
                             key={sub.to}
                             to={sub.to}
+                            aria-current={location.pathname === sub.to ? 'page' : undefined}
                             className="block px-3 py-2 text-sm text-text-muted hover:text-primary rounded-md hover:bg-surface"
                           >
                             {sub.label}
@@ -316,6 +322,7 @@ export function Header() {
                 <Link
                   key={item.label}
                   to={item.to ?? '/'}
+                  aria-current={location.pathname === item.to ? 'page' : undefined}
                   className="block px-3 py-3 text-sm font-semibold text-secondary hover:text-primary hover:bg-surface rounded-md"
                 >
                   {item.label}

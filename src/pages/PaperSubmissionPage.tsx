@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { AlertCircle, ArrowRight, ArrowUpRight, CheckCircle2, FileText } from 'lucide-react';
-import { conferenceConfig } from '../config/conference';
+import { submissionUrl, conferenceConfig } from '../config/conference';
 import { PageHeader } from '../components/PageHeader';
 import { PageMeta } from '../components/PageMeta';
 
@@ -14,9 +14,8 @@ export function PaperSubmissionPage() {
         description="Paper submission workflow, portal availability, and author checklist for ImCReTE 2027 at TAE Pune."
       />
       <PageHeader
-        eyebrow="Manuscript Portal"
         title="Paper Submission"
-        subtitle="Submission workflow, platform readiness, and author pre-submission checklist for ImCReTE 2027."
+        subtitle="Check whether submissions are open and what to prepare before you upload your paper."
         breadcrumbs={[
           { label: 'Authors' },
           { label: 'Paper Submission' },
@@ -28,31 +27,31 @@ export function PaperSubmissionPage() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2.5 max-w-2xl">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
-                {submissionPortal.available ? (
+                {submissionUrl ? (
                   <CheckCircle2 className="w-4 h-4 text-success" aria-hidden="true" />
                 ) : (
                   <AlertCircle className="w-4 h-4 text-primary" aria-hidden="true" />
                 )}
                 <span>
-                  {submissionPortal.available
+                  {submissionUrl
                     ? 'Submission Portal Active'
                     : 'Submission Portal — Opening Soon'}
                 </span>
               </div>
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-secondary">
+              <h2 className="section-heading text-secondary">
                 {submissionPortal.platformName}
               </h2>
               <p className="text-sm text-text-muted leading-relaxed">
-                {submissionPortal.available
+                {submissionUrl
                   ? 'Upload your formatted PDF manuscript directly via the official submission portal.'
                   : submissionPortal.unavailableReason}
               </p>
             </div>
 
             <div className="shrink-0">
-              {submissionPortal.available && submissionPortal.url ? (
+              {submissionUrl ? (
                 <a
-                  href={submissionPortal.url}
+                  href={submissionUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-primary hover:bg-primary-dark text-white text-sm font-semibold"
@@ -77,7 +76,7 @@ export function PaperSubmissionPage() {
         </section>
 
         <section className="space-y-5">
-          <h2 className="font-display text-xl font-bold text-secondary">
+          <h2 className="section-heading text-secondary">
             Step-by-Step Submission Workflow
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">

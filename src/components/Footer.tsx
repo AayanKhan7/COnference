@@ -23,12 +23,12 @@ export function Footer() {
               <ConferenceWordmark size="sm" variant="light" />
             </div>
 
-            <p className="text-xs sm:text-[13px] text-white/80 leading-relaxed">
+            <p className="text-xs text-white/80 leading-relaxed">
               {conferenceConfig.fullTitle}. Jointly organized by {organizers}.
             </p>
 
             <div className="rounded-md bg-white/5 border border-white/10 p-3 space-y-1">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-accent">
+              <p className="text-label font-semibold uppercase tracking-wider text-accent">
                 Proposed Associations
               </p>
               <p className="text-xs text-white/80 leading-relaxed">
@@ -51,7 +51,7 @@ export function Footer() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-2.5 py-1 rounded border border-white/15 text-[11px] font-medium text-white/80 hover:text-white hover:border-white/40 transition-colors"
+                  className="px-2.5 py-1 rounded border border-white/15 text-label font-medium text-white/80 hover:text-white hover:border-white/40 transition-colors"
                 >
                   {label}
                 </a>
@@ -64,7 +64,7 @@ export function Footer() {
             <h2 className="font-display text-xs font-semibold uppercase tracking-wider text-accent">
               Conference
             </h2>
-            <ul className="space-y-2 text-[13px] text-white/75">
+            <ul className="space-y-2 text-xs text-white/75">
               <li>
                 <Link to="/about-conference" className="hover:text-white transition-colors">
                   About ImCReTE 2027
@@ -108,7 +108,7 @@ export function Footer() {
             <h2 className="font-display text-xs font-semibold uppercase tracking-wider text-accent">
               Authors &amp; Committees
             </h2>
-            <ul className="space-y-2 text-[13px] text-white/75">
+            <ul className="space-y-2 text-xs text-white/75">
               <li>
                 <Link to="/author-guidelines" className="hover:text-white transition-colors">
                   Author Guidelines
@@ -157,7 +157,7 @@ export function Footer() {
             <h2 className="font-display text-xs font-semibold uppercase tracking-wider text-accent">
               Host Venue &amp; Contact
             </h2>
-            <div className="space-y-2.5 text-[13px] text-white/75">
+            <div className="space-y-2.5 text-xs text-white/75">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
                 <p className="leading-relaxed">

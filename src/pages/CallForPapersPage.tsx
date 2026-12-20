@@ -7,12 +7,12 @@ import {
   GitBranch,
   ShieldAlert,
 } from 'lucide-react';
-import { conferenceConfig } from '../config/conference';
+import { submissionUrl, submissionDeadline, tracksConfirmed, conferenceConfig } from '../config/conference';
 import { PageHeader } from '../components/PageHeader';
 import { PageMeta } from '../components/PageMeta';
 
 export function CallForPapersPage() {
-  const { submissionPortal, dates, participationMode, organizers } = conferenceConfig;
+  const { submissionPortal, dates, participationMode } = conferenceConfig;
 
   return (
     <>
@@ -21,9 +21,8 @@ export function CallForPapersPage() {
         description={`Call for Papers for ${conferenceConfig.shortName} (${dates.displayText}) at Trinity Academy of Engineering, Pune.`}
       />
       <PageHeader
-        eyebrow="Author Invitation"
-        title={`Call for Papers — ${conferenceConfig.shortName}`}
-        subtitle={`Submit original multidisciplinary research for the 4th edition (${dates.displayText}, ${participationMode.displayText}), jointly organized by ${organizers}.`}
+        title="Call for Papers"
+        subtitle="We welcome original, unpublished papers from researchers, students and practising engineers."
         breadcrumbs={[
           { label: 'Program' },
           { label: 'Call for Papers' },
@@ -34,20 +33,18 @@ export function CallForPapersPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-8 min-w-0 space-y-8">
             <section className="space-y-3">
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-secondary">
-                Invitation to Researchers &amp; Academicians
+              <h2 className="section-heading text-secondary">
+                What to submit
               </h2>
               <p className="text-sm sm:text-base text-text-muted leading-relaxed">
-                {conferenceConfig.venue.institutionName} invites original, unpublished full
-                manuscripts for <strong>{conferenceConfig.shortName}</strong> (
-                {conferenceConfig.fullTitle}). Official conference theme and confirmed research
-                tracks will be released shortly; authors may review indicative multidisciplinary
-                domains in the meantime.
+                Prepare a full manuscript for one of the categories below. Explain the problem
+                you studied, how you approached it and what you found.
+                {conferenceConfig.theme && <> Conference theme: {conferenceConfig.theme}</>}
               </p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="font-display text-xl font-bold text-secondary">
+              <h2 className="section-heading text-secondary">
                 Eligible Submission Categories
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -81,7 +78,7 @@ export function CallForPapersPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="font-display text-xl font-bold text-secondary flex items-center gap-2">
+              <h2 className="section-heading text-secondary flex items-center gap-2">
                 <ShieldAlert className="w-5 h-5 text-primary" aria-hidden="true" />
                 Originality &amp; Manuscript Preparation
               </h2>
@@ -104,7 +101,7 @@ export function CallForPapersPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-display text-xl font-bold text-secondary flex items-center gap-2">
+              <h2 className="section-heading text-secondary flex items-center gap-2">
                 <GitBranch className="w-5 h-5 text-primary" aria-hidden="true" />
                 Peer-Review Workflow
               </h2>
@@ -129,7 +126,7 @@ export function CallForPapersPage() {
             </section>
           </div>
 
-          <aside className="lg:col-span-4 min-w-0 space-y-5 lg:sticky lg:top-28">
+          <aside className="lg:col-span-4 min-w-0 space-y-5 lg:sticky lg:top-32">
             <div className="border border-border rounded-lg p-5 bg-surface space-y-4">
               <h2 className="font-display text-lg font-bold text-secondary">Submission Summary</h2>
               <dl className="space-y-3 text-sm">
@@ -147,7 +144,7 @@ export function CallForPapersPage() {
                 </div>
                 <div className="border-b border-border pb-2.5">
                   <dt className="text-xs text-text-subtle">Submission Deadline</dt>
-                  <dd className="font-semibold text-primary mt-0.5">To be announced</dd>
+                  <dd className="font-semibold text-primary mt-0.5">{submissionDeadline}</dd>
                 </div>
                 <div>
                   <dt className="text-xs text-text-subtle">Submission Platform</dt>
@@ -157,9 +154,9 @@ export function CallForPapersPage() {
                 </div>
               </dl>
 
-              {submissionPortal.available && submissionPortal.url ? (
+              {submissionUrl ? (
                 <a
-                  href={submissionPortal.url}
+                  href={submissionUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-primary hover:bg-primary-dark text-white text-sm font-semibold"
@@ -191,7 +188,7 @@ export function CallForPapersPage() {
                   to="/tracks"
                   className="w-full inline-flex items-center justify-between px-3.5 py-2.5 rounded-md border border-border bg-white hover:bg-surface-alt text-xs font-semibold text-secondary"
                 >
-                  <span>Explore Indicative Domains</span>
+                  <span>{tracksConfirmed ? 'Explore Research Tracks' : 'Explore Indicative Domains'}</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
                 <Link

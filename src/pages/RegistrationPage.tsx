@@ -1,5 +1,5 @@
 import { AlertCircle, CreditCard, Info, ShieldCheck } from 'lucide-react';
-import { conferenceConfig, registrationCategories } from '../config/conference';
+import { registrationUrl, conferenceConfig, registrationCategories } from '../config/conference';
 import { PageHeader } from '../components/PageHeader';
 import { PageMeta } from '../components/PageMeta';
 
@@ -13,9 +13,8 @@ export function RegistrationPage() {
         description="Registration categories, fee schedule, eligibility, and policies for ImCReTE 2027 at Trinity Academy of Engineering, Pune."
       />
       <PageHeader
-        eyebrow="Author & Delegate Enrollment"
         title="Registration & Fees"
-        subtitle="Registration categories, fee schedule status, hybrid participation notes, and refund policies for ImCReTE 2027."
+        subtitle="Find your registration category, fees and cancellation terms."
         breadcrumbs={[
           { label: 'Authors' },
           { label: 'Registration & Fees' },
@@ -28,22 +27,24 @@ export function RegistrationPage() {
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
               <AlertCircle className="w-4 h-4" aria-hidden="true" />
               <span>
-                {registrationPortal.available
+                {registrationUrl
                   ? 'Registration Open'
                   : 'Registration Not Yet Open'}
               </span>
             </div>
-            <h2 className="font-display text-xl font-bold text-secondary">
+            <h2 className="section-heading text-secondary">
               {registrationPortal.platformName}
             </h2>
             <p className="text-sm text-text-muted leading-relaxed">
-              {registrationPortal.unavailableReason}
+              {registrationUrl
+                ? 'Use the registration portal to complete your enrollment.'
+                : registrationPortal.unavailableReason}
             </p>
           </div>
 
-          {registrationPortal.available && registrationPortal.url ? (
+          {registrationUrl ? (
             <a
-              href={registrationPortal.url}
+              href={registrationUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center px-5 py-3 rounded-md bg-primary hover:bg-primary-dark text-white text-sm font-semibold shrink-0"
@@ -64,11 +65,11 @@ export function RegistrationPage() {
 
         <section className="space-y-4">
           <div>
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-secondary">
+            <h2 className="section-heading text-secondary">
               Registration Categories &amp; Fee Structure
             </h2>
             <p className="text-sm text-text-muted mt-1">
-              Fee amounts are configurable and will be announced following official approval.
+              Check the fee for your category and registration period before paying.
             </p>
           </div>
 
@@ -117,8 +118,8 @@ export function RegistrationPage() {
               Payment Instructions
             </h3>
             <p className="text-sm text-text-muted leading-relaxed">
-              Verified institutional bank transfer or official payment instructions will be published
-              here when registration opens. Avoid sending funds to unverified third-party links.
+              Follow only the payment instructions issued by the organizers. Avoid sending
+              funds to unverified third-party links.
             </p>
           </div>
 

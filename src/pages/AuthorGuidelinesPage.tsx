@@ -11,9 +11,8 @@ export function AuthorGuidelinesPage() {
         description="Manuscript preparation guidelines, formatting standards, similarity policy, and camera-ready submission workflow for ImCReTE 2027."
       />
       <PageHeader
-        eyebrow="For Prospective Authors"
         title="Author Guidelines"
-        subtitle="Comprehensive guidance on manuscript preparation, academic integrity, peer review, and camera-ready submission."
+        subtitle="How to format your paper, cite sources and prepare for review."
         breadcrumbs={[
           { label: 'Authors' },
           { label: 'Author Guidelines' },
@@ -24,7 +23,7 @@ export function AuthorGuidelinesPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-8 min-w-0 space-y-8">
             <section className="space-y-3">
-              <h2 className="font-display text-xl font-bold text-secondary flex items-center gap-2">
+              <h2 className="section-heading text-secondary flex items-center gap-2">
                 <FileText className="w-5 h-5 text-primary" aria-hidden="true" />
                 1. Manuscript Preparation &amp; Formatting
               </h2>
@@ -47,7 +46,7 @@ export function AuthorGuidelinesPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="font-display text-xl font-bold text-secondary flex items-center gap-2">
+              <h2 className="section-heading text-secondary flex items-center gap-2">
                 <Shield className="w-5 h-5 text-primary" aria-hidden="true" />
                 2. Originality, Plagiarism &amp; Ethics
               </h2>
@@ -69,7 +68,7 @@ export function AuthorGuidelinesPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="font-display text-xl font-bold text-secondary flex items-center gap-2">
+              <h2 className="section-heading text-secondary flex items-center gap-2">
                 <FileCheck className="w-5 h-5 text-primary" aria-hidden="true" />
                 3. Camera-Ready &amp; Presentation Rules
               </h2>

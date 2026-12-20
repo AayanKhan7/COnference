@@ -33,11 +33,11 @@ function ScrollManager() {
     if (hash) {
       const el = document.getElementById(hash.replace('#', ''));
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
+        el.scrollIntoView();
         return;
       }
     }
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname, hash]);
 
   return null;
@@ -57,7 +57,7 @@ export function App() {
 
         <Header />
 
-        <main id="main-content" className="flex-1">
+        <main id="main-content" tabIndex={-1} className="flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/about-conference" element={<AboutConferencePage />} />

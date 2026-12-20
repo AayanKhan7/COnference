@@ -18,7 +18,7 @@ export function ConferenceWordmark({
 
   const sizeClasses =
     size === 'sm'
-      ? 'text-[16px] sm:text-[17px]'
+      ? 'text-lg sm:text-xl'
       : size === 'lg'
         ? 'text-2xl sm:text-3xl'
         : 'text-lg';
@@ -32,14 +32,14 @@ export function ConferenceWordmark({
           ImCReTE <span className={yearColor}>2027</span>
         </span>
         {size !== 'sm' && (
-          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-primary border border-primary/25 bg-primary-tint px-1.5 py-0.5 rounded">
+          <span className="text-label font-bold uppercase tracking-[0.14em] text-primary border border-primary/25 bg-primary-tint px-1.5 py-0.5 rounded">
             4th Ed.
           </span>
         )}
       </div>
       {showSubtitle && (
         <span
-          className={`text-[10px] font-semibold tracking-[0.12em] uppercase mt-1 truncate ${subColor}`}
+          className={`text-label font-semibold tracking-[0.12em] uppercase mt-1 truncate ${subColor}`}
         >
           4th International Conference &bull; TAE Pune
         </span>

@@ -87,7 +87,7 @@ export function GalleryLightbox({ photos }: GalleryLightboxProps) {
               </span>
             </button>
             <figcaption className="p-4">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+              <span className="text-label font-semibold uppercase tracking-wider text-primary">
                 {photo.category}
               </span>
               <p className="text-sm text-text-muted mt-1 leading-relaxed">{photo.caption}</p>

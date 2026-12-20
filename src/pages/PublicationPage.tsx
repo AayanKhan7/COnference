@@ -13,9 +13,8 @@ export function PublicationPage() {
         description="Proposed university and publisher associations, peer-review policy, and publication confirmation status for ImCReTE 2027."
       />
       <PageHeader
-        eyebrow="Scholarly Dissemination"
         title="Publication & Proposed Associations"
-        subtitle="Proposed international university and publishing associations, editorial ethics, and confirmation status for ImCReTE 2027."
+        subtitle="Which publication arrangements are proposed and how papers will be reviewed."
         breadcrumbs={[
           { label: 'Program' },
           { label: 'Publication & Associations' },
@@ -45,7 +44,7 @@ export function PublicationPage() {
                   <span className="text-xs font-semibold uppercase tracking-wider text-text-subtle">
                     {assoc.role}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded bg-primary-tint border border-primary/20 text-[11px] font-bold uppercase tracking-wider text-primary">
+                  <span className="px-2.5 py-0.5 rounded bg-primary-tint border border-primary/20 text-label font-bold uppercase tracking-wider text-primary">
                     {assoc.status}
                   </span>
                 </div>

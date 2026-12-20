@@ -12,9 +12,8 @@ export function AdvisoryCommitteePage() {
         description="International and National Advisory Committees for ImCReTE 2027 at Trinity Academy of Engineering, Pune."
       />
       <PageHeader
-        eyebrow="Academic Counsel"
         title="Advisory Committee"
-        subtitle="International and national academic and industry advisors guiding scholarly quality and strategic outreach."
+        subtitle="National and international advisors for ImCReTE 2027."
         breadcrumbs={[
           { label: 'Committees' },
           { label: 'Advisory Committee' },

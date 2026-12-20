@@ -18,7 +18,6 @@ export function OrganizingCommitteePage() {
         description="Official Institutional Leadership, Convener, Coordinator, Co-Conveners, and Department-Wise Organizing Committee for ImCReTE 2027 at TAE Pune."
       />
       <PageHeader
-        eyebrow={`Official Notice — ${conferenceConfig.noticeDate}`}
         title="Conference Leadership & Organizing Committee"
         subtitle={`Jointly organized by ${conferenceConfig.organizers}.`}
         breadcrumbs={[
@@ -55,7 +54,7 @@ export function OrganizingCommitteePage() {
         {/* Department-wise Organizing Committee */}
         <section id="department-committee" className="scroll-mt-28 space-y-5">
           <div>
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-secondary">
+            <h2 className="section-heading text-secondary">
               Department-Wise Organizing Committee
             </h2>
             <p className="text-sm text-text-muted mt-1">

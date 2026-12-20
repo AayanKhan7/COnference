@@ -21,9 +21,8 @@ export function VenuePage() {
         description="Campus address, directions, Pune transit connectivity, and accommodation guidance for ImCReTE 2027 (Hybrid Mode) at TAE Pune."
       />
       <PageHeader
-        eyebrow="Travel & Campus Guide"
         title="Venue & Accommodation"
-        subtitle="Directions to Trinity Academy of Engineering, Pune, travel connectivity, and nearby delegate accommodation guidance."
+        subtitle="How to reach the Bopdev Ghat campus and where to stay nearby."
         breadcrumbs={[
           { label: 'Explore' },
           { label: 'Venue & Accommodation' },
@@ -101,7 +100,7 @@ export function VenuePage() {
         </section>
 
         <section className="space-y-4">
-          <h2 className="font-display text-xl sm:text-2xl font-bold text-secondary">
+          <h2 className="section-heading text-secondary">
             Reaching the Campus
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -135,7 +134,7 @@ export function VenuePage() {
         <section id="accommodation" className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="border border-border rounded-lg p-6 bg-surface space-y-2.5">
             <BedDouble className="w-5 h-5 text-primary" aria-hidden="true" />
-            <h2 className="font-display text-xl font-bold text-secondary">
+            <h2 className="section-heading text-secondary">
               Nearby Accommodation Guidance
             </h2>
             <p className="text-sm text-text-muted leading-relaxed">
@@ -147,7 +146,7 @@ export function VenuePage() {
 
           <div className="border border-border rounded-lg p-6 bg-surface space-y-2.5">
             <HelpCircle className="w-5 h-5 text-primary" aria-hidden="true" />
-            <h2 className="font-display text-xl font-bold text-secondary">Conference Helpdesk</h2>
+            <h2 className="section-heading text-secondary">Conference Helpdesk</h2>
             <p className="text-sm text-text-muted leading-relaxed">
               For campus entry or logistics assistance, reach the Trinity Academy of Engineering
               office at{' '}

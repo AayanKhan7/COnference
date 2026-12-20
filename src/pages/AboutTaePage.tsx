@@ -14,9 +14,8 @@ export function AboutTaePage() {
         description="Institutional profile of KJ's Educational Institutes (KJEI) and Trinity Academy of Engineering (TAE), Pune."
       />
       <PageHeader
-        eyebrow="Host Institution"
         title="About Trinity Academy of Engineering & KJEI"
-        subtitle="Academic heritage, accreditation credentials, and campus infrastructure in Pune, India."
+        subtitle="The college, its history and the facilities you?ll find on campus."
         breadcrumbs={[
           { label: 'About' },
           { label: 'About TAE & KJEI' },
@@ -31,7 +30,7 @@ export function AboutTaePage() {
               <Building2 className="w-4 h-4" aria-hidden="true" />
               Educational Trust
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-secondary">
+            <h2 className="section-heading text-secondary">
               KJ&apos;s Educational Institutes (KJEI), Pune
             </h2>
             <p className="text-sm sm:text-base text-text-muted leading-relaxed">
@@ -117,7 +116,7 @@ export function AboutTaePage() {
               <Award className="w-4 h-4" aria-hidden="true" />
               Host Institute
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-secondary">
+            <h2 className="section-heading text-secondary">
               Trinity Academy of Engineering (TAE), Pune
             </h2>
             <p className="text-sm sm:text-base text-text-muted leading-relaxed">

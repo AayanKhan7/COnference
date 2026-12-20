@@ -94,7 +94,7 @@ export const conferenceConfig: ConferenceConfig = {
   submissionPortal: {
     available: false,
     label: 'Submit Research Paper',
-    platformName: 'Paper Submission Portal (To be announced)',
+    platformName: 'Paper Submission Portal',
     url: null,
     unavailableReason:
       'The online paper submission portal and submission deadlines will be published following formal Call for Papers release.',
@@ -102,7 +102,7 @@ export const conferenceConfig: ConferenceConfig = {
   registrationPortal: {
     available: false,
     label: 'Register Now',
-    platformName: 'Delegate & Author Registration (To be announced)',
+    platformName: 'Delegate & Author Registration',
     url: null,
     unavailableReason:
       'Registration categories and fee schedules for ImCReTE 2027 will open after formal schedule and fee approval.',
@@ -114,6 +114,14 @@ export const conferenceConfig: ConferenceConfig = {
       'The official ImCReTE 2027 conference brochure PDF is currently under preparation and will be enabled once released.',
   },
 };
+
+function publishedUrl(resource: { available: boolean; url: string | null }) {
+  return resource.available && resource.url?.trim() ? resource.url.trim() : null;
+}
+
+export const registrationUrl = publishedUrl(conferenceConfig.registrationPortal);
+export const submissionUrl = publishedUrl(conferenceConfig.submissionPortal);
+export const brochureUrl = publishedUrl(conferenceConfig.brochure);
 
 export const announcements: AnnouncementItem[] = [
   {
@@ -606,6 +614,9 @@ export const registrationCategories: RegistrationCategory[] = [
   },
 ];
 
+export const submissionDeadline =
+  importantDates.find((date) => date.id === 'date-deadline')?.dateDisplay ?? 'To be announced';
+
 export const downloadResources: DownloadResource[] = [
   {
     id: 'dl-brochure',
@@ -613,9 +624,9 @@ export const downloadResources: DownloadResource[] = [
     description:
       'Complete overview of the 4th edition, conference scope, leadership, important dates, and host institution.',
     fileType: 'PDF',
-    available: false,
-    url: null,
-    statusNote: 'Available once official brochure is released',
+    available: Boolean(brochureUrl),
+    url: brochureUrl,
+    statusNote: conferenceConfig.brochure.unavailableReason,
   },
   {
     id: 'dl-paper-template',

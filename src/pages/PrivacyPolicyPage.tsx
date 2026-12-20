@@ -10,7 +10,6 @@ export function PrivacyPolicyPage() {
         description="Privacy policy for the ImCReTE 2027 conference portal hosted by Trinity Academy of Engineering, Pune."
       />
       <PageHeader
-        eyebrow="Legal & Governance"
         title="Privacy Policy"
         subtitle="Information practices for visitors, authors, and participants of ImCReTE 2027."
         breadcrumbs={[{ label: 'Privacy Policy' }]}
@@ -19,7 +18,7 @@ export function PrivacyPolicyPage() {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="max-w-3xl space-y-6 text-sm sm:text-base text-text-muted leading-relaxed">
           <section className="space-y-2">
-            <h2 className="font-display text-xl font-bold text-secondary">
+            <h2 className="section-heading text-secondary">
               1. Informational Portal Scope
             </h2>
             <p>
@@ -31,7 +30,7 @@ export function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-display text-xl font-bold text-secondary">
+            <h2 className="section-heading text-secondary">
               2. Submission &amp; Registration Platforms
             </h2>
             <p>
@@ -42,7 +41,7 @@ export function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-display text-xl font-bold text-secondary">
+            <h2 className="section-heading text-secondary">
               3. Data Inquiries
             </h2>
             <p>

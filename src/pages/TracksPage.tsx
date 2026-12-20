@@ -9,12 +9,11 @@ export function TracksPage() {
     <>
       <PageMeta
         title="Research Tracks & Subtopics"
-        description="Explore multidisciplinary research domains and indicative subtopics for ImCReTE 2027 at Trinity Academy of Engineering, Pune."
+        description="Explore multidisciplinary research domains and subtopics for ImCReTE 2027 at Trinity Academy of Engineering, Pune."
       />
       <PageHeader
-        eyebrow="Technical Domains"
         title="Research Tracks & Subtopics"
-        subtitle="Filter multidisciplinary engineering domains or search keywords. Official ImCReTE 2027 tracks will be confirmed prior to Call for Papers opening."
+        subtitle="Filter multidisciplinary engineering domains or search keywords."
         breadcrumbs={[
           { label: 'Program' },
           { label: 'Research Tracks' },

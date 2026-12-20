@@ -64,9 +64,8 @@ export function PreviousConferencesPage() {
         description="Official archive of previous academic conferences organized by Trinity Academy of Engineering, Pune — ImCReTE 2026, ICSETI 2023, and ICGRTHE 2023."
       />
       <PageHeader
-        eyebrow="Trinity Academy of Engineering • Archive"
         title="Previous Conferences"
-        subtitle="Advancing research, innovation and academic collaboration. Explore verified historical conference records hosted at TAE, Pune."
+        subtitle="Programmes, posters and records from earlier conferences hosted by Trinity."
         breadcrumbs={[{ label: 'Previous Conferences' }]}
       />
 
@@ -168,13 +167,13 @@ export function PreviousConferencesPage() {
                       <span className="font-display text-2xl font-extrabold text-secondary tabular-nums">
                         {item.year}
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-white border border-border text-[10px] font-bold uppercase tracking-wider text-primary">
+                      <span className="px-2 py-0.5 rounded bg-white border border-border text-label font-bold uppercase tracking-wider text-primary">
                         Archived
                       </span>
                     </div>
                     <div className="h-[2px] w-8 bg-primary" aria-hidden="true" />
                     <p className="font-display text-base font-bold text-secondary">{item.name}</p>
-                    <p className="text-[11px] text-text-subtle leading-snug">
+                    <p className="text-label text-text-subtle leading-snug">
                       Original poster / brochure cover pending file upload.
                     </p>
                   </div>
@@ -209,7 +208,7 @@ export function PreviousConferencesPage() {
                     </span>
                   </div>
 
-                  <h2 className="font-display text-xl sm:text-2xl font-bold text-secondary tracking-tight">
+                  <h2 className="section-heading text-secondary tracking-tight">
                     {item.name}
                   </h2>
                   <p className="text-sm sm:text-base font-medium text-text">{item.fullTitle}</p>

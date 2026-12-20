@@ -66,7 +66,6 @@ export function PreviousConferenceDetailPage() {
         description={`${edition.fullTitle} (${edition.date}) — Archived conference record at Trinity Academy of Engineering, Pune.`}
       />
       <PageHeader
-        eyebrow={`Archived Conference Record • ${edition.year}`}
         title={edition.name}
         subtitle={edition.fullTitle}
         breadcrumbs={[
@@ -100,7 +99,7 @@ export function PreviousConferenceDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 min-w-0 space-y-8">
             <section className="space-y-3">
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-secondary">
+              <h2 className="section-heading text-secondary">
                 Conference Overview
               </h2>
               <p className="text-sm sm:text-base text-text-muted leading-relaxed">
@@ -169,7 +168,7 @@ export function PreviousConferenceDetailPage() {
             {/* Research Areas */}
             {edition.researchAreas.length > 0 && (
               <section className="space-y-3">
-                <h2 className="font-display text-xl font-bold text-secondary">
+                <h2 className="section-heading text-secondary">
                   Focus &amp; Research Areas
                 </h2>
                 <div className="flex flex-wrap gap-2">
@@ -208,7 +207,7 @@ export function PreviousConferenceDetailPage() {
             {/* Historical Organizers & Committee Members */}
             {edition.committeeMembers.length > 0 && (
               <section className="space-y-3">
-                <h2 className="font-display text-xl font-bold text-secondary">
+                <h2 className="section-heading text-secondary">
                   Historical Organizers &amp; Committee
                 </h2>
                 <div className="border border-border rounded-lg overflow-hidden bg-white">
@@ -237,7 +236,7 @@ export function PreviousConferenceDetailPage() {
             {/* Historical Speakers (when available) */}
             {edition.speakers.length > 0 && (
               <section className="space-y-3">
-                <h2 className="font-display text-xl font-bold text-secondary flex items-center gap-2">
+                <h2 className="section-heading text-secondary flex items-center gap-2">
                   <Mic2 className="w-5 h-5 text-primary" aria-hidden="true" />
                   Archived Brochure Speakers
                 </h2>
@@ -248,7 +247,7 @@ export function PreviousConferenceDetailPage() {
                       className="border border-border rounded-lg p-4 bg-white space-y-1"
                     >
                       {sp.role && (
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+                        <p className="text-label font-semibold uppercase tracking-wider text-primary">
                           {sp.role}
                         </p>
                       )}
@@ -262,13 +261,13 @@ export function PreviousConferenceDetailPage() {
           </div>
 
           {/* Right Sidebar: Poster / Brochure / Website Links */}
-          <aside className="lg:col-span-5 min-w-0 space-y-5 lg:sticky lg:top-28">
+          <aside className="lg:col-span-5 min-w-0 space-y-5 lg:sticky lg:top-32">
             <div className="border border-border rounded-lg bg-white overflow-hidden">
               <div className="px-5 py-3.5 border-b border-border bg-surface flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-secondary">
                   Archived Poster / Brochure
                 </span>
-                <span className="text-[11px] font-semibold text-text-subtle">
+                <span className="text-label font-semibold text-text-subtle">
                   {edition.year} Archive
                 </span>
               </div>
@@ -367,7 +366,7 @@ export function PreviousConferenceDetailPage() {
         {/* Conference Photographs (when available) */}
         {edition.galleryImages.length > 0 && (
           <section className="space-y-4 pt-4 border-t border-border">
-            <h2 className="font-display text-xl font-bold text-secondary">
+            <h2 className="section-heading text-secondary">
               Archived Conference Photographs
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

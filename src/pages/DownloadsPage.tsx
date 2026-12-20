@@ -11,9 +11,8 @@ export function DownloadsPage() {
         description="Centralized author resources, brochure, paper templates, presentation templates, and copyright forms for ImCReTE 2027."
       />
       <PageHeader
-        eyebrow="Author Resources"
         title="Downloads & Resources"
-        subtitle="Official conference brochure, manuscript formatting templates, presentation slide decks, and copyright consent forms."
+        subtitle="Conference brochure, paper and slide templates, and copyright forms."
         breadcrumbs={[
           { label: 'Authors' },
           { label: 'Downloads & Resources' },
@@ -29,7 +28,7 @@ export function DownloadsPage() {
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-surface border border-border text-[11px] font-bold uppercase tracking-wider text-secondary">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-surface border border-border text-label font-bold uppercase tracking-wider text-secondary">
                     <FileText className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
                     {doc.fileType}
                   </span>

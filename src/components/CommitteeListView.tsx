@@ -11,7 +11,7 @@ export function CommitteeListView({ groups }: CommitteeListViewProps) {
       {groups.map((group) => (
         <section key={group.id} id={group.id} className="scroll-mt-28 space-y-4">
           <div>
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-secondary">
+            <h2 className="section-heading text-secondary">
               {group.title}
             </h2>
             <p className="text-sm text-text-muted mt-1">{group.subtitle}</p>

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ChevronDown, Info, Search, X } from 'lucide-react';
+import { tracksConfirmed } from '../config/conference';
 import type { ResearchTrack, TrackCategory } from '../types/conference';
 import { TrackIcon } from './TrackIcon';
 
@@ -121,8 +122,7 @@ export function ResearchTracksExplorer({
         <div className="inline-flex items-start sm:items-center gap-2 text-xs text-text-muted bg-surface border border-border rounded-md px-3.5 py-2">
           <Info className="w-4 h-4 text-primary shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
           <span>
-            Indicative multidisciplinary domains (official ImCReTE 2027 conference tracks will be
-            announced once ratified). Showing {filteredTracks.length} of {tracks.length} domains.
+            {!tracksConfirmed && 'These domains are indicative. '}Showing {filteredTracks.length} of {tracks.length} domains.
           </span>
         </div>
 
@@ -170,11 +170,11 @@ export function ResearchTracksExplorer({
                     </span>
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+                        <span className="text-label font-semibold uppercase tracking-wider text-primary">
                           {track.departmentTag}
                         </span>
                       </div>
-                      <h3 className="font-display text-base sm:text-[17px] font-bold text-secondary leading-snug">
+                      <h3 className="font-display text-base sm:text-lg font-bold text-secondary leading-snug">
                         {track.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
@@ -201,7 +201,7 @@ export function ResearchTracksExplorer({
                     id={`${track.id}-panel`}
                     className="px-5 pb-4 pt-3 border-t border-border bg-surface/60"
                   >
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-text-subtle mb-2">
+                    <p className="text-label font-bold uppercase tracking-wider text-text-subtle mb-2">
                       Representative Research Subtopics
                     </p>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-text-muted">

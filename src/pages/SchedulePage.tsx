@@ -40,9 +40,8 @@ export function SchedulePage() {
         description="Day-wise technical schedule framework for ImCReTE 2027 (2nd & 3rd April 2027, Hybrid Mode) at TAE Pune."
       />
       <PageHeader
-        eyebrow="2nd & 3rd April 2027 • Hybrid Mode"
         title="Conference Schedule"
-        subtitle="Tentative two-day hybrid program outline for Friday, 2nd April and Saturday, 3rd April 2027."
+        subtitle="The provisional programme for Friday 2 April and Saturday 3 April 2027."
         breadcrumbs={[
           { label: 'Program' },
           { label: 'Conference Schedule' },
@@ -77,7 +76,7 @@ export function SchedulePage() {
                 >
                   <span className="block font-display text-sm font-bold">{day.dayLabel}</span>
                   <span
-                    className={`block text-[11px] ${
+                    className={`block text-label ${
                       isSelected ? 'text-white/75' : 'text-text-subtle'
                     }`}
                   >
@@ -151,7 +150,7 @@ export function SchedulePage() {
                   </div>
 
                   <div className="space-y-1">
-                    <span className="inline-block px-2 py-0.5 rounded bg-surface border border-border text-[11px] font-semibold text-secondary">
+                    <span className="inline-block px-2 py-0.5 rounded bg-surface border border-border text-label font-semibold text-secondary">
                       {slot.type}
                     </span>
                     <h2 className="font-display text-base sm:text-lg font-bold text-secondary">

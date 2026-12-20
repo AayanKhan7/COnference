@@ -15,9 +15,8 @@ export function SpeakersPage() {
         description="Distinguished keynote and plenary speakers for ImCReTE 2027 at Trinity Academy of Engineering, Pune."
       />
       <PageHeader
-        eyebrow="Plenary & Invited Lectures"
         title="Keynote Speakers"
-        subtitle="Distinguished researchers, academicians, and industry leaders invited to address ImCReTE 2027."
+        subtitle="Keynote talks and invited lectures at Trinity Academy of Engineering."
         breadcrumbs={[
           { label: 'Committees' },
           { label: 'Keynote Speakers' },
@@ -30,7 +29,7 @@ export function SpeakersPage() {
             <div className="w-12 h-12 rounded-lg bg-primary-tint text-primary flex items-center justify-center mx-auto">
               <Mic2 className="w-6 h-6" aria-hidden="true" />
             </div>
-            <h2 className="font-display text-2xl font-bold text-secondary">
+            <h2 className="section-heading text-secondary">
               Speakers to be announced
             </h2>
             <p className="text-sm sm:text-base text-text-muted leading-relaxed">
@@ -62,7 +61,7 @@ export function SpeakersPage() {
                     )}
                   </div>
                   <div className="p-5 space-y-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+                    <span className="text-label font-semibold uppercase tracking-wider text-primary">
                       {speaker.role}
                     </span>
                     <h2 className="font-display text-lg font-bold text-secondary">

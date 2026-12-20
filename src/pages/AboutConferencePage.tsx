@@ -12,7 +12,6 @@ export function AboutConferencePage() {
         description={`Learn about ${conferenceConfig.shortName} (${conferenceConfig.fullTitle}), scheduled for ${conferenceConfig.dates.displayText} in ${conferenceConfig.participationMode.displayText}.`}
       />
       <PageHeader
-        eyebrow={`${conferenceConfig.edition} • ${conferenceConfig.dates.displayText}`}
         title={`About ${conferenceConfig.shortName}`}
         subtitle={conferenceConfig.fullTitle}
         breadcrumbs={[
@@ -24,7 +23,7 @@ export function AboutConferencePage() {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 min-w-0 space-y-4">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-secondary">
+            <h2 className="section-heading text-secondary">
               4th Edition — Vision &amp; Organization
             </h2>
             <p className="text-sm sm:text-base text-text-muted leading-relaxed">

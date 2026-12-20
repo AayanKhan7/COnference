@@ -15,9 +15,8 @@ export function ContactFaqPage() {
         description="Official contact details, conference secretariat information, and frequently asked questions for ImCReTE 2027 at TAE Pune."
       />
       <PageHeader
-        eyebrow="Support & Inquiries"
         title="Contact & Frequently Asked Questions"
-        subtitle="Official institutional communication channels and answers to common questions from prospective authors and delegates."
+        subtitle="Contact the college or find answers about submissions, registration and travel."
         breadcrumbs={[{ label: 'Contact & FAQ' }]}
       />
 
@@ -26,7 +25,7 @@ export function ContactFaqPage() {
           {/* Contact Details */}
           <div className="lg:col-span-5 min-w-0 space-y-5">
             <div className="border border-border rounded-lg p-6 bg-white space-y-5">
-              <h2 className="font-display text-xl font-bold text-secondary">
+              <h2 className="section-heading text-secondary">
                 Institutional Contact
               </h2>
 
@@ -100,7 +99,7 @@ export function ContactFaqPage() {
           <div className="lg:col-span-7 min-w-0 space-y-4">
             <div className="flex items-center gap-2">
               <HelpCircle className="w-5 h-5 text-primary" aria-hidden="true" />
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-secondary">
+              <h2 className="section-heading text-secondary">
                 Frequently Asked Questions
               </h2>
             </div>
