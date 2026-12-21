@@ -30,6 +30,11 @@ function ScrollManager() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    const main = document.getElementById('main-content');
+    main?.classList.remove('page-enter');
+    void main?.offsetWidth;
+    main?.classList.add('page-enter');
+
     if (hash) {
       const el = document.getElementById(hash.replace('#', ''));
       if (el) {

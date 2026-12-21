@@ -14,7 +14,7 @@ export function RegistrationPage() {
       />
       <PageHeader
         title="Registration & Fees"
-        subtitle="Find your registration category, fees and cancellation terms."
+        subtitle="Review proposed fee categories and check whether registration is available."
         breadcrumbs={[
           { label: 'Authors' },
           { label: 'Registration & Fees' },
@@ -58,7 +58,7 @@ export function RegistrationPage() {
               aria-disabled="true"
               className="inline-flex items-center justify-center px-5 py-3 rounded-md bg-border text-text-subtle text-sm font-semibold cursor-not-allowed shrink-0"
             >
-              Registration Closed / Upcoming
+              Registration Not Yet Available
             </button>
           )}
         </section>
@@ -69,39 +69,32 @@ export function RegistrationPage() {
               Registration Categories &amp; Fee Structure
             </h2>
             <p className="text-sm text-text-muted mt-1">
-              Check the fee for your category and registration period before paying.
+              Proposed registration fees are shown for client review and require approval. No
+              payment collection is enabled.
             </p>
           </div>
 
           <div className="border border-border rounded-lg overflow-hidden bg-white">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse min-w-[640px]">
+              <table className="w-full text-left border-collapse min-w-[420px]">
                 <thead>
                   <tr className="bg-secondary text-white text-xs uppercase tracking-wider">
                     <th className="py-3.5 px-4 font-semibold">Category</th>
-                    <th className="py-3.5 px-4 font-semibold">Eligibility</th>
-                    <th className="py-3.5 px-4 font-semibold">Early Bird (INR)</th>
-                    <th className="py-3.5 px-4 font-semibold">Regular (INR)</th>
-                    <th className="py-3.5 px-4 font-semibold">International (USD)</th>
+                    <th className="py-3.5 px-4 font-semibold">Maximum Authors</th>
+                    <th className="py-3.5 px-4 font-semibold">Proposed Fee</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border text-sm">
                   {registrationCategories.map((cat) => (
                     <tr key={cat.id} className="hover:bg-surface/60 transition-colors">
-                      <td className="py-4 px-4 font-semibold text-secondary whitespace-nowrap">
+                      <td className="py-4 px-4 font-semibold text-secondary">
                         {cat.category}
                       </td>
-                      <td className="py-4 px-4 text-text-muted text-xs sm:text-sm">
-                        {cat.eligibility}
+                      <td className="py-4 px-4 text-text-muted tabular-nums">
+                        Up to {cat.maximumAuthors}
                       </td>
                       <td className="py-4 px-4 text-text-subtle tabular-nums whitespace-nowrap">
-                        {cat.earlyBirdINR}
-                      </td>
-                      <td className="py-4 px-4 text-text-subtle tabular-nums whitespace-nowrap">
-                        {cat.regularINR}
-                      </td>
-                      <td className="py-4 px-4 text-text-subtle tabular-nums whitespace-nowrap">
-                        {cat.internationalUSD}
+                        {cat.proposedFee}
                       </td>
                     </tr>
                   ))}
@@ -129,8 +122,7 @@ export function RegistrationPage() {
               Registration Policies
             </h3>
             <p className="text-sm text-text-muted leading-relaxed">
-              At least one author per accepted paper must complete full registration before the final
-              registration deadline. Student delegates must provide valid institutional ID proof.
+              Registration requirements and eligibility rules are awaiting client confirmation.
             </p>
           </div>
 
@@ -140,8 +132,8 @@ export function RegistrationPage() {
               Refund &amp; Cancellation Policy
             </h3>
             <p className="text-sm text-text-muted leading-relaxed">
-              Registration fees are non-refundable once camera-ready files are processed for
-              proceedings. Full cancellation terms will accompany the final fee schedule.
+              Refund and cancellation terms have not been supplied. They will be published with the
+              approved fee schedule.
             </p>
           </div>
         </section>

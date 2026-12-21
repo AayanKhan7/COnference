@@ -12,7 +12,7 @@ export function DownloadsPage() {
       />
       <PageHeader
         title="Downloads & Resources"
-        subtitle="Conference brochure, paper and slide templates, and copyright forms."
+        subtitle="Approved conference and author documents will appear here when available."
         breadcrumbs={[
           { label: 'Authors' },
           { label: 'Downloads & Resources' },

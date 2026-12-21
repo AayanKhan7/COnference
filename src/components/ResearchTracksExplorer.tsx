@@ -141,7 +141,7 @@ export function ResearchTracksExplorer({
             No matching research tracks found
           </p>
           <p className="text-sm text-text-muted mt-1">
-            Reset the domain filter or search term to inspect all twelve tracks.
+            Reset the domain filter or search term to inspect all five proposed research areas.
           </p>
         </div>
       ) : (
@@ -202,7 +202,7 @@ export function ResearchTracksExplorer({
                     className="px-5 pb-4 pt-3 border-t border-border bg-surface/60"
                   >
                     <p className="text-label font-bold uppercase tracking-wider text-text-subtle mb-2">
-                      Representative Research Subtopics
+                      Proposed topics
                     </p>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-text-muted">
                       {track.subtopics.map((topic) => (

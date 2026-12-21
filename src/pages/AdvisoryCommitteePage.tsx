@@ -1,3 +1,4 @@
+import { Info } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { advisoryCommittees } from '../config/conference';
 import { CommitteeListView } from '../components/CommitteeListView';
@@ -9,11 +10,11 @@ export function AdvisoryCommitteePage() {
     <>
       <PageMeta
         title="Advisory Committee"
-        description="International and National Advisory Committees for ImCReTE 2027 at Trinity Academy of Engineering, Pune."
+        description="Proposed International, National, and Local Advisory Committees for ImCReTE 2027 at Trinity Academy of Engineering, Pune."
       />
       <PageHeader
         title="Advisory Committee"
-        subtitle="National and international advisors for ImCReTE 2027."
+        subtitle="National, international, and institutional advisors proposed for ImCReTE 2027."
         breadcrumbs={[
           { label: 'Committees' },
           { label: 'Advisory Committee' },
@@ -34,6 +35,15 @@ export function AdvisoryCommitteePage() {
           >
             Technical Program Committee &rarr;
           </Link>
+        </div>
+
+        <div className="bg-surface border border-border rounded-lg p-4 flex items-start gap-3 text-sm text-text-muted">
+          <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+          <p>
+            National, International, and Local Advisory Committee memberships listed below are
+            drawn from the previous edition and are subject to written confirmation / reconfirmation
+            for <strong>ImCReTE 2027</strong>.
+          </p>
         </div>
 
         <CommitteeListView groups={advisoryCommittees} />

@@ -10,11 +10,11 @@ export function PublicationPage() {
     <>
       <PageMeta
         title="Publication & Proposed Associations"
-        description="Proposed university and publisher associations, peer-review policy, and publication confirmation status for ImCReTE 2027."
+        description="Proposed academic and publishing associations for ImCReTE 2027; proceedings and indexing remain unconfirmed."
       />
       <PageHeader
         title="Publication & Proposed Associations"
-        subtitle="Which publication arrangements are proposed and how papers will be reviewed."
+        subtitle="No proceedings, publisher, or indexing arrangement is confirmed."
         breadcrumbs={[
           { label: 'Program' },
           { label: 'Publication & Associations' },
@@ -50,9 +50,17 @@ export function PublicationPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-md bg-surface border border-border text-secondary flex items-center justify-center shrink-0">
-                    <Building className="w-5 h-5" aria-hidden="true" />
-                  </div>
+                  {assoc.id === 'assoc-langbustech' ? (
+                    <img
+                      src="/images/langbustech-crest.jpg"
+                      alt="Langbustech University emblem"
+                      className="w-11 h-11 rounded-md object-cover border border-border shrink-0"
+                    />
+                  ) : (
+                    <div className="w-10 h-10 rounded-md bg-surface border border-border text-secondary flex items-center justify-center shrink-0">
+                      <Building className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                  )}
                   <div>
                     <h2 className="font-display text-lg sm:text-xl font-bold text-secondary">
                       {assoc.name}
@@ -65,39 +73,37 @@ export function PublicationPage() {
           </div>
         </section>
 
-        {/* Peer-Review & Publication Standards */}
+        {/* Publication details remain pending until formally approved. */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="border border-border rounded-lg p-6 bg-white space-y-2.5">
             <FileCheck2 className="w-5 h-5 text-primary" aria-hidden="true" />
             <h3 className="font-display text-base font-bold text-secondary">
-              Publication Eligibility
+              Proceedings &amp; ISBN
             </h3>
             <p className="text-sm text-text-muted leading-relaxed">
-              Only original, peer-reviewed papers meeting formatting compliance, similarity
-              thresholds, full author registration, and conference presentation (online or offline)
-              will qualify for proceedings consideration.
+              Proceedings format, ISBN details, and publication terms have not been confirmed.
             </p>
           </div>
 
           <div className="border border-border rounded-lg p-6 bg-white space-y-2.5">
             <BookCheck className="w-5 h-5 text-primary" aria-hidden="true" />
             <h3 className="font-display text-base font-bold text-secondary">
-              Editorial Review Standards
+              Publisher &amp; Indexing
             </h3>
             <p className="text-sm text-text-muted leading-relaxed">
-              All manuscripts undergo independent evaluation on technical rigor, originality,
-              clarity, and multidisciplinary relevance prior to acceptance decisions.
+              Springer / ASME is mentioned only as a proposed association. No publisher commitment
+              or indexing guarantee has been confirmed.
             </p>
           </div>
 
           <div className="border border-border rounded-lg p-6 bg-white space-y-2.5">
             <ShieldAlert className="w-5 h-5 text-primary" aria-hidden="true" />
             <h3 className="font-display text-base font-bold text-secondary">
-              Plagiarism &amp; Ethics Screening
+              Review &amp; Author Policies
             </h3>
             <p className="text-sm text-text-muted leading-relaxed">
-              Plagiarism, self-plagiarism, simultaneous submissions, or fabricated results are
-              strictly prohibited and lead to immediate desk rejection.
+              Peer-review, originality, registration, and presentation policies await approved
+              instructions from the organizers.
             </p>
           </div>
         </section>

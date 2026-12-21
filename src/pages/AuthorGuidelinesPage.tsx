@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, FileCheck, FileText, Shield } from 'lucide-react';
+import { ArrowRight, FileCheck, FileText, Shield } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { PageMeta } from '../components/PageMeta';
 
@@ -8,11 +8,11 @@ export function AuthorGuidelinesPage() {
     <>
       <PageMeta
         title="Author Guidelines"
-        description="Manuscript preparation guidelines, formatting standards, similarity policy, and camera-ready submission workflow for ImCReTE 2027."
+        description="Author guideline status and links to approved ImCReTE 2027 submission resources."
       />
       <PageHeader
         title="Author Guidelines"
-        subtitle="How to format your paper, cite sources and prepare for review."
+        subtitle="Official formatting and submission instructions will be published after approval."
         breadcrumbs={[
           { label: 'Authors' },
           { label: 'Author Guidelines' },
@@ -27,22 +27,10 @@ export function AuthorGuidelinesPage() {
                 <FileText className="w-5 h-5 text-primary" aria-hidden="true" />
                 1. Manuscript Preparation &amp; Formatting
               </h2>
-              <ul className="space-y-2.5 text-sm text-text-muted">
-                {[
-                  'Manuscripts must be written in clear, grammatically accurate academic English.',
-                  'Papers must strictly adhere to the official ImCReTE 2027 manuscript template (DOCX / LaTeX) hosted on the Downloads page once finalized.',
-                  'All figures, tables, charts, and mathematical formulas must be sharp, sequentially numbered, and referenced inside the main text.',
-                  'References must be formatted consistently and cite verified primary scholarly literature.',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className="w-4 h-4 text-primary shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span className="leading-relaxed">{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <p className="text-sm text-text-muted leading-relaxed">
+                The approved manuscript template and formatting requirements have not been
+                provided. Check the Downloads page for updates before preparing a submission.
+              </p>
             </section>
 
             <section className="space-y-3">
@@ -50,21 +38,10 @@ export function AuthorGuidelinesPage() {
                 <Shield className="w-5 h-5 text-primary" aria-hidden="true" />
                 2. Originality, Plagiarism &amp; Ethics
               </h2>
-              <ul className="space-y-2.5 text-sm text-text-muted">
-                {[
-                  'Submitted work must be original and must not be published or under concurrent review at another conference or journal.',
-                  'Every manuscript undergoes mandatory similarity and plagiarism screening before peer review.',
-                  'Fabricated experimental results, duplicate submissions, or undisclosed third-party material will result in immediate rejection.',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className="w-4 h-4 text-primary shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span className="leading-relaxed">{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <p className="text-sm text-text-muted leading-relaxed">
+                The conference originality, similarity-check, and publication ethics policies
+                have not been supplied and remain subject to client confirmation.
+              </p>
             </section>
 
             <section className="space-y-3">
@@ -72,21 +49,10 @@ export function AuthorGuidelinesPage() {
                 <FileCheck className="w-5 h-5 text-primary" aria-hidden="true" />
                 3. Camera-Ready &amp; Presentation Rules
               </h2>
-              <ul className="space-y-2.5 text-sm text-text-muted">
-                {[
-                  'Authors of accepted manuscripts must address all reviewer remarks prior to uploading the final camera-ready PDF.',
-                  'At least one author must complete full conference registration and upload signed publication consent forms where applicable.',
-                  'Accepted papers must be presented during the scheduled technical session to qualify for proceedings consideration.',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className="w-4 h-4 text-primary shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span className="leading-relaxed">{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <p className="text-sm text-text-muted leading-relaxed">
+                Camera-ready, registration, presentation, and proceedings instructions will be
+                published when the organizers provide approved details.
+              </p>
             </section>
           </div>
 

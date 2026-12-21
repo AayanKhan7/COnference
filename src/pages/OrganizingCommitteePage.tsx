@@ -26,7 +26,7 @@ export function OrganizingCommitteePage() {
         ]}
       />
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
         {/* Related Committee Links */}
         <div className="flex flex-wrap gap-2 pb-4 border-b border-border">
           <Link

@@ -15,7 +15,7 @@ export function AboutTaePage() {
       />
       <PageHeader
         title="About Trinity Academy of Engineering & KJEI"
-        subtitle="The college, its history and the facilities you?ll find on campus."
+        subtitle="The college, its history and the facilities you'll find on campus."
         breadcrumbs={[
           { label: 'About' },
           { label: 'About TAE & KJEI' },
@@ -34,14 +34,13 @@ export function AboutTaePage() {
               KJ&apos;s Educational Institutes (KJEI), Pune
             </h2>
             <p className="text-sm sm:text-base text-text-muted leading-relaxed">
-              Founded in {institution.establishedKjei} by Hon. Shri. Kalyan J. Jadhav, KJ&apos;s
-              Educational Institutes (KJEI) was established with a mission to provide accessible,
-              high-caliber technical education that fosters employment readiness, entrepreneurship,
-              and nation-building.
+              KJ&apos;s Educational Institutes (KJEI), established in {institution.establishedKjei},
+              is committed to empowering youth through skills, creativity, ethical values, and
+              experiential learning for national socio-economic development.
             </p>
             <p className="text-sm sm:text-base text-text-muted leading-relaxed">
-              Occupying a scenic 125-acre green valley campus at the foothills of Bopdev Ghat along
-              Kondhwa-Saswad Road, KJEI serves over 8,000 students in a serene academic setting.
+              KJEI&apos;s 125-acre green campus sits near the Sahyadri Hills along Kondhwa-Saswad
+              Road.
             </p>
           </div>
 
@@ -59,10 +58,6 @@ export function AboutTaePage() {
               <div className="border-t border-border pt-3">
                 <dt className="text-xs text-text-subtle">Campus Area</dt>
                 <dd className="font-display text-lg font-bold text-secondary mt-0.5">125 Acres</dd>
-              </div>
-              <div className="border-t border-border pt-3">
-                <dt className="text-xs text-text-subtle">Student Community</dt>
-                <dd className="font-display text-lg font-bold text-secondary mt-0.5">8,000+</dd>
               </div>
               <div className="border-t border-border pt-3">
                 <dt className="text-xs text-text-subtle">DTE Institute Code</dt>
@@ -120,15 +115,14 @@ export function AboutTaePage() {
               Trinity Academy of Engineering (TAE), Pune
             </h2>
             <p className="text-sm sm:text-base text-text-muted leading-relaxed">
-              Established in {institution.establishedTae}, {venue.institutionName} spans 12 acres
-              with 22,000 sq. m. of constructed academic facilities, specialized laboratories,
-              central library, workshops, and seminar halls backed by the Sahyadri hills.
+              Founded in {institution.establishedTae}, {venue.institutionName} provides modern
+              laboratories, libraries, hostels, sports facilities, and learning infrastructure.
+              Dedicated faculty support application-oriented teaching, research, certification, and
+              industry interaction.
             </p>
             <p className="text-sm sm:text-base text-text-muted leading-relaxed">
               Accredited with <strong>{institution.naacGrade}</strong>, {institution.approvals},
-              and affiliated to {institution.affiliation}, TAE offers undergraduate, postgraduate
-              (M.E., MCA), and doctoral (Ph.D.) programs across Computer, IT, AI &amp; ML, E&amp;TC,
-              Mechanical, and Civil Engineering.
+              and affiliated to {institution.affiliation}.
             </p>
             <div className="flex flex-wrap gap-4 pt-1">
               <a
@@ -148,6 +142,34 @@ export function AboutTaePage() {
               </Link>
             </div>
           </div>
+        </section>
+
+        <hr className="border-border" />
+
+        {/* Vision & Mission */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article className="bg-surface border border-border rounded-lg p-6 space-y-2.5">
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">
+              Institutional Vision
+            </p>
+            <h2 className="font-display text-xl font-bold text-secondary">Vision</h2>
+            <p className="text-sm sm:text-base text-text-muted leading-relaxed">
+              To be a premier knowledge center of the nation for socio-economic development.
+            </p>
+          </article>
+
+          <article className="bg-surface border border-border rounded-lg p-6 space-y-2.5">
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">
+              Institutional Mission
+            </p>
+            <h2 className="font-display text-xl font-bold text-secondary">Mission</h2>
+            <p className="text-sm sm:text-base text-text-muted leading-relaxed">
+              To provide education that combines rigorous academics with joy of discovery through
+              sustained efforts and dynamic strategies in building innovative, participatory,
+              problem-based learning practices and research that leads to capacity building of the
+              students.
+            </p>
+          </article>
         </section>
       </div>
     </>

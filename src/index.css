@@ -237,6 +237,7 @@ main .section-heading { font-size:clamp(1.5rem,2.2vw,2rem); margin-bottom:12px; 
 .archive-entry { display:grid; grid-template-columns:80px 170px 1fr auto; }
 .archive-entry em { font:italic 1.5rem var(--font-editorial); }
 .archive-entry span { color:var(--color-text-muted); }
+.archive-section { padding-block:clamp(32px,3vw,48px); }
 .page-banner { border-bottom:1px solid var(--color-border); }
 .page-banner h1 { font-size:clamp(2.125rem,4vw,3.5rem); margin-bottom:14px; overflow-wrap:anywhere; }
 .page-banner nav { margin-bottom:25px; }
@@ -282,4 +283,161 @@ main .section-heading { font-size:clamp(1.5rem,2.2vw,2rem); margin-bottom:12px; 
   .cover-actions { font-size:var(--text-xs); gap:12px; }
   .dateline { letter-spacing:.025em; flex-wrap:wrap; }
   .venue-line { font-size:var(--text-xs); }
+}
+
+/* Premium conference design refinements */
+:root {
+  --font-editorial: "Source Serif 4 Variable", Georgia, serif;
+}
+
+body {
+  background:
+    linear-gradient(rgba(21, 39, 59, 0.018) 1px, transparent 1px),
+    var(--color-bg);
+  background-size: 100% 32px;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-editorial);
+}
+
+main h2,
+main h3,
+main .section-heading,
+.page-banner h1 {
+  text-wrap: balance;
+}
+
+main a,
+main button,
+header a,
+header button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+main button:not([aria-label]):not([aria-expanded]),
+main a.bg-primary,
+header a.bg-primary,
+main .cover-actions a:first-child {
+  border-radius: 4px;
+  box-shadow: 0 8px 20px rgba(130, 16, 40, 0.12);
+}
+
+main button:not([aria-label]):not([aria-expanded]):hover,
+main a.bg-primary:hover,
+header a.bg-primary:hover,
+main .cover-actions a:first-child:hover {
+  transform: translateY(-1px);
+}
+
+main .rounded-lg,
+main .rounded-md,
+header .rounded-md {
+  border-radius: 6px;
+}
+
+main .border {
+  border-color: var(--color-border);
+}
+
+.page-banner {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(231, 191, 129, 0.10), transparent 38%),
+    var(--paper);
+}
+
+.page-banner::after {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  right: -180px;
+  top: -220px;
+  border: 1px solid rgba(170, 24, 52, 0.12);
+  transform: rotate(25deg);
+}
+
+.page-banner h1 {
+  max-width: 20ch;
+}
+
+.page-enter {
+  animation: page-enter 360ms ease-out both;
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cover-spread {
+  position: relative;
+}
+
+.cover-spread::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  width: 38px;
+  height: 1px;
+  background: var(--color-accent);
+}
+
+.campus-album {
+  isolation: isolate;
+}
+
+.campus-album > a {
+  overflow: hidden;
+  border-radius: 4px 4px 48% 48% / 4px 4px 57% 57%;
+  box-shadow: 0 24px 60px rgba(21, 39, 59, 0.12);
+}
+
+.campus-album img {
+  transition: transform 700ms cubic-bezier(.2,.75,.25,1), filter 400ms ease;
+  animation: image-enter 700ms cubic-bezier(.2,.75,.25,1) both;
+}
+
+.campus-album > a:hover img {
+  transform: scale(1.025);
+}
+
+@keyframes image-enter {
+  from { opacity: 0; transform: scale(1.035); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.event-bar {
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.spread,
+.chapter {
+  scroll-margin-top: 8rem;
+}
+
+main section {
+  content-visibility: auto;
+  contain-intrinsic-size: 800px;
+}
+
+main section.cover,
+main section.page-banner {
+  content-visibility: visible;
+  contain-intrinsic-size: auto;
+}
+
+@media (max-width: 760px) {
+  body { background-size: 100% 24px; }
+  .page-banner::after { width: 220px; height: 220px; right: -150px; top: -170px; }
+  main section { content-visibility: visible; contain-intrinsic-size: auto; }
+  .cover-spread::before { display: none; }
+  .campus-album > a { border-radius: 4px; }
 }

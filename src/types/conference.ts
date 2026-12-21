@@ -6,7 +6,7 @@ export type ConferenceStage =
   | 'conference-live'
   | 'concluded';
 
-export type MilestoneStatus = 'completed' | 'active' | 'upcoming' | 'tba';
+export type MilestoneStatus = 'completed' | 'active' | 'upcoming' | 'tentative' | 'tba';
 
 export type TrackCategory =
   | 'Computing & AI'
@@ -160,6 +160,9 @@ export interface CommitteeMember {
   designation: string;
   department?: string;
   affiliation: string;
+  photoUrl?: string | null;
+  photoPosition?: string;
+  altText?: string;
 }
 
 export interface CommitteeGroup {
@@ -183,10 +186,8 @@ export interface DepartmentCommitteeGroup {
 export interface RegistrationCategory {
   id: string;
   category: string;
-  eligibility: string;
-  earlyBirdINR: string;
-  regularINR: string;
-  internationalUSD: string;
+  maximumAuthors: number;
+  proposedFee: string;
 }
 
 export interface DownloadResource {
@@ -200,27 +201,10 @@ export interface DownloadResource {
   statusNote: string;
 }
 
-export interface ScheduleSlot {
-  id: string;
-  timeRange: string;
-  title: string;
-  type: 'Ceremony' | 'Keynote' | 'Technical Session' | 'Panel' | 'Workshop' | 'Break';
-  trackId?: string;
-  venue: string;
-  speakerOrChair?: string;
-}
-
-export interface ScheduleDay {
-  id: string;
-  dayLabel: string;
-  dateLabel: string;
-  tentative: boolean;
-  slots: ScheduleSlot[];
-}
-
 export interface ArchiveEdition {
   id: string;
   slug: string;
+  recordStatus: 'verified' | 'pending-confirmation';
   name: string;
   editionLabel: string | null;
   isImcreteSeries: boolean;
@@ -234,13 +218,27 @@ export interface ArchiveEdition {
   associations: string[];
   isbn: string | null;
   publicationNotice: string | null;
+  sourceUrl?: string | null;
+  proceedingsUrl?: string | null;
+  highlights?: { value: string; label: string }[];
   posterImage: string | null;
+  thumbnailImage: string | null;
   brochureUrl: string | null;
   websiteUrl: string | null;
   researchAreas: string[];
   speakers: { name: string; affiliation: string; role?: string }[];
   committeeMembers: { name: string; role: string; department?: string }[];
-  galleryImages: { src: string; alt: string; caption: string }[];
+  galleryImages: ArchiveGalleryImage[];
+}
+
+export interface ArchiveGalleryImage {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  category: string;
+  width: number;
+  height: number;
 }
 
 export interface GalleryPhoto {

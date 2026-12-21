@@ -27,10 +27,16 @@ export function Footer() {
               {conferenceConfig.fullTitle}. Jointly organized by {organizers}.
             </p>
 
-            <div className="rounded-md bg-white/5 border border-white/10 p-3 space-y-1">
+            <div className="rounded-md bg-white/5 border border-white/10 p-3 space-y-2">
               <p className="text-label font-semibold uppercase tracking-wider text-accent">
                 Proposed Associations
               </p>
+              <img
+                src="/images/langbustech-wordmark-light.png"
+                alt="Langbustech University"
+                loading="lazy"
+                className="h-7 w-auto object-contain"
+              />
               <p className="text-xs text-white/80 leading-relaxed">
                 {proposedAssociations.map((a) => `${a.name} (${a.locationOrScope})`).join(' • ')}
               </p>

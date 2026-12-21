@@ -26,9 +26,9 @@ export function ImportantDatesPage() {
         <div className="bg-surface border border-border rounded-lg p-4 flex items-start gap-3 text-sm text-text-muted">
           <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
           <p>
-            Conference dates are confirmed for <strong>2ⁿᵈ &amp; 3ʳᵈ April 2027</strong> (Friday
-            &amp; Saturday, Hybrid Mode). Submission and registration milestones marked{' '}
-            <strong>To be announced</strong> will be updated once finalized.
+            The conference is scheduled for <strong>2 &amp; 3 April 2027</strong>. Other milestones
+            are proposed dates and remain subject to client approval. The conference is planned in
+            <strong> Hybrid Mode</strong> at Trinity Academy of Engineering, Pune.
           </p>
         </div>
 

@@ -12,11 +12,11 @@ export function SpeakersPage() {
     <>
       <PageMeta
         title="Keynote Speakers"
-        description="Distinguished keynote and plenary speakers for ImCReTE 2027 at Trinity Academy of Engineering, Pune."
+        description="Confirmed speaker details for ImCReTE 2027 will be published when available."
       />
       <PageHeader
         title="Keynote Speakers"
-        subtitle="Keynote talks and invited lectures at Trinity Academy of Engineering."
+        subtitle="Speaker information will be added after confirmation."
         breadcrumbs={[
           { label: 'Committees' },
           { label: 'Keynote Speakers' },
@@ -33,9 +33,7 @@ export function SpeakersPage() {
               Speakers to be announced
             </h2>
             <p className="text-sm sm:text-base text-text-muted leading-relaxed">
-              The Technical Program Committee is finalizing invitations for international and
-              national keynote speakers. Confirmed profiles, biographies, and lecture titles will
-              be published exclusively upon formal acceptance.
+              Names, affiliations, biographies, and lecture titles are pending client confirmation.
             </p>
           </div>
         ) : (

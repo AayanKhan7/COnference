@@ -22,7 +22,7 @@ export function VenuePage() {
       />
       <PageHeader
         title="Venue & Accommodation"
-        subtitle="How to reach the Bopdev Ghat campus and where to stay nearby."
+        subtitle="How to reach the Trinity Academy of Engineering campus and where to stay nearby."
         breadcrumbs={[
           { label: 'Explore' },
           { label: 'Venue & Accommodation' },
@@ -35,7 +35,7 @@ export function VenuePage() {
             <div className="border border-border rounded-lg overflow-hidden bg-white">
               <img
                 src="/images/banner1.jpg"
-                alt="Trinity Academy of Engineering campus, Bopdev Ghat, Pune"
+                alt="Trinity Academy of Engineering campus near Bopdeo Ghat, Pune"
                 loading="lazy"
                 className="w-full aspect-[16/10] object-cover"
               />
@@ -124,7 +124,7 @@ export function VenuePage() {
               <Bus className="w-5 h-5 text-primary" aria-hidden="true" />
               <h3 className="font-display text-base font-bold text-secondary">By Road</h3>
               <p className="text-sm text-text-muted leading-relaxed">
-                Located near Khadimachine Chowk on Kondhwa-Saswad Road (Bopdev Ghat approach), with
+                Located near Khadimachine Chowk on Kondhwa-Saswad Road (Bopdeo Ghat approach), with
                 convenient connectivity from Katraj Bypass and highway corridors.
               </p>
             </div>
@@ -140,7 +140,7 @@ export function VenuePage() {
             <p className="text-sm text-text-muted leading-relaxed">
               Outstation authors and delegates can choose from hotels and guesthouses across
               Kondhwa, Undri, NIBM Road, Wanowrie, and Katraj. Verified campus/partner
-              accommodation advisories will be published once conference dates are announced.
+              accommodation advisories will be published once arrangements are confirmed.
             </p>
           </div>
 

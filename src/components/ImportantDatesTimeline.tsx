@@ -29,6 +29,13 @@ function StatusPill({ status }: { status: MilestoneStatus }) {
           Upcoming
         </span>
       );
+    case 'tentative':
+      return (
+        <span className="inline-flex items-center gap-1 text-label font-semibold text-warning bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
+          <Clock className="w-3 h-3" aria-hidden="true" />
+          Proposed
+        </span>
+      );
     case 'tba':
       return null;
   }

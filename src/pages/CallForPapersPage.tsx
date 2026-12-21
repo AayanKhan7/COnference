@@ -37,44 +37,41 @@ export function CallForPapersPage() {
                 What to submit
               </h2>
               <p className="text-sm sm:text-base text-text-muted leading-relaxed">
-                Prepare a full manuscript for one of the categories below. Explain the problem
-                you studied, how you approached it and what you found.
+                Original research contributions are invited from faculty, researchers, industry
+                professionals, and students across computing, electronics, mechanical, civil,
+                applied science, and interdisciplinary engineering domains.
                 {conferenceConfig.theme && <> Conference theme: {conferenceConfig.theme}</>}
               </p>
+              {!tracksConfirmed && (
+                <p className="text-sm text-text-subtle">
+                  The research areas below are proposed and remain subject to client approval.
+                </p>
+              )}
+              <ul className="space-y-2 text-sm text-text-muted pt-1">
+                {[
+                  'Computer Science, IT, AI/ML, Data Science, Computer Applications, and Cybersecurity',
+                  'Electronics, Communication, Instrumentation, VLSI, and Embedded Systems',
+                  'Mechanical, Mechatronics, Robotics, Automation, Production, Automobile, and Thermal Engineering',
+                  'Civil, Environmental, and Geotechnical Engineering',
+                  'Applied Science, Sustainability, and Interdisciplinary Research',
+                ].map((area) => (
+                  <li key={area} className="flex items-start gap-2.5">
+                    <CheckCircle2
+                      className="w-4 h-4 text-primary shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span className="leading-relaxed">{area}</span>
+                  </li>
+                ))}
+              </ul>
             </section>
 
-            <section className="space-y-3">
-              <h2 className="section-heading text-secondary">
-                Eligible Submission Categories
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {[
-                  {
-                    title: 'Full Research Papers',
-                    desc: 'Complete theoretical, empirical, or experimental engineering studies.',
-                  },
-                  {
-                    title: 'Applied & Industry Case Studies',
-                    desc: 'Real-world deployments, architectural evaluations, and industrial engineering solutions.',
-                  },
-                  {
-                    title: 'Systematic Technical Reviews',
-                    desc: 'Rigorous comparative analyses synthesizing emerging methods and open challenges.',
-                  },
-                  {
-                    title: 'Multidisciplinary Innovations',
-                    desc: 'Cross-departmental research integrating computing, hardware, and core engineering.',
-                  },
-                ].map((cat) => (
-                  <div
-                    key={cat.title}
-                    className="border border-border rounded-lg p-4 bg-surface space-y-1.5"
-                  >
-                    <h3 className="font-display text-sm font-bold text-secondary">{cat.title}</h3>
-                    <p className="text-xs sm:text-sm text-text-muted leading-relaxed">{cat.desc}</p>
-                  </div>
-                ))}
-              </div>
+            <section className="border border-border rounded-lg p-5 bg-surface space-y-2">
+              <h2 className="section-heading text-secondary">Submission Requirements</h2>
+              <p className="text-sm text-text-muted leading-relaxed">
+                Accepted paper types, page limits, and formatting requirements have not been
+                provided. These details will be added when the official Call for Papers is approved.
+              </p>
             </section>
 
             <section className="space-y-3">
@@ -82,47 +79,21 @@ export function CallForPapersPage() {
                 <ShieldAlert className="w-5 h-5 text-primary" aria-hidden="true" />
                 Originality &amp; Manuscript Preparation
               </h2>
-              <ul className="space-y-2.5 text-sm text-text-muted">
-                {[
-                  'Manuscripts must be written in clear academic English and formatted using the official conference template once published.',
-                  'All submissions undergo similarity screening prior to review; high similarity or duplicate submissions are rejected.',
-                  'Figures, tables, and equations must be sharp, sequentially numbered, and properly cited.',
-                  'At least one author of each accepted manuscript must register and present (online or offline in Hybrid Mode).',
-                ].map((rule) => (
-                  <li key={rule} className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className="w-4 h-4 text-primary shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span className="leading-relaxed">{rule}</span>
-                  </li>
-                ))}
-              </ul>
+              <p className="text-sm text-text-muted leading-relaxed">
+                Originality, similarity review, ethics, and author obligations will be specified
+                in the approved submission guidelines.
+              </p>
             </section>
 
-            <section className="space-y-4">
+            <section className="border border-border rounded-lg p-5 bg-surface space-y-2">
               <h2 className="section-heading text-secondary flex items-center gap-2">
                 <GitBranch className="w-5 h-5 text-primary" aria-hidden="true" />
-                Peer-Review Workflow
+                Review Process
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                {[
-                  { step: '01', title: 'Screening', text: 'Scope alignment, formatting, and similarity check.' },
-                  { step: '02', title: 'Peer Review', text: 'Technical evaluation by domain reviewers.' },
-                  { step: '03', title: 'Decision', text: 'Acceptance, revision, or decline notification.' },
-                  { step: '04', title: 'Camera-Ready', text: 'Final revised manuscript & author registration.' },
-                ].map((item) => (
-                  <div key={item.step} className="border border-border rounded-lg p-4 bg-white">
-                    <span className="text-xs font-bold text-primary tabular-nums">
-                      Step {item.step}
-                    </span>
-                    <h3 className="font-display text-sm font-bold text-secondary mt-1">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-text-muted mt-1 leading-relaxed">{item.text}</p>
-                  </div>
-                ))}
-              </div>
+              <p className="text-sm text-text-muted leading-relaxed">
+                Review stages and decision procedures have not been confirmed. No peer-review
+                process is described here until the organizers approve those details.
+              </p>
             </section>
           </div>
 

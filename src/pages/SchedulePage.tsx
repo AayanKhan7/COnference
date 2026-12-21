@@ -1,175 +1,55 @@
-import { useMemo, useState } from 'react';
-import { Clock, Info, MapPin } from 'lucide-react';
-import { researchTracks, scheduleFramework } from '../config/conference';
-import type { ScheduleSlot } from '../types/conference';
+import { CalendarClock, Info } from 'lucide-react';
+import { conferenceConfig } from '../config/conference';
 import { PageHeader } from '../components/PageHeader';
 import { PageMeta } from '../components/PageMeta';
 
-const sessionTypes: Array<'All' | ScheduleSlot['type']> = [
-  'All',
-  'Ceremony',
-  'Keynote',
-  'Technical Session',
-  'Panel',
-  'Workshop',
-  'Break',
-];
-
 export function SchedulePage() {
-  const [activeDayId, setActiveDayId] = useState(scheduleFramework[0]?.id ?? 'day-1');
-  const [selectedType, setSelectedType] = useState<'All' | ScheduleSlot['type']>('All');
-  const [selectedTrack, setSelectedTrack] = useState<string>('All');
-
-  const activeDay =
-    scheduleFramework.find((d) => d.id === activeDayId) ?? scheduleFramework[0];
-
-  const filteredSlots = useMemo(() => {
-    if (!activeDay) return [];
-    return activeDay.slots.filter((slot) => {
-      const matchesType = selectedType === 'All' || slot.type === selectedType;
-      const matchesTrack =
-        selectedTrack === 'All' || !slot.trackId || slot.trackId === selectedTrack;
-      return matchesType && matchesTrack;
-    });
-  }, [activeDay, selectedType, selectedTrack]);
+  const { dates, participationMode } = conferenceConfig;
 
   return (
     <>
       <PageMeta
         title="Conference Schedule"
-        description="Day-wise technical schedule framework for ImCReTE 2027 (2ⁿᵈ & 3ʳᵈ April 2027, Hybrid Mode) at TAE Pune."
+        description={`Schedule status and confirmed event dates for ${conferenceConfig.shortName}.`}
       />
       <PageHeader
         title="Conference Schedule"
-        subtitle="The provisional programme for Friday 2ⁿᵈ April and Saturday 3ʳᵈ April 2027."
+        subtitle="The detailed programme will be published after it has been approved."
         breadcrumbs={[
           { label: 'Program' },
           { label: 'Conference Schedule' },
         ]}
       />
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-        <div className="bg-surface border border-border rounded-lg p-4 flex items-start gap-3 text-sm text-text-muted">
-          <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+      <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+        <div
+          role="status"
+          className="bg-surface border border-border rounded-lg p-5 flex items-start gap-3 text-sm text-text-muted"
+        >
+          <Info className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
           <p>
-            <strong>Tentative Program Framework:</strong> Exact dates, hall assignments, and
-            individual paper presentation timings will be published after author registration closes.
+            Session times, speakers, rooms, and the day-wise programme have not been confirmed.
+            No sessions are listed until approved details are available.
           </p>
         </div>
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-border pb-4">
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Conference Days">
-            {scheduleFramework.map((day) => {
-              const isSelected = day.id === activeDay?.id;
-              return (
-                <button
-                  key={day.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveDayId(day.id)}
-                  className={`px-4 py-2.5 rounded-md text-left border transition-colors ${
-                    isSelected
-                      ? 'bg-secondary text-white border-secondary'
-                      : 'bg-white text-secondary border-border hover:bg-surface'
-                  }`}
-                >
-                  <span className="block font-display text-sm font-bold">{day.dayLabel}</span>
-                  <span
-                    className={`block text-label ${
-                      isSelected ? 'text-white/75' : 'text-text-subtle'
-                    }`}
-                  >
-                    {day.dateLabel}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <div>
-              <label htmlFor="schedule-type-filter" className="sr-only">
-                Filter by session type
-              </label>
-              <select
-                id="schedule-type-filter"
-                value={selectedType}
-                onChange={(e) => setSelectedType(e.target.value as 'All' | ScheduleSlot['type'])}
-                className="px-3 py-2 text-xs sm:text-sm bg-white border border-border rounded-md text-secondary focus:border-primary focus:outline-none"
-              >
-                {sessionTypes.map((type) => (
-                  <option key={type} value={type}>
-                    {type === 'All' ? 'All Session Types' : type}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label htmlFor="schedule-track-filter" className="sr-only">
-                Filter by research track
-              </label>
-              <select
-                id="schedule-track-filter"
-                value={selectedTrack}
-                onChange={(e) => setSelectedTrack(e.target.value)}
-                className="px-3 py-2 text-xs sm:text-sm bg-white border border-border rounded-md text-secondary focus:border-primary focus:outline-none max-w-[240px]"
-              >
-                <option value="All">All Research Tracks</option>
-                {researchTracks.map((track) => (
-                  <option key={track.id} value={track.id}>
-                    Track {track.number}: {track.title}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-        </div>
-
-        {filteredSlots.length === 0 ? (
-          <div className="border border-border rounded-lg p-8 text-center bg-surface">
-            <p className="font-display text-base font-bold text-secondary">
-              No sessions match the selected filters
+        <section className="grid grid-cols-1 sm:grid-cols-2 gap-4" aria-label="Confirmed event details">
+          <div className="border border-border rounded-lg p-5 bg-white">
+            <p className="text-xs font-semibold uppercase tracking-wider text-text-subtle flex items-center gap-2">
+              <CalendarClock className="w-4 h-4 text-primary" aria-hidden="true" />
+              Conference dates
             </p>
-            <p className="text-sm text-text-muted mt-1">
-              Reset the session type or research track filter to view the full day outline.
+            <p className="font-display text-lg font-bold text-secondary mt-2">{dates.displayText}</p>
+          </div>
+          <div className="border border-border rounded-lg p-5 bg-white">
+            <p className="text-xs font-semibold uppercase tracking-wider text-text-subtle">
+              Participation mode
+            </p>
+            <p className="font-display text-lg font-bold text-secondary mt-2">
+              {participationMode.displayText}
             </p>
           </div>
-        ) : (
-          <ol className="space-y-3">
-            {filteredSlots.map((slot) => (
-              <li
-                key={slot.id}
-                className="bg-white border border-border rounded-lg p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
-              >
-                <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-primary tabular-nums shrink-0 sm:w-32 pt-0.5">
-                    <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{slot.timeRange}</span>
-                  </div>
-
-                  <div className="space-y-1">
-                    <span className="inline-block px-2 py-0.5 rounded bg-surface border border-border text-label font-semibold text-secondary">
-                      {slot.type}
-                    </span>
-                    <h2 className="font-display text-base sm:text-lg font-bold text-secondary">
-                      {slot.title}
-                    </h2>
-                    {slot.speakerOrChair && (
-                      <p className="text-xs sm:text-sm text-text-muted">{slot.speakerOrChair}</p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="inline-flex items-center gap-1.5 text-xs font-medium text-text-subtle shrink-0">
-                  <MapPin className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
-                  <span>{slot.venue}</span>
-                </div>
-              </li>
-            ))}
-          </ol>
-        )}
+        </section>
       </div>
     </>
   );

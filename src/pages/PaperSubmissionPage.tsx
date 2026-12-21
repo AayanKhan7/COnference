@@ -94,12 +94,12 @@ export function PaperSubmissionPage() {
               {
                 step: '03',
                 title: 'Submit Online',
-                text: 'Upload via the conference management portal (e.g., Microsoft CMT) when open.',
+                text: 'Use the official submission portal once its approved link is published.',
               },
               {
                 step: '04',
-                title: 'Revise & Register',
-                text: 'Incorporate peer-review feedback and complete author registration upon acceptance.',
+                title: 'After Review',
+                text: 'Follow the organizers’ approved instructions after a decision is issued.',
               },
             ].map((item) => (
               <div key={item.step} className="bg-white border border-border rounded-lg p-5">

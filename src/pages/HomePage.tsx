@@ -1,16 +1,19 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowLeft, ArrowUpRight } from 'lucide-react';
 import {
   brochureUrl, conferenceConfig, conferenceLeadership, galleryPhotos, importantDates,
-  previousEditions, researchTracks, submissionDeadline, submissionUrl, tracksConfirmed,
+  institutionalLeadership, researchTracks, submissionDeadline, submissionUrl,
+  tracksConfirmed,
 } from '../config/conference';
 import { AnnouncementsBar } from '../components/AnnouncementsBar';
 import { CountdownStrip } from '../components/CountdownStrip';
+import { ConferenceArchive } from '../components/ConferenceArchive';
+import { LeadershipPortraitCard } from '../components/LeadershipPortraitCard';
 import { PageMeta } from '../components/PageMeta';
 
 const photographs = [
-  { id: 'gal-1', caption: 'The campus at Bopdev Ghat, Pune' },
+  { id: 'gal-1', caption: 'Trinity Academy of Engineering campus' },
   { id: 'gal-2', caption: 'Inside the central library' },
   { id: 'gal-4', caption: 'A study group on the campus grounds' },
   { id: 'gal-3', caption: 'In the computing laboratory' },
@@ -27,10 +30,15 @@ function CampusAlbum() {
   return (
     <figure className="campus-album">
       <Link to="/gallery" aria-label="Explore the campus gallery">
-        <img src={photo.src} alt={photo.alt} className={photo.id === 'gal-1' ? 'panorama' : ''} />
+        <img
+          src={photo.src}
+          alt={photo.id === 'gal-1' ? 'Trinity Academy of Engineering campus and surrounding hills' : photo.alt}
+          className={photo.id === 'gal-1' ? 'panorama' : ''}
+          loading={index === 0 ? 'eager' : 'lazy'}
+        />
       </Link>
-      <figcaption>
-        <span aria-live="polite">{photo.caption}</span>
+      <figcaption className={photo.id === 'gal-1' ? 'justify-end' : ''}>
+        {photo.id !== 'gal-1' && <span aria-live="polite">{photo.caption}</span>}
         <button aria-label="Previous campus photograph" onClick={() => turn(-1)}><ArrowLeft /></button>
         <button aria-label="Next campus photograph" onClick={() => turn(1)}><ArrowRight /></button>
       </figcaption>
@@ -39,8 +47,8 @@ function CampusAlbum() {
 }
 
 export function HomePage() {
-  const { venue, dates, participationMode, year, fullTitle, theme } = conferenceConfig;
-  const deadlines = importantDates.filter((item) => item.status !== 'tba');
+  const { venue, institution, dates, participationMode, year, fullTitle, theme } = conferenceConfig;
+  const deadlines = importantDates;
   return (
     <>
       <PageMeta title="Home" description={`${fullTitle} at ${venue.institutionName}, ${dates.displayText}.`} includeEventSchema />
@@ -53,9 +61,26 @@ export function HomePage() {
               <p className="conference-title">{fullTitle}</p>
               {theme && <p className="mt-3">{theme}</p>}
               <Link className="venue-line" to="/venue">{venue.institutionName} <ArrowUpRight size={16} /></Link>
+              <p className="text-xs text-text-subtle mt-2">
+                {institution.naacGrade} · Affiliated to {institution.affiliation}
+              </p>
+              <div className="mt-4 inline-flex items-center gap-3 rounded-md border border-border bg-white/80 px-3 py-2 max-w-full">
+                <img
+                  src="/images/langbustech-crest.jpg"
+                  alt="Langbustech University emblem"
+                  className="h-9 w-9 rounded object-cover shrink-0"
+                />
+                <div className="min-w-0 leading-tight">
+                  <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-primary">
+                    Proposed Academic Association
+                  </span>
+                  <span className="block text-xs sm:text-sm font-semibold text-secondary leading-snug">
+                    Langbustech University, New Jersey, USA
+                  </span>
+                </div>
+              </div>
               <div className="cover-actions">
                 <Link to="/call-for-papers">Call for papers <ArrowRight size={18} /></Link>
-                <Link to="/important-dates">Important dates</Link>
                 {brochureUrl && <a href={brochureUrl} download>Brochure</a>}
               </div>
             </div>
@@ -81,7 +106,10 @@ export function HomePage() {
           </div>
           <aside>
             <h2>For authors</h2>
-            <p>{submissionUrl ? 'Submissions are open.' : 'The submission portal is not open yet.'} Deadline: {submissionDeadline}.</p>
+            <p>
+              {submissionUrl ? 'Submissions are open.' : 'The submission portal is not open yet.'}{' '}
+              Proposed full paper deadline: {submissionDeadline} (pending approval).
+            </p>
             <Link to="/author-guidelines">Prepare your manuscript <ArrowRight /></Link>
             <Link to="/paper-submission">Paper submission <ArrowRight /></Link>
             <Link to="/publication">Publication &amp; review <ArrowRight /></Link>
@@ -105,31 +133,123 @@ export function HomePage() {
 
         <section className="paper-width spread">
           <div>
-            <h2>Conference dates</h2>
-            {deadlines.map((item) => <p key={item.id}><strong>{item.dateDisplay}</strong><br />{item.description}</p>)}
+            <h2>Important dates</h2>
+            <dl className="divide-y divide-border border-y border-border mt-2">
+              {deadlines.map((item) => (
+                <div
+                  key={item.id}
+                  className="py-3.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6"
+                >
+                  <dt className="text-sm font-medium text-secondary">
+                    {item.milestone}
+                    {item.status === 'tentative' && (
+                      <span className="ml-2 text-xs font-semibold text-text-subtle">(Proposed)</span>
+                    )}
+                  </dt>
+                  <dd className="text-sm font-semibold text-primary tabular-nums sm:text-right shrink-0">
+                    {item.dateDisplay}
+                  </dd>
+                </div>
+              ))}
+            </dl>
             <div className="text-links">
               <Link to="/important-dates">All dates &amp; calendar</Link>
-              <Link to="/schedule">Schedule</Link>
+              <Link to="/schedule">Conference schedule</Link>
               <Link to="/speakers">Speakers</Link>
             </div>
           </div>
           <aside>
-            <h2>Organising team</h2>
-            {conferenceLeadership[0]?.members.map((leader) => (
-              <div className="credit" key={leader.id}><strong>{leader.name}</strong> <span>{leader.designation}</span></div>
+            <h2>Proposed associations</h2>
+            {conferenceConfig.proposedAssociations.map((assoc) => (
+              <div className="credit" key={assoc.id}>
+                <div className="flex items-center gap-2.5 min-w-0">
+                  {assoc.id === 'assoc-langbustech' && (
+                    <img
+                      src="/images/langbustech-crest.jpg"
+                      alt="Langbustech University emblem"
+                      loading="lazy"
+                      className="h-8 w-8 rounded object-cover shrink-0"
+                    />
+                  )}
+                  <strong className="truncate">{assoc.name}</strong>
+                </div>
+                <span>{assoc.locationOrScope} (Proposed)</span>
+              </div>
             ))}
-            <Link to="/organizing-committee">Full committee <ArrowRight /></Link>
+            <div className="credit">
+              <strong>Participation Mode</strong>
+              <span>{participationMode.displayText} ({participationMode.detailText})</span>
+            </div>
+            <div className="credit">
+              <strong>Conference Venue</strong>
+              <span>{venue.institutionName}, {venue.country}</span>
+            </div>
+            <Link to="/publication">Publication &amp; associations <ArrowRight /></Link>
           </aside>
         </section>
 
-        <section id="legacy" className="paper-width chapter">
-          <h2>Past conferences at Trinity</h2>
-          {previousEditions.map((item) => (
-            <Link key={item.id} className="archive-entry" to={`/previous-conferences/${item.slug}`}>
-              <em>{item.year}</em><strong>{item.name}</strong><span>{item.fullTitle}</span><ArrowUpRight />
+        <section id="leadership" className="w-[min(1440px,91%)] mx-auto chapter space-y-12">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-2">
+              Institutional &amp; Conference Governance
+            </p>
+            <h2>Patrons &amp; Conference Leadership</h2>
+            <p>
+              ImCReTE 2027 is guided by the institutional patronage of KJ&apos;s Educational
+              Institutes and Trinity Academy of Engineering, Pune, and led by the appointed
+              convener, coordinator, and co-conveners.
+            </p>
+          </div>
+
+          <div className="space-y-6">
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-text-subtle mb-3">
+                Chief Patrons
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+                {institutionalLeadership[0]?.members.map((member) => (
+                  <LeadershipPortraitCard key={member.name} member={member} variant="patron" />
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-text-subtle mb-3">
+                Patrons
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+                {institutionalLeadership[1]?.members.map((member) => (
+                  <LeadershipPortraitCard key={member.name} member={member} variant="patron" />
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-text-subtle mb-3">
+                Conference Leadership
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+                {conferenceLeadership[0]?.members.map((leader) => (
+                  <LeadershipPortraitCard key={leader.name} member={leader} variant="conference" />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="text-links">
+            <Link to="/organizing-committee">
+              All Chief Patrons, Patrons &amp; Organizing Committee <ArrowRight size={16} />
             </Link>
-          ))}
-          <Link className="endnote" to="/previous-conferences">Browse the archive <ArrowRight /></Link>
+            <Link to="/advisory-committee">
+              Advisory Committees <ArrowRight size={16} />
+            </Link>
+          </div>
+        </section>
+
+        <section id="legacy" className="paper-width chapter archive-section">
+          <h2>Past Conferences</h2>
+          <p>Celebrating research, innovation and academic collaboration.</p>
+          <ConferenceArchive />
         </section>
       </div>
     </>

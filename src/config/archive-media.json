@@ -1,0 +1,623 @@
+[
+  {
+    "path": "2022/imcrete-2022/photos/guest-meeting.webp",
+    "year": 2022,
+    "event": "ImCReTE 2022",
+    "type": "photos",
+    "caption": "Guests meeting at Trinity Academy of Engineering",
+    "width": 672,
+    "height": 459
+  },
+  {
+    "path": "2022/imcrete-2022/photos/guest-discussion.webp",
+    "year": 2022,
+    "event": "ImCReTE 2022",
+    "type": "photos",
+    "caption": "Guest discussion",
+    "width": 672,
+    "height": 459
+  },
+  {
+    "path": "2022/imcrete-2022/photos/guest-signing.webp",
+    "year": 2022,
+    "event": "ImCReTE 2022",
+    "type": "photos",
+    "caption": "Guest signing a document",
+    "width": 672,
+    "height": 459
+  },
+  {
+    "path": "2022/imcrete-2022/photos/conference-panel.webp",
+    "year": 2022,
+    "event": "ImCReTE 2022",
+    "type": "photos",
+    "caption": "Conference panel",
+    "width": 672,
+    "height": 459
+  },
+  {
+    "path": "2022/imcrete-2022/photos/guest-felicitation.webp",
+    "year": 2022,
+    "event": "ImCReTE 2022",
+    "type": "photos",
+    "caption": "Guest felicitation",
+    "width": 700,
+    "height": 468
+  },
+  {
+    "path": "2022/imcrete-2022/photos/inaugural-group-photo.webp",
+    "year": 2022,
+    "event": "ImCReTE 2022",
+    "type": "photos",
+    "caption": "Group photograph during conference",
+    "width": 672,
+    "height": 459
+  },
+  {
+    "path": "2022/imcrete-2022/photos/conference-audience-01.webp",
+    "year": 2022,
+    "event": "ImCReTE 2022",
+    "type": "photos",
+    "caption": "In-person audience",
+    "width": 672,
+    "height": 459
+  },
+  {
+    "path": "2022/imcrete-2022/photos/conference-audience-02.webp",
+    "year": 2022,
+    "event": "ImCReTE 2022",
+    "type": "photos",
+    "caption": "In-person audience, alternate view",
+    "width": 672,
+    "height": 459
+  },
+  {
+    "path": "2022/imcrete-2022/photos/proceedings-release.webp",
+    "year": 2022,
+    "event": "ImCReTE 2022",
+    "type": "photos",
+    "caption": "Conference proceedings release",
+    "width": 672,
+    "height": 459
+  },
+  {
+    "path": "2022/imcrete-2022/photos/delegates-group-photo.webp",
+    "year": 2022,
+    "event": "ImCReTE 2022",
+    "type": "photos",
+    "caption": "Delegates group photograph",
+    "width": 672,
+    "height": 459
+  },
+  {
+    "path": "2022/imcrete-2022/photos/conference-group-photo.webp",
+    "year": 2022,
+    "event": "ImCReTE 2022",
+    "type": "photos",
+    "caption": "Group photograph at Trinity Academy of Engineering",
+    "width": 672,
+    "height": 459
+  },
+  {
+    "path": "2022/imcrete-2022/online-session-screenshots/online-session-07.webp",
+    "year": 2022,
+    "event": "ImCReTE 2022",
+    "type": "online-session-screenshots",
+    "caption": "ImCReTE 2022 online session screenshot",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2022/imcrete-2022/online-session-screenshots/online-session-19.webp",
+    "year": 2022,
+    "event": "ImCReTE 2022",
+    "type": "online-session-screenshots",
+    "caption": "ImCReTE 2022 online session screenshot",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2022/imcrete-2022/online-session-screenshots/online-session-21.webp",
+    "year": 2022,
+    "event": "ImCReTE 2022",
+    "type": "online-session-screenshots",
+    "caption": "ImCReTE 2022 online session screenshot",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2022/imcrete-2022/covers-posters/conference-poster.webp",
+    "year": 2022,
+    "event": "ImCReTE 2022",
+    "type": "covers-posters",
+    "caption": "Official ImCReTE 2022 conference banner",
+    "width": 700,
+    "height": 468
+  },
+  {
+    "path": "2022/imcrete-2022/covers-posters/proceedings-cover.webp",
+    "year": 2022,
+    "event": "ImCReTE 2022",
+    "type": "covers-posters",
+    "caption": "ImCReTE 2022 proceedings cover",
+    "width": 452,
+    "height": 351
+  },
+  {
+    "path": "2023/icgrthe-2023/covers-posters/conference-cover.webp",
+    "year": 2023,
+    "event": "ICGRTHE 2023",
+    "type": "covers-posters",
+    "caption": "ICGRTHE 2023 conference cover",
+    "width": 238,
+    "height": 234
+  },
+  {
+    "path": "2023/icgrthe-2023/online-session-screenshots/online-session-06.webp",
+    "year": 2023,
+    "event": "ICGRTHE 2023",
+    "type": "online-session-screenshots",
+    "caption": "ICGRTHE 2023 online session screenshot",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2023/icgrthe-2023/online-session-screenshots/online-session-12.webp",
+    "year": 2023,
+    "event": "ICGRTHE 2023",
+    "type": "online-session-screenshots",
+    "caption": "ICGRTHE 2023 online session screenshot",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2023/icgrthe-2023/online-session-screenshots/online-session-16.webp",
+    "year": 2023,
+    "event": "ICGRTHE 2023",
+    "type": "online-session-screenshots",
+    "caption": "ICGRTHE 2023 online session screenshot",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2023/icseti-2023/covers-posters/conference-cover.webp",
+    "year": 2023,
+    "event": "ICSETI 2023",
+    "type": "covers-posters",
+    "caption": "ICSETI 2023 conference cover",
+    "width": 239,
+    "height": 234
+  },
+  {
+    "path": "2023/icseti-2023/online-session-screenshots/online-session-04.webp",
+    "year": 2023,
+    "event": "ICSETI 2023",
+    "type": "online-session-screenshots",
+    "caption": "ICSETI 2023 online session screenshot",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2023/icseti-2023/online-session-screenshots/online-session-07.webp",
+    "year": 2023,
+    "event": "ICSETI 2023",
+    "type": "online-session-screenshots",
+    "caption": "ICSETI 2023 online session screenshot",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2023/icseti-2023/online-session-screenshots/online-session-11.webp",
+    "year": 2023,
+    "event": "ICSETI 2023",
+    "type": "online-session-screenshots",
+    "caption": "ICSETI 2023 online session screenshot",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2023/icseti-2023/online-session-screenshots/online-session-15.webp",
+    "year": 2023,
+    "event": "ICSETI 2023",
+    "type": "online-session-screenshots",
+    "caption": "ICSETI 2023 online session screenshot",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2023/september-conferences-shared/certificate-ceremony-13-oct/committee-felicitation-01.webp",
+    "year": 2023,
+    "event": "ICGRTHE / ICSETI 2023",
+    "type": "certificate-ceremony-13-oct",
+    "caption": "Certificate distribution and organizing committee felicitation, 13 October 2023 (related to September conferences)",
+    "width": 700,
+    "height": 527
+  },
+  {
+    "path": "2023/september-conferences-shared/certificate-ceremony-13-oct/committee-felicitation-02.webp",
+    "year": 2023,
+    "event": "ICGRTHE / ICSETI 2023",
+    "type": "certificate-ceremony-13-oct",
+    "caption": "Certificate distribution and organizing committee felicitation, 13 October 2023 (related to September conferences)",
+    "width": 700,
+    "height": 527
+  },
+  {
+    "path": "2023/september-conferences-shared/certificate-ceremony-13-oct/committee-felicitation-03.webp",
+    "year": 2023,
+    "event": "ICGRTHE / ICSETI 2023",
+    "type": "certificate-ceremony-13-oct",
+    "caption": "Certificate distribution and organizing committee felicitation, 13 October 2023 (related to September conferences)",
+    "width": 700,
+    "height": 527
+  },
+  {
+    "path": "2023/september-conferences-shared/certificate-ceremony-13-oct/committee-felicitation-04.webp",
+    "year": 2023,
+    "event": "ICGRTHE / ICSETI 2023",
+    "type": "certificate-ceremony-13-oct",
+    "caption": "Certificate distribution and organizing committee felicitation, 13 October 2023 (related to September conferences)",
+    "width": 700,
+    "height": 527
+  },
+  {
+    "path": "2023/september-conferences-shared/certificate-ceremony-13-oct/committee-felicitation-05.webp",
+    "year": 2023,
+    "event": "ICGRTHE / ICSETI 2023",
+    "type": "certificate-ceremony-13-oct",
+    "caption": "Certificate distribution and organizing committee felicitation, 13 October 2023 (related to September conferences)",
+    "width": 700,
+    "height": 527
+  },
+  {
+    "path": "2023/september-conferences-shared/certificate-ceremony-13-oct/committee-felicitation-06.webp",
+    "year": 2023,
+    "event": "ICGRTHE / ICSETI 2023",
+    "type": "certificate-ceremony-13-oct",
+    "caption": "Certificate distribution and organizing committee felicitation, 13 October 2023 (related to September conferences)",
+    "width": 700,
+    "height": 527
+  },
+  {
+    "path": "2023/ash-2023/covers-posters/proceedings-cover.webp",
+    "year": 2023,
+    "event": "ASH 2023",
+    "type": "covers-posters",
+    "caption": "ASH 2023 proceedings cover",
+    "width": 470,
+    "height": 332
+  },
+  {
+    "path": "2023/ash-2023/online-session-screenshots/online-session-04.webp",
+    "year": 2023,
+    "event": "ASH 2023",
+    "type": "online-session-screenshots",
+    "caption": "ASH 2023 online session screenshot",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2023/ash-2023/online-session-screenshots/online-session-10.webp",
+    "year": 2023,
+    "event": "ASH 2023",
+    "type": "online-session-screenshots",
+    "caption": "ASH 2023 online session screenshot",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2023/ash-2023/online-session-screenshots/online-session-14.webp",
+    "year": 2023,
+    "event": "ASH 2023",
+    "type": "online-session-screenshots",
+    "caption": "ASH 2023 online session screenshot",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2023/esm-2023/covers-posters/proceedings-cover.webp",
+    "year": 2023,
+    "event": "ESM 2023",
+    "type": "covers-posters",
+    "caption": "ESM 2023 proceedings cover",
+    "width": 478,
+    "height": 366
+  },
+  {
+    "path": "2023/esm-2023/online-session-screenshots/online-session-13.webp",
+    "year": 2023,
+    "event": "ESM 2023",
+    "type": "online-session-screenshots",
+    "caption": "ESM 2023 online session screenshot",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2023/esm-2023/online-session-screenshots/online-session-14.webp",
+    "year": 2023,
+    "event": "ESM 2023",
+    "type": "online-session-screenshots",
+    "caption": "ESM 2023 online session screenshot",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2024/sem-2024/photos/inaugural-address.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "photos",
+    "caption": "Inaugural address",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2024/sem-2024/photos/lamp-lighting.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "photos",
+    "caption": "Ceremonial lamp lighting",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2024/sem-2024/photos/stage-panel.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "photos",
+    "caption": "Conference stage and panel",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2024/sem-2024/photos/speaker-address.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "photos",
+    "caption": "Conference speaker addressing delegates",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2024/sem-2024/photos/audience-01.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "photos",
+    "caption": "In-person audience",
+    "width": 394,
+    "height": 700
+  },
+  {
+    "path": "2024/sem-2024/photos/audience-02.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "photos",
+    "caption": "In-person audience",
+    "width": 394,
+    "height": 700
+  },
+  {
+    "path": "2024/sem-2024/photos/podium-address.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "photos",
+    "caption": "Speaker at podium",
+    "width": 394,
+    "height": 700
+  },
+  {
+    "path": "2024/sem-2024/photos/proceedings-release.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "photos",
+    "caption": "Conference proceedings release",
+    "width": 700,
+    "height": 525
+  },
+  {
+    "path": "2024/sem-2024/photos/stage-view.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "photos",
+    "caption": "Inaugural session stage view",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2024/sem-2024/photos/dignitaries-on-stage.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "photos",
+    "caption": "Conference dignitaries on stage",
+    "width": 700,
+    "height": 525
+  },
+  {
+    "path": "2024/sem-2024/photos/technical-presentation.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "photos",
+    "caption": "Technical presentation",
+    "width": 700,
+    "height": 525
+  },
+  {
+    "path": "2024/sem-2024/photos/student-group-photo.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "photos",
+    "caption": "Participants group photograph",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2024/sem-2024/photos/technical-session.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "photos",
+    "caption": "Technical session",
+    "width": 700,
+    "height": 525
+  },
+  {
+    "path": "2024/sem-2024/photos/organizing-team-photo.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "photos",
+    "caption": "Organizing team group photograph",
+    "width": 700,
+    "height": 525
+  },
+  {
+    "path": "2024/sem-2024/photos/audience-wide.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "photos",
+    "caption": "Wide view of the conference audience",
+    "width": 505,
+    "height": 477
+  },
+  {
+    "path": "2024/sem-2024/photos/computer-lab-group.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "photos",
+    "caption": "Conference participants in computer laboratory",
+    "width": 775,
+    "height": 555
+  },
+  {
+    "path": "2024/sem-2024/photos/research-presentation.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "photos",
+    "caption": "Research paper presentation",
+    "width": 769,
+    "height": 580
+  },
+  {
+    "path": "2024/sem-2024/photos/expert-feedback.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "photos",
+    "caption": "Technical session featuring expert interaction",
+    "width": 693,
+    "height": 576
+  },
+  {
+    "path": "2024/sem-2024/covers-posters/conference-poster.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "covers-posters",
+    "caption": "SEM 2024 conference poster, 30 November 2024",
+    "width": 700,
+    "height": 469
+  },
+  {
+    "path": "2024/sem-2024/covers-posters/proceedings-cover.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "covers-posters",
+    "caption": "SEM 2024 proceedings cover",
+    "width": 474,
+    "height": 363
+  },
+  {
+    "path": "2024/sem-2024/online-session-screenshots/online-session-16.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "online-session-screenshots",
+    "caption": "SEM 2024 online session screenshot",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2024/sem-2024/online-session-screenshots/online-session-28.webp",
+    "year": 2024,
+    "event": "SEM 2024",
+    "type": "online-session-screenshots",
+    "caption": "SEM 2024 online session screenshot",
+    "width": 700,
+    "height": 394
+  },
+  {
+    "path": "2026/imcrete-2026/photos/proceedings-release.webp",
+    "year": 2026,
+    "event": "ImCReTE 2026",
+    "type": "photos",
+    "caption": "Release of the ImCReTE 2026 conference proceedings",
+    "width": 553,
+    "height": 477
+  },
+  {
+    "path": "2026/imcrete-2026/photos/conference-group-photo.webp",
+    "year": 2026,
+    "event": "ImCReTE 2026",
+    "type": "photos",
+    "caption": "Conference guests and organizing team group photograph",
+    "width": 564,
+    "height": 392
+  },
+  {
+    "path": "2026/imcrete-2026/photos/principal-address.webp",
+    "year": 2026,
+    "event": "ImCReTE 2026",
+    "type": "photos",
+    "caption": "Principal addressing conference delegates",
+    "width": 459,
+    "height": 377
+  },
+  {
+    "path": "2026/imcrete-2026/photos/stage-group-photo.webp",
+    "year": 2026,
+    "event": "ImCReTE 2026",
+    "type": "photos",
+    "caption": "Conference stage group photograph",
+    "width": 344,
+    "height": 233
+  },
+  {
+    "path": "2026/imcrete-2026/photos/guest-address.webp",
+    "year": 2026,
+    "event": "ImCReTE 2026",
+    "type": "photos",
+    "caption": "Guest address",
+    "width": 363,
+    "height": 279
+  },
+  {
+    "path": "2026/imcrete-2026/photos/executive-director-address.webp",
+    "year": 2026,
+    "event": "ImCReTE 2026",
+    "type": "photos",
+    "caption": "Executive Director addressing the conference",
+    "width": 360,
+    "height": 252
+  },
+  {
+    "path": "2026/imcrete-2026/photos/technical-director-address.webp",
+    "year": 2026,
+    "event": "ImCReTE 2026",
+    "type": "photos",
+    "caption": "Technical Director addressing the conference",
+    "width": 365,
+    "height": 267
+  },
+  {
+    "path": "2026/imcrete-2026/photos/conference-audience.webp",
+    "year": 2026,
+    "event": "ImCReTE 2026",
+    "type": "photos",
+    "caption": "Conference audience",
+    "width": 346,
+    "height": 228
+  },
+  {
+    "path": "2026/imcrete-2026/covers-posters/official-souvenir-cover.webp",
+    "year": 2026,
+    "event": "ImCReTE 2026",
+    "type": "covers-posters",
+    "caption": "ImCReTE 2026 official souvenir cover",
+    "width": 1224,
+    "height": 1584
+  }
+]
