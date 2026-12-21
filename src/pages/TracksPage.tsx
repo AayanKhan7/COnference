@@ -25,7 +25,7 @@ export function TracksPage() {
           <div className="border border-border border-l-4 border-l-primary rounded-lg p-4 bg-surface flex items-start gap-3 text-sm text-text-muted">
             <Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
             <p>
-              <strong>Official Track List To Be Announced:</strong> The 17 December 2026 notice
+              <strong>Official Track List To Be Announced:</strong> The 17ᵗʰ December 2026 notice
               does not yet finalize specific track names. Below are indicative multidisciplinary
               domains mapped to TAE&apos;s participating departments for author preparation.
             </p>

@@ -72,7 +72,7 @@ export function HomePage() {
         <section className="paper-width spread">
           <div>
             <h2>Join us in Pune</h2>
-            <p>On 2 and 3 April, we’ll meet at Trinity Academy of Engineering and online for the fourth ImCReTE. The Department of Computer Engineering and the Research &amp; Development Cell are hosting this year’s conference.</p>
+            <p>On 2ⁿᵈ and 3ʳᵈ April, we’ll meet at Trinity Academy of Engineering and online for the fourth ImCReTE. The Department of Computer Engineering and the Research &amp; Development Cell are hosting this year’s conference.</p>
             <p>We welcome original, unpublished work across engineering and technology. If your paper spans more than one discipline, start with the research areas below.</p>
             <div className="text-links">
               <Link to="/about-conference">About the conference</Link>

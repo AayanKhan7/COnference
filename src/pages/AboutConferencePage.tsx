@@ -24,7 +24,7 @@ export function AboutConferencePage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 min-w-0 space-y-4">
             <h2 className="section-heading text-secondary">
-              4th Edition — Vision &amp; Organization
+              4ᵗʰ Edition — Vision &amp; Organization
             </h2>
             <p className="text-sm sm:text-base text-text-muted leading-relaxed">
               <strong>{conferenceConfig.shortName}</strong> is the{' '}

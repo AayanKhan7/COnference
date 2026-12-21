@@ -1,6 +1,6 @@
 # ImCReTE 2027 — International Conference Website
 
-Official conference web platform for **ImCReTE 2027** (*4th International Multidisciplinary Conference on Research, Technology & Engineering*), scheduled for **2nd & 3rd April 2027 (Hybrid Mode)** at **Trinity Academy of Engineering (TAE)**, Pune, India.
+Official conference web platform for **ImCReTE 2027** (*4ᵗʰ International Multidisciplinary Conference on Research, Technology & Engineering*), scheduled for **2ⁿᵈ & 3ʳᵈ April 2027 (Hybrid Mode)** at **Trinity Academy of Engineering (TAE)**, Pune, India.
 
 Jointly organized by the **Department of Computer Engineering** and **Research & Development (R&D) Cell**, Trinity Academy of Engineering, Pune.
 

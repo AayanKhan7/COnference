@@ -11,7 +11,7 @@ export function ImportantDatesPage() {
     <>
       <PageMeta
         title="Important Dates"
-        description="Official milestone timeline for ImCReTE 2027 (2nd & 3rd April 2027, Hybrid Mode) at Trinity Academy of Engineering, Pune."
+        description="Official milestone timeline for ImCReTE 2027 (2ⁿᵈ & 3ʳᵈ April 2027, Hybrid Mode) at Trinity Academy of Engineering, Pune."
       />
       <PageHeader
         title="Important Dates"
@@ -26,7 +26,7 @@ export function ImportantDatesPage() {
         <div className="bg-surface border border-border rounded-lg p-4 flex items-start gap-3 text-sm text-text-muted">
           <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
           <p>
-            Conference dates are confirmed for <strong>2nd &amp; 3rd April 2027</strong> (Friday
+            Conference dates are confirmed for <strong>2ⁿᵈ &amp; 3ʳᵈ April 2027</strong> (Friday
             &amp; Saturday, Hybrid Mode). Submission and registration milestones marked{' '}
             <strong>To be announced</strong> will be updated once finalized.
           </p>

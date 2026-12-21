@@ -33,7 +33,7 @@ export function ConferenceWordmark({
         </span>
         {size !== 'sm' && (
           <span className="text-label font-bold uppercase tracking-[0.14em] text-primary border border-primary/25 bg-primary-tint px-1.5 py-0.5 rounded">
-            4th Ed.
+            4ᵗʰ Ed.
           </span>
         )}
       </div>
@@ -41,7 +41,7 @@ export function ConferenceWordmark({
         <span
           className={`text-label font-semibold tracking-[0.12em] uppercase mt-1 truncate ${subColor}`}
         >
-          4th International Conference &bull; TAE Pune
+          4ᵗʰ International Conference &bull; TAE Pune
         </span>
       )}
     </div>

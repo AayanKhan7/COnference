@@ -79,7 +79,7 @@ export function PreviousConferencesPage() {
             <Link to="/" className="text-primary font-semibold hover:underline">
               ImCReTE 2027
             </Link>{' '}
-            scheduled for 2nd &amp; 3rd April 2027). Note that <strong>ICSETI 2023</strong> and{' '}
+            scheduled for 2ⁿᵈ &amp; 3ʳᵈ April 2027). Note that <strong>ICSETI 2023</strong> and{' '}
             <strong>ICGRTHE 2023</strong> were separate TAE-organized conferences, not prior editions
             of the ImCReTE series.
           </p>

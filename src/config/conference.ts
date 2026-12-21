@@ -18,18 +18,18 @@ export const conferenceConfig: ConferenceConfig = {
   shortName: 'ImCReTE 2027',
   namePrefix: 'ImCReTE',
   year: 2027,
-  edition: '4th International Conference',
-  editionOrdinal: '4th Edition',
+  edition: '4ᵗʰ International Conference',
+  editionOrdinal: '4ᵗʰ Edition',
   fullTitle:
-    '4th International Multidisciplinary Conference on Research, Technology & Engineering',
+    '4ᵗʰ International Multidisciplinary Conference on Research, Technology & Engineering',
   theme: null,
   organizers:
     'Department of Computer Engineering and Research & Development (R&D) Cell, Trinity Academy of Engineering, Pune',
-  noticeDate: '17 December 2026',
+  noticeDate: '17ᵗʰ December 2026',
   stage: 'pre-launch',
   dates: {
     confirmed: true,
-    displayText: '2nd & 3rd April 2027',
+    displayText: '2ⁿᵈ & 3ʳᵈ April 2027',
     daysText: 'Friday & Saturday',
     // Exact commencement time is configurable here (IST +05:30).
     startDateISO: '2027-04-02T09:00:00+05:30',
@@ -74,7 +74,7 @@ export const conferenceConfig: ConferenceConfig = {
       twitter: 'https://www.twitter.com/TrinityPune?s=08',
     },
   },
-  // Explicitly marked as Proposed in official notice dated 17 December 2026
+  // Explicitly marked as Proposed in official notice dated 17ᵗʰ December 2026
   proposedAssociations: [
     {
       id: 'assoc-langbustech',
@@ -127,10 +127,10 @@ export const announcements: AnnouncementItem[] = [
   {
     id: 'ann-1',
     category: 'Official Notice',
-    title: 'ImCReTE 2027 Scheduled for 2nd & 3rd April 2027 (Hybrid Mode)',
+    title: 'ImCReTE 2027 Scheduled for 2ⁿᵈ & 3ʳᵈ April 2027 (Hybrid Mode)',
     summary:
-      'Per official college notice dated 17 December 2026, the 4th International Multidisciplinary Conference on Research, Technology & Engineering will be hosted at Trinity Academy of Engineering, Pune in Hybrid Mode.',
-    dateLabel: '17 Dec 2026',
+      'Per official college notice dated 17ᵗʰ December 2026, the 4ᵗʰ International Multidisciplinary Conference on Research, Technology & Engineering will be hosted at Trinity Academy of Engineering, Pune in Hybrid Mode.',
+    dateLabel: '17ᵗʰ Dec 2026',
     link: '/important-dates',
     linkLabel: 'View Important Dates',
   },
@@ -140,7 +140,7 @@ export const announcements: AnnouncementItem[] = [
     title: 'Conference Convener, Coordinator & Organizing Committee Announced',
     summary:
       'Jointly organized by the Department of Computer Engineering and Research & Development (R&D) Cell, TAE Pune, with faculty representatives across seven departments.',
-    dateLabel: '17 Dec 2026',
+    dateLabel: '17ᵗʰ Dec 2026',
     link: '/organizing-committee',
     linkLabel: 'View Committees',
   },
@@ -166,7 +166,7 @@ export const announcements: AnnouncementItem[] = [
   },
 ];
 
-// Official ImCReTE 2027 tracks are not yet specified in the 17 Dec 2026 notice.
+// Official ImCReTE 2027 tracks are not yet specified in the 17ᵗʰ Dec 2026 notice.
 // Kept configurable here as indicative multidisciplinary domains until ratified.
 export const tracksConfirmed = false;
 
@@ -411,7 +411,7 @@ export const importantDates: ImportantDateItem[] = [
   {
     id: 'date-conference',
     milestone: 'Conference Dates (ImCReTE 2027)',
-    dateDisplay: '2nd & 3rd April 2027',
+    dateDisplay: '2ⁿᵈ & 3ʳᵈ April 2027',
     status: 'upcoming',
     description:
       'Friday & Saturday — Two-day international conference in Hybrid Mode at Trinity Academy of Engineering, Pune.',
@@ -449,7 +449,7 @@ export const conferenceLeadership: CommitteeGroup[] = [
     id: 'conf-leadership',
     title: 'Conference Leadership',
     subtitle:
-      'Official Convener, Coordinator, and Co-Conveners appointed for ImCReTE 2027 (Notice dated 17 December 2026)',
+      'Official Convener, Coordinator, and Co-Conveners appointed for ImCReTE 2027 (Notice dated 17ᵗʰ December 2026)',
     layout: 'leadership',
     emptyMessage: 'Conference leadership details to be announced.',
     members: [
@@ -622,7 +622,7 @@ export const downloadResources: DownloadResource[] = [
     id: 'dl-brochure',
     title: 'ImCReTE 2027 Official Conference Brochure',
     description:
-      'Complete overview of the 4th edition, conference scope, leadership, important dates, and host institution.',
+      'Complete overview of the 4ᵗʰ edition, conference scope, leadership, important dates, and host institution.',
     fileType: 'PDF',
     available: Boolean(brochureUrl),
     url: brochureUrl,
@@ -664,7 +664,7 @@ export const scheduleFramework: ScheduleDay[] = [
   {
     id: 'day-1',
     dayLabel: 'Day 01 — Friday',
-    dateLabel: '2nd April 2027',
+    dateLabel: '2ⁿᵈ April 2027',
     tentative: true,
     slots: [
       {
@@ -701,7 +701,7 @@ export const scheduleFramework: ScheduleDay[] = [
   {
     id: 'day-2',
     dayLabel: 'Day 02 — Saturday',
-    dateLabel: '3rd April 2027',
+    dateLabel: '3ʳᵈ April 2027',
     tentative: true,
     slots: [
       {
@@ -743,12 +743,12 @@ export const previousEditions: ArchiveEdition[] = [
     id: 'arch-imcrete-2026',
     slug: 'imcrete-2026',
     name: 'ImCReTE 2026',
-    editionLabel: '3rd Edition',
+    editionLabel: '3ʳᵈ Edition',
     isImcreteSeries: true,
     fullTitle:
-      '3rd International Multidisciplinary Conference on Research, Technology & Engineering',
+      '3ʳᵈ International Multidisciplinary Conference on Research, Technology & Engineering',
     year: 2026,
-    date: '11th April 2026',
+    date: '11ᵗʰ April 2026',
     description:
       'Third edition of the ImCReTE international multidisciplinary conference series hosted by Trinity Academy of Engineering, Pune in Hybrid Mode in association with University of Colombo, Sri Lanka.',
     institution: 'Trinity Academy of Engineering, Pune',
@@ -778,7 +778,7 @@ export const previousEditions: ArchiveEdition[] = [
     isImcreteSeries: false,
     fullTitle: 'International Conference on Science, Engineering & Technological Innovations',
     year: 2023,
-    date: '30th September 2023',
+    date: '30ᵗʰ September 2023',
     description:
       'Focused on research, technological advancements and innovation across engineering, science and management. Organized by Trinity Academy of Engineering, Pune (separate conference series).',
     institution: 'Trinity Academy of Engineering, Pune',
@@ -809,7 +809,7 @@ export const previousEditions: ArchiveEdition[] = [
     isImcreteSeries: false,
     fullTitle: 'International Conference on Global Research Trends in Higher Education',
     year: 2023,
-    date: '30th September 2023',
+    date: '30ᵗʰ September 2023',
     description:
       'Focused on multidisciplinary academic research across arts, social sciences, humanities and higher education. Organized by Trinity Academy of Engineering, Pune (separate conference series).',
     institution: 'Trinity Academy of Engineering, Pune',
@@ -878,7 +878,7 @@ export const conferenceFaqs: FaqItem[] = [
     id: 'faq-1',
     question: 'When and where is ImCReTE 2027 being held?',
     answer:
-      'ImCReTE 2027 (4th International Multidisciplinary Conference on Research, Technology & Engineering) is scheduled for 2nd & 3rd April 2027 (Friday and Saturday) at Trinity Academy of Engineering, Pune in Hybrid Mode (both online and offline participation).',
+      'ImCReTE 2027 (4ᵗʰ International Multidisciplinary Conference on Research, Technology & Engineering) is scheduled for 2ⁿᵈ & 3ʳᵈ April 2027 (Friday and Saturday) at Trinity Academy of Engineering, Pune in Hybrid Mode (both online and offline participation).',
   },
   {
     id: 'faq-2',
@@ -890,7 +890,7 @@ export const conferenceFaqs: FaqItem[] = [
     id: 'faq-3',
     question: 'What are the proposed university and publishing associations?',
     answer:
-      'As per the official notice dated 17 December 2026, Langbustech University (New Jersey, USA) and Springer / ASME Publisher are proposed associations. Official confirmation and indexing details will be published once finalized.',
+      'As per the official notice dated 17ᵗʰ December 2026, Langbustech University (New Jersey, USA) and Springer / ASME Publisher are proposed associations. Official confirmation and indexing details will be published once finalized.',
   },
   {
     id: 'faq-4',
