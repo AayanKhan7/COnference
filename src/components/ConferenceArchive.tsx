@@ -49,12 +49,8 @@ function ArchiveEditionRow({ edition }: { edition: ArchiveEdition }) {
 
   return (
     <li className="overflow-hidden rounded-md border border-primary/30 bg-surface">
-      <article className="grid grid-cols-[2.5rem_4.5rem_minmax(0,1fr)] gap-3 px-3 py-3 sm:grid-cols-[4rem_6rem_minmax(0,1fr)] sm:gap-4 sm:px-4">
-        <span className="pt-0.5 font-display text-lg italic tabular-nums text-primary sm:text-xl">
-          {edition.year}
-        </span>
-
-        <div className="flex h-[4.25rem] w-[4.5rem] items-center justify-center overflow-hidden rounded border border-border bg-white sm:h-20 sm:w-24">
+      <article className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-3 p-3 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-x-5 sm:gap-y-1 sm:p-4">
+        <div className="flex h-[4.25rem] items-center justify-center overflow-hidden rounded border border-border bg-white sm:row-span-2 sm:h-20">
           {thumbnail ? (
             <img
               src={thumbnail.src}
@@ -72,20 +68,20 @@ function ArchiveEditionRow({ edition }: { edition: ArchiveEdition }) {
           )}
         </div>
 
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-            <h3 className="font-display text-sm font-bold text-secondary sm:text-base">
-              {edition.name}
-            </h3>
-            <time className="text-xs text-text-subtle">{edition.date}</time>
-          </div>
+        <div className="flex flex-wrap items-baseline justify-between self-center gap-x-3 gap-y-1">
+          <h3 className="font-display text-lg font-bold text-primary sm:text-xl">
+            {edition.name}
+          </h3>
+          <time className="text-xs text-text-subtle">{edition.date}</time>
+        </div>
+        <div className="col-span-2 sm:col-span-1">
           {pending ? (
             <p className="mt-1 text-xs leading-relaxed text-text-muted">
               Verification pending. No unverified event details or photographs are published.
             </p>
           ) : (
             <>
-              <p className="mt-1 text-xs leading-relaxed text-text-muted">{edition.fullTitle}</p>
+              <p className="text-xs leading-relaxed text-text-muted">{edition.fullTitle}</p>
               {edition.isbn && <p className="mt-1 text-[11px] text-text-subtle">ISBN: {edition.isbn}</p>}
               {edition.associations.length > 0 && (
                 <p className="mt-1 text-[11px] leading-relaxed text-text-subtle">

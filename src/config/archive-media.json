@@ -344,7 +344,7 @@
   {
     "path": "2024/sem-2024/photos/inaugural-address.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "photos",
     "caption": "Inaugural address",
     "width": 700,
@@ -353,7 +353,7 @@
   {
     "path": "2024/sem-2024/photos/lamp-lighting.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "photos",
     "caption": "Ceremonial lamp lighting",
     "width": 700,
@@ -362,7 +362,7 @@
   {
     "path": "2024/sem-2024/photos/stage-panel.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "photos",
     "caption": "Conference stage and panel",
     "width": 700,
@@ -371,7 +371,7 @@
   {
     "path": "2024/sem-2024/photos/speaker-address.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "photos",
     "caption": "Conference speaker addressing delegates",
     "width": 700,
@@ -380,7 +380,7 @@
   {
     "path": "2024/sem-2024/photos/audience-01.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "photos",
     "caption": "In-person audience",
     "width": 394,
@@ -389,7 +389,7 @@
   {
     "path": "2024/sem-2024/photos/audience-02.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "photos",
     "caption": "In-person audience",
     "width": 394,
@@ -398,7 +398,7 @@
   {
     "path": "2024/sem-2024/photos/podium-address.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "photos",
     "caption": "Speaker at podium",
     "width": 394,
@@ -407,7 +407,7 @@
   {
     "path": "2024/sem-2024/photos/proceedings-release.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "photos",
     "caption": "Conference proceedings release",
     "width": 700,
@@ -416,7 +416,7 @@
   {
     "path": "2024/sem-2024/photos/stage-view.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "photos",
     "caption": "Inaugural session stage view",
     "width": 700,
@@ -425,7 +425,7 @@
   {
     "path": "2024/sem-2024/photos/dignitaries-on-stage.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "photos",
     "caption": "Conference dignitaries on stage",
     "width": 700,
@@ -434,7 +434,7 @@
   {
     "path": "2024/sem-2024/photos/technical-presentation.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "photos",
     "caption": "Technical presentation",
     "width": 700,
@@ -443,7 +443,7 @@
   {
     "path": "2024/sem-2024/photos/student-group-photo.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "photos",
     "caption": "Participants group photograph",
     "width": 700,
@@ -452,7 +452,7 @@
   {
     "path": "2024/sem-2024/photos/technical-session.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "photos",
     "caption": "Technical session",
     "width": 700,
@@ -461,7 +461,7 @@
   {
     "path": "2024/sem-2024/photos/organizing-team-photo.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "photos",
     "caption": "Organizing team group photograph",
     "width": 700,
@@ -470,7 +470,7 @@
   {
     "path": "2024/sem-2024/photos/audience-wide.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "photos",
     "caption": "Wide view of the conference audience",
     "width": 505,
@@ -479,7 +479,7 @@
   {
     "path": "2024/sem-2024/photos/computer-lab-group.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "photos",
     "caption": "Conference participants in computer laboratory",
     "width": 775,
@@ -488,7 +488,7 @@
   {
     "path": "2024/sem-2024/photos/research-presentation.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "photos",
     "caption": "Research paper presentation",
     "width": 769,
@@ -497,7 +497,7 @@
   {
     "path": "2024/sem-2024/photos/expert-feedback.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "photos",
     "caption": "Technical session featuring expert interaction",
     "width": 693,
@@ -506,36 +506,36 @@
   {
     "path": "2024/sem-2024/covers-posters/conference-poster.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "covers-posters",
-    "caption": "SEM 2024 conference poster, 30 November 2024",
+    "caption": "SEM 2024-2025 conference poster, 30 November 2024",
     "width": 700,
     "height": 469
   },
   {
     "path": "2024/sem-2024/covers-posters/proceedings-cover.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "covers-posters",
-    "caption": "SEM 2024 proceedings cover",
+    "caption": "SEM 2024-2025 proceedings cover",
     "width": 474,
     "height": 363
   },
   {
     "path": "2024/sem-2024/online-session-screenshots/online-session-16.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "online-session-screenshots",
-    "caption": "SEM 2024 online session screenshot",
+    "caption": "SEM 2024-2025 online session screenshot",
     "width": 700,
     "height": 394
   },
   {
     "path": "2024/sem-2024/online-session-screenshots/online-session-28.webp",
     "year": 2024,
-    "event": "SEM 2024",
+    "event": "SEM 2024-2025",
     "type": "online-session-screenshots",
-    "caption": "SEM 2024 online session screenshot",
+    "caption": "SEM 2024-2025 online session screenshot",
     "width": 700,
     "height": 394
   },

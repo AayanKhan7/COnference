@@ -108,7 +108,7 @@ export function ArchiveGalleryModal({ edition, onClose }: ArchiveGalleryModalPro
       >
         <header className="flex items-center justify-between gap-3 border-b border-border bg-surface px-3 py-2.5 sm:px-5">
           <div className="min-w-0">
-            <h2 id="archive-gallery-title" className="truncate font-display text-base font-bold text-secondary sm:text-lg">
+            <h2 id="archive-gallery-title" className="font-display text-base font-bold text-secondary sm:text-lg">
               {edition.name} Gallery
             </h2>
             <p className="text-xs text-text-muted">{edition.date} · {edition.galleryImages.length} items</p>

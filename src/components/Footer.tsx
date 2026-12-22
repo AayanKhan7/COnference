@@ -27,8 +27,8 @@ export function Footer() {
               {conferenceConfig.fullTitle}. Jointly organized by {organizers}.
             </p>
 
-            <div className="rounded-md bg-white/5 border border-white/10 p-3 space-y-2">
-              <p className="text-label font-semibold uppercase tracking-wider text-accent">
+            <div className="border-t border-white/15 pt-4 space-y-2">
+              <p className="font-display text-sm font-semibold text-white">
                 Proposed Associations
               </p>
               <img
@@ -67,7 +67,7 @@ export function Footer() {
 
           {/* Column 2: Conference & Program */}
           <div className="lg:col-span-2 min-w-0 space-y-3">
-            <h2 className="font-display text-xs font-semibold uppercase tracking-wider text-accent">
+            <h2 className="font-display text-base font-semibold text-white pb-2 border-b border-white/20">
               Conference
             </h2>
             <ul className="space-y-2 text-xs text-white/75">
@@ -111,7 +111,7 @@ export function Footer() {
 
           {/* Column 3: Authors & Governance */}
           <div className="lg:col-span-3 min-w-0 space-y-3">
-            <h2 className="font-display text-xs font-semibold uppercase tracking-wider text-accent">
+            <h2 className="font-display text-base font-semibold text-white pb-2 border-b border-white/20">
               Authors &amp; Committees
             </h2>
             <ul className="space-y-2 text-xs text-white/75">
@@ -160,7 +160,7 @@ export function Footer() {
 
           {/* Column 4: Host Venue & Contact */}
           <div className="lg:col-span-3 min-w-0 space-y-3">
-            <h2 className="font-display text-xs font-semibold uppercase tracking-wider text-accent">
+            <h2 className="font-display text-base font-semibold text-white pb-2 border-b border-white/20">
               Host Venue &amp; Contact
             </h2>
             <div className="space-y-2.5 text-xs text-white/75">

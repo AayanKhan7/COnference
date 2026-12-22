@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowLeft, CalendarDays, MapPin, Layers } from 'lucide-react';
 import {
   brochureUrl, conferenceConfig, conferenceLeadership, galleryPhotos, importantDates,
   institutionalLeadership, researchTracks, submissionDeadline, submissionUrl,
@@ -37,8 +37,8 @@ function CampusAlbum() {
           loading={index === 0 ? 'eager' : 'lazy'}
         />
       </Link>
-      <figcaption className={photo.id === 'gal-1' ? 'justify-end' : ''}>
-        {photo.id !== 'gal-1' && <span aria-live="polite">{photo.caption}</span>}
+      <figcaption>
+        <span aria-live="polite">{photo.caption}</span>
         <button aria-label="Previous campus photograph" onClick={() => turn(-1)}><ArrowLeft /></button>
         <button aria-label="Next campus photograph" onClick={() => turn(1)}><ArrowRight /></button>
       </figcaption>
@@ -48,39 +48,42 @@ function CampusAlbum() {
 
 export function HomePage() {
   const { venue, institution, dates, participationMode, year, fullTitle, theme } = conferenceConfig;
+  const university = conferenceConfig.proposedAssociations.find((assoc) => assoc.id === 'assoc-langbustech');
   const deadlines = importantDates;
   return (
     <>
       <PageMeta title="Home" description={`${fullTitle} at ${venue.institutionName}, ${dates.displayText}.`} includeEventSchema />
       <div className="programme">
-        <section className="cover">
-          <div className="paper-width cover-spread">
+        <section className="summit">
+          <div className="paper-width summit-layout">
             <div>
-              <p className="dateline"><Link to="/important-dates">{dates.displayText}</Link> <i /> {participationMode.displayText}</p>
-              <h1>ImCReTE <em>{year}</em></h1>
-              <p className="conference-title">{fullTitle}</p>
-              {theme && <p className="mt-3">{theme}</p>}
-              <Link className="venue-line" to="/venue">{venue.institutionName} <ArrowUpRight size={16} /></Link>
-              <p className="text-xs text-text-subtle mt-2">
-                {institution.naacGrade} · Affiliated to {institution.affiliation}
-              </p>
-              <div className="mt-4 inline-flex items-center gap-3 rounded-md border border-border bg-white/80 px-3 py-2 max-w-full">
-                <img
-                  src="/images/langbustech-crest.jpg"
-                  alt="Langbustech University emblem"
-                  className="h-9 w-9 rounded object-cover shrink-0"
-                />
-                <div className="min-w-0 leading-tight">
-                  <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-primary">
-                    Proposed Academic Association
-                  </span>
-                  <span className="block text-xs sm:text-sm font-semibold text-secondary leading-snug">
-                    Langbustech University, New Jersey, USA
-                  </span>
-                </div>
+              <div className="edition">International conference</div>
+              <h1>ImCReTE <span>{year}</span></h1>
+              <p className="summit-title">{fullTitle}</p>
+              {theme && <p>{theme}</p>}
+              <div className="event-facts">
+                <Link to="/important-dates"><CalendarDays />{dates.displayText}</Link>
+                <span><Layers />{participationMode.displayText}</span>
+                <Link to="/venue"><MapPin />{venue.institutionName}</Link>
               </div>
-              <div className="cover-actions">
-                <Link to="/call-for-papers">Call for papers <ArrowRight size={18} /></Link>
+              {university && (
+                <div className="mt-5 flex items-center gap-3 border-t border-border pt-5">
+                  <img
+                    src="/images/langbustech-crest.jpg"
+                    alt=""
+                    className="size-12 shrink-0 rounded object-contain"
+                  />
+                  <p className="text-xs text-text-muted">
+                    <strong className="block font-display text-lg leading-tight text-secondary sm:text-xl">
+                      {university.name}
+                    </strong>
+                    {university.locationOrScope} <span className="font-medium text-primary">({university.status})</span>
+                  </p>
+                </div>
+              )}
+              <div className="summit-links">
+                <Link to="/call-for-papers">Call for Papers <ArrowRight size={18} /></Link>
+                <Link to="/tracks">Explore Tracks</Link>
                 {brochureUrl && <a href={brochureUrl} download>Brochure</a>}
               </div>
             </div>
@@ -102,7 +105,11 @@ export function HomePage() {
             <div className="text-links">
               <Link to="/about-conference">About the conference</Link>
               <Link to="/about-tae">About Trinity</Link>
+              <Link to="/venue">Venue</Link>
             </div>
+            <p className="text-xs text-text-subtle mt-2">
+              {institution.naacGrade} · Affiliated to {institution.affiliation}
+            </p>
           </div>
           <aside>
             <h2>For authors</h2>

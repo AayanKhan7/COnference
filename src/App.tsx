@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { AboutConferencePage } from './pages/AboutConferencePage';
@@ -84,6 +84,10 @@ export function App() {
             <Route path="/publication" element={<PublicationPage />} />
             <Route path="/downloads" element={<DownloadsPage />} />
             <Route path="/previous-conferences" element={<PreviousConferencesPage />} />
+            <Route
+              path="/previous-conferences/2025-pending-verification"
+              element={<Navigate to="/previous-conferences/sem-2024" replace />}
+            />
             <Route path="/previous-conferences/:slug" element={<PreviousConferenceDetailPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/venue" element={<VenuePage />} />
