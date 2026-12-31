@@ -18,15 +18,57 @@ export function AnnouncementsBar() {
   };
 
   return (
-    <section className="bulletin" aria-label="Conference announcements">
-      <div aria-live="polite" aria-atomic="true">
-        <h2>Announcements <span>{current.dateLabel}</span></h2>
-        <Link to={current.link}>{current.title} <ArrowRight size={16} /></Link>
+    <section
+      className="flex-1 flex flex-col sm:flex-row sm:items-center gap-4 min-w-0"
+      aria-label="Conference announcements"
+    >
+      <div
+        key={current.id}
+        className="min-w-0 flex-1 soft-swap"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <div className="flex flex-wrap items-center gap-2.5 mb-1">
+          <span className="text-xs font-semibold text-primary">
+            Announcements
+          </span>
+          <span className="text-xs text-text-subtle">
+            {current.dateLabel}
+          </span>
+          <span className="text-xs text-text-subtle tabular-nums ml-auto sm:ml-0">
+            {activeIndex + 1} of {announcements.length}
+          </span>
+        </div>
+        <Link
+          to={current.link}
+          className="group inline-flex items-center gap-2 text-sm sm:text-[0.98rem] font-semibold text-secondary hover:text-primary leading-snug transition-colors"
+        >
+          <span>{current.title}</span>
+          <ArrowRight
+            className="w-4 h-4 text-primary shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </Link>
       </div>
+
       {announcements.length > 1 && (
-        <div className="notice-controls">
-          <button onClick={handlePrev} aria-label="Previous announcement"><ChevronLeft /></button>
-          <button onClick={handleNext} aria-label="Next announcement"><ChevronRight /></button>
+        <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Previous announcement"
+            className="btn-press grid place-items-center w-9 h-9 rounded-full border border-border bg-white text-secondary hover:border-primary hover:text-primary"
+          >
+            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Next announcement"
+            className="btn-press grid place-items-center w-9 h-9 rounded-full border border-border bg-white text-secondary hover:border-primary hover:text-primary"
+          >
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </button>
         </div>
       )}
     </section>

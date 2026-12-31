@@ -7,13 +7,13 @@ export function Footer() {
   const { institution, venue, shortName, organizers, proposedAssociations } = conferenceConfig;
 
   return (
-    <footer className="bg-secondary text-white border-t-4 border-primary mt-auto">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+    <footer className="bg-[#0b1624] text-white mt-auto border-t-2 border-primary">
+      <div className="container-wide py-14 lg:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Column 1: Institutional & Conference Identity */}
-          <div className="lg:col-span-4 min-w-0 space-y-4">
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="bg-white rounded-md p-1.5 shrink-0">
+          <div className="lg:col-span-4 min-w-0 space-y-5">
+            <div className="flex items-center gap-3.5">
+              <div className="bg-white rounded p-1.5 shrink-0">
                 <img
                   src="/images/trinity-logo.png"
                   alt="Trinity Academy of Engineering Crest"
@@ -23,22 +23,23 @@ export function Footer() {
               <ConferenceWordmark size="sm" variant="light" />
             </div>
 
-            <p className="text-xs text-white/80 leading-relaxed">
+            <p className="text-sm text-white/72 leading-relaxed max-w-sm">
               {conferenceConfig.fullTitle}. Jointly organized by {organizers}.
             </p>
 
-            <div className="border-t border-white/15 pt-4 space-y-2">
-              <p className="font-display text-sm font-semibold text-white">
+            <div className="pt-4 border-t border-white/12 space-y-2">
+              <p className="text-xs font-semibold text-accent-light">
                 Proposed Associations
               </p>
               <img
                 src="/images/langbustech-wordmark-light.png"
                 alt="Langbustech University"
-                loading="lazy"
-                className="h-7 w-auto object-contain"
+                width="180"
+                height="28"
+                className="h-7 w-auto object-contain opacity-95"
               />
-              <p className="text-xs text-white/80 leading-relaxed">
-                {proposedAssociations.map((a) => `${a.name} (${a.locationOrScope})`).join(' • ')}
+              <p className="text-xs text-white/65 leading-relaxed">
+                {proposedAssociations.map((a) => `${a.name} (${a.locationOrScope})`).join(' · ')}
               </p>
             </div>
 
@@ -57,7 +58,7 @@ export function Footer() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-2.5 py-1 rounded border border-white/15 text-label font-medium text-white/80 hover:text-white hover:border-white/40 transition-colors"
+                  className="btn-press px-2.5 py-1 rounded border border-white/18 text-xs font-medium text-white/80 hover:text-white hover:border-white/40"
                 >
                   {label}
                 </a>
@@ -66,106 +67,62 @@ export function Footer() {
           </div>
 
           {/* Column 2: Conference & Program */}
-          <div className="lg:col-span-2 min-w-0 space-y-3">
-            <h2 className="font-display text-base font-semibold text-white pb-2 border-b border-white/20">
+          <div className="lg:col-span-2 min-w-0 space-y-3.5">
+            <h2 className="text-sm font-semibold text-white pb-2 border-b border-white/12">
               Conference
             </h2>
-            <ul className="space-y-2 text-xs text-white/75">
-              <li>
-                <Link to="/about-conference" className="hover:text-white transition-colors">
-                  About ImCReTE 2027
-                </Link>
-              </li>
-              <li>
-                <Link to="/about-tae" className="hover:text-white transition-colors">
-                  About TAE &amp; KJEI
-                </Link>
-              </li>
-              <li>
-                <Link to="/call-for-papers" className="hover:text-white transition-colors">
-                  Call for Papers
-                </Link>
-              </li>
-              <li>
-                <Link to="/tracks" className="hover:text-white transition-colors">
-                  Research Tracks
-                </Link>
-              </li>
-              <li>
-                <Link to="/important-dates" className="hover:text-white transition-colors">
-                  Important Dates
-                </Link>
-              </li>
-              <li>
-                <Link to="/schedule" className="hover:text-white transition-colors">
-                  Schedule
-                </Link>
-              </li>
-              <li>
-                <Link to="/speakers" className="hover:text-white transition-colors">
-                  Keynote Speakers
-                </Link>
-              </li>
+            <ul className="space-y-2.5 text-sm text-white/70">
+              {[
+                ['About ImCReTE 2027', '/about-conference'],
+                ['About TAE & KJEI', '/about-tae'],
+                ['Call for Papers', '/call-for-papers'],
+                ['Research Tracks', '/tracks'],
+                ['Important Dates', '/important-dates'],
+                ['Schedule', '/schedule'],
+                ['Keynote Speakers', '/speakers'],
+              ].map(([label, to]) => (
+                <li key={to}>
+                  <Link to={to} className="hover:text-white transition-colors">
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Column 3: Authors & Governance */}
-          <div className="lg:col-span-3 min-w-0 space-y-3">
-            <h2 className="font-display text-base font-semibold text-white pb-2 border-b border-white/20">
+          <div className="lg:col-span-3 min-w-0 space-y-3.5">
+            <h2 className="text-sm font-semibold text-white pb-2 border-b border-white/12">
               Authors &amp; Committees
             </h2>
-            <ul className="space-y-2 text-xs text-white/75">
-              <li>
-                <Link to="/author-guidelines" className="hover:text-white transition-colors">
-                  Author Guidelines
-                </Link>
-              </li>
-              <li>
-                <Link to="/paper-submission" className="hover:text-white transition-colors">
-                  Paper Submission
-                </Link>
-              </li>
-              <li>
-                <Link to="/registration" className="hover:text-white transition-colors">
-                  Registration &amp; Fees
-                </Link>
-              </li>
-              <li>
-                <Link to="/downloads" className="hover:text-white transition-colors">
-                  Downloads &amp; Resources
-                </Link>
-              </li>
-              <li>
-                <Link to="/publication" className="hover:text-white transition-colors">
-                  Publication &amp; Associations
-                </Link>
-              </li>
-              <li>
-                <Link to="/organizing-committee" className="hover:text-white transition-colors">
-                  Organizing Committee
-                </Link>
-              </li>
-              <li>
-                <Link to="/previous-conferences" className="hover:text-white transition-colors">
-                  Previous Conferences
-                </Link>
-              </li>
-              <li>
-                <Link to="/gallery" className="hover:text-white transition-colors">
-                  Campus Gallery
-                </Link>
-              </li>
+            <ul className="space-y-2.5 text-sm text-white/70">
+              {[
+                ['Author Guidelines', '/author-guidelines'],
+                ['Paper Submission', '/paper-submission'],
+                ['Registration & Fees', '/registration'],
+                ['Downloads & Resources', '/downloads'],
+                ['Publication & Associations', '/publication'],
+                ['Organizing Committee', '/organizing-committee'],
+                ['Previous Conferences', '/previous-conferences'],
+                ['Campus Gallery', '/gallery'],
+              ].map(([label, to]) => (
+                <li key={to}>
+                  <Link to={to} className="hover:text-white transition-colors">
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Column 4: Host Venue & Contact */}
-          <div className="lg:col-span-3 min-w-0 space-y-3">
-            <h2 className="font-display text-base font-semibold text-white pb-2 border-b border-white/20">
+          <div className="lg:col-span-3 min-w-0 space-y-3.5">
+            <h2 className="text-sm font-semibold text-white pb-2 border-b border-white/12">
               Host Venue &amp; Contact
             </h2>
-            <div className="space-y-2.5 text-xs text-white/75">
+            <div className="space-y-3 text-sm text-white/72">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
+                <MapPin className="w-4 h-4 text-accent shrink-0 mt-1" aria-hidden="true" />
                 <p className="leading-relaxed">
                   {venue.institutionName}
                   <br />
@@ -174,13 +131,23 @@ export function Footer() {
                   {venue.cityStatePin}, {venue.country}
                 </p>
               </div>
-              <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
-                <span>{institution.phones.join(' / ')}</span>
+              <div className="flex items-start gap-2.5 tabular-nums">
+                <Phone className="w-4 h-4 text-accent shrink-0 mt-1" aria-hidden="true" />
+                <div className="space-y-1">
+                  {institution.phones.map((num) => (
+                    <a
+                      key={num}
+                      href={`tel:${num.replace(/\s+/g, '')}`}
+                      className="block whitespace-nowrap hover:text-white transition-colors"
+                    >
+                      {num}
+                    </a>
+                  ))}
+                </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
-                <div className="space-y-0.5 min-w-0">
+                <Mail className="w-4 h-4 text-accent shrink-0 mt-1" aria-hidden="true" />
+                <div className="space-y-1 min-w-0">
                   <a
                     href={`mailto:${institution.principalEmail}`}
                     className="block hover:text-white transition-colors break-all"
@@ -200,22 +167,22 @@ export function Footer() {
                   href={institution.officialWebsite}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-white hover:text-accent transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-light hover:text-white transition-colors"
                 >
                   <span>kjei.edu.in/trinityacademy</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-white/65">
+        <div className="mt-12 pt-6 border-t border-white/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-white/60">
           <p>
-            &copy; {conferenceConfig.year} {shortName} ({conferenceConfig.edition}) &mdash;{' '}
+            &copy; {conferenceConfig.year} {shortName} ({conferenceConfig.edition}) —{' '}
             {venue.institutionName}, {venue.trustName}.
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-5">
             <Link to="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>

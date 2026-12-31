@@ -17,23 +17,20 @@ export function SpeakersPage() {
       <PageHeader
         title="Keynote Speakers"
         subtitle="Speaker information will be added after confirmation."
-        breadcrumbs={[
-          { label: 'Committees' },
-          { label: 'Keynote Speakers' },
-        ]}
+        breadcrumbs={[{ label: 'Committees' }, { label: 'Keynote Speakers' }]}
       />
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="container-wide py-12 lg:py-16">
         {keynoteSpeakers.length === 0 ? (
-          <div className="max-w-2xl mx-auto text-center border border-border rounded-lg p-8 sm:p-12 bg-surface space-y-4">
-            <div className="w-12 h-12 rounded-lg bg-primary-tint text-primary flex items-center justify-center mx-auto">
-              <Mic2 className="w-6 h-6" aria-hidden="true" />
+          <div className="max-w-2xl mx-auto text-center border border-border rounded-md p-10 sm:p-14 bg-surface space-y-4">
+            <div className="w-14 h-14 rounded-md bg-primary-tint border border-primary/15 text-primary flex items-center justify-center mx-auto">
+              <Mic2 className="w-7 h-7" aria-hidden="true" />
             </div>
-            <h2 className="section-heading text-secondary">
+            <h2 className="section-heading">
               Speakers to be announced
             </h2>
-            <p className="text-sm sm:text-base text-text-muted leading-relaxed">
-              Names, affiliations, biographies, and lecture titles are pending client confirmation.
+            <p className="text-sm sm:text-base text-text-muted leading-relaxed max-w-md mx-auto">
+              Names, affiliations, biographies, and lecture titles are pending committee confirmation.
             </p>
           </div>
         ) : (
@@ -41,7 +38,7 @@ export function SpeakersPage() {
             {keynoteSpeakers.map((speaker) => (
               <article
                 key={speaker.id}
-                className="bg-white border border-border rounded-lg overflow-hidden flex flex-col justify-between"
+                className="card-interactive bg-white border border-border rounded-md overflow-hidden flex flex-col justify-between"
               >
                 <div>
                   <div className="aspect-[4/3] bg-surface border-b border-border overflow-hidden">
@@ -58,10 +55,8 @@ export function SpeakersPage() {
                       </div>
                     )}
                   </div>
-                  <div className="p-5 space-y-2">
-                    <span className="text-label font-semibold uppercase tracking-wider text-primary">
-                      {speaker.role}
-                    </span>
+                  <div className="p-6 space-y-2">
+                    <span className="text-xs font-semibold text-primary">{speaker.role}</span>
                     <h2 className="font-display text-lg font-bold text-secondary">
                       {speaker.name}
                     </h2>
@@ -79,11 +74,11 @@ export function SpeakersPage() {
                     )}
                   </div>
                 </div>
-                <div className="px-5 py-3 border-t border-border bg-surface">
+                <div className="px-6 py-4 border-t border-border bg-surface">
                   <button
                     type="button"
                     onClick={() => setSelectedSpeaker(speaker)}
-                    className="text-xs font-semibold text-primary hover:text-primary-dark"
+                    className="btn-press text-xs font-semibold text-primary hover:text-primary-dark"
                   >
                     View Speaker Biography
                   </button>
@@ -99,22 +94,20 @@ export function SpeakersPage() {
           role="dialog"
           aria-modal="true"
           aria-label={selectedSpeaker.name}
-          className="fixed inset-0 z-50 bg-secondary/80 flex items-center justify-center p-4"
+          className="backdrop-animate fixed inset-0 z-50 bg-[#0a1424]/85 flex items-center justify-center p-4"
           onClick={() => setSelectedSpeaker(null)}
         >
           <div
-            className="bg-white border border-border rounded-lg max-w-lg w-full p-6 space-y-4"
+            className="modal-animate bg-white border border-border rounded-md shadow-2xl max-w-lg w-full p-6 sm:p-7 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                  {selectedSpeaker.role}
-                </p>
-                <h3 className="font-display text-xl font-bold text-secondary mt-0.5">
+                <p className="text-xs font-semibold text-primary">{selectedSpeaker.role}</p>
+                <h3 className="font-display text-xl font-bold text-secondary mt-1">
                   {selectedSpeaker.name}
                 </h3>
-                <p className="text-sm text-text-muted">
+                <p className="text-sm text-text-muted mt-0.5">
                   {selectedSpeaker.designation}, {selectedSpeaker.institution} (
                   {selectedSpeaker.country})
                 </p>
@@ -123,7 +116,7 @@ export function SpeakersPage() {
                 type="button"
                 onClick={() => setSelectedSpeaker(null)}
                 aria-label="Close biography"
-                className="w-8 h-8 rounded border border-border flex items-center justify-center text-secondary hover:text-primary"
+                className="btn-press w-9 h-9 rounded-lg border border-border flex items-center justify-center text-secondary hover:text-primary shrink-0"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>

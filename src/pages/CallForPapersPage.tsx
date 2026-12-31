@@ -1,12 +1,5 @@
 import { Link } from 'react-router-dom';
-import {
-  AlertCircle,
-  ArrowRight,
-  CheckCircle2,
-  FileText,
-  GitBranch,
-  ShieldAlert,
-} from 'lucide-react';
+import { AlertCircle, ArrowRight, FileText } from 'lucide-react';
 import { submissionUrl, submissionDeadline, tracksConfirmed, conferenceConfig } from '../config/conference';
 import { PageHeader } from '../components/PageHeader';
 import { PageMeta } from '../components/PageMeta';
@@ -22,21 +15,18 @@ export function CallForPapersPage() {
       />
       <PageHeader
         title="Call for Papers"
-        subtitle="We welcome original, unpublished papers from researchers, students and practising engineers."
-        breadcrumbs={[
-          { label: 'Program' },
-          { label: 'Call for Papers' },
-        ]}
+        subtitle="Original, unpublished contributions are invited from researchers, students, and practising engineers."
+        breadcrumbs={[{ label: 'Program' }, { label: 'Call for Papers' }]}
       />
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-8 min-w-0 space-y-8">
-            <section className="space-y-3">
-              <h2 className="section-heading text-secondary">
+      <div className="container-wide py-12 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="lg:col-span-8 min-w-0 space-y-10">
+            <section className="space-y-4">
+              <h2 className="section-heading text-secondary pb-3 border-b border-border">
                 What to submit
               </h2>
-              <p className="text-sm sm:text-base text-text-muted leading-relaxed">
+              <p className="text-sm sm:text-base text-text-muted leading-relaxed max-w-[66ch]">
                 Original research contributions are invited from faculty, researchers, industry
                 professionals, and students across computing, electronics, mechanical, civil,
                 applied science, and interdisciplinary engineering domains.
@@ -44,10 +34,10 @@ export function CallForPapersPage() {
               </p>
               {!tracksConfirmed && (
                 <p className="text-sm text-text-subtle">
-                  The research areas below are proposed and remain subject to client approval.
+                  The research areas below are proposed and remain subject to committee approval.
                 </p>
               )}
-              <ul className="space-y-2 text-sm text-text-muted pt-1">
+              <ul className="divide-y divide-border border-y border-border">
                 {[
                   'Computer Science, IT, AI/ML, Data Science, Computer Applications, and Cybersecurity',
                   'Electronics, Communication, Instrumentation, VLSI, and Embedded Systems',
@@ -55,70 +45,72 @@ export function CallForPapersPage() {
                   'Civil, Environmental, and Geotechnical Engineering',
                   'Applied Science, Sustainability, and Interdisciplinary Research',
                 ].map((area) => (
-                  <li key={area} className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className="w-4 h-4 text-primary shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span className="leading-relaxed">{area}</span>
+                  <li
+                    key={area}
+                    className="py-3.5 text-sm sm:text-[0.95rem] text-secondary leading-relaxed flex items-baseline gap-3"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0 translate-y-[-1px]" aria-hidden="true" />
+                    <span>{area}</span>
                   </li>
                 ))}
               </ul>
             </section>
 
-            <section className="border border-border rounded-lg p-5 bg-surface space-y-2">
-              <h2 className="section-heading text-secondary">Submission Requirements</h2>
-              <p className="text-sm text-text-muted leading-relaxed">
-                Accepted paper types, page limits, and formatting requirements have not been
-                provided. These details will be added when the official Call for Papers is approved.
+            <section className="space-y-2.5 pb-8 border-b border-border">
+              <h2 className="font-display text-xl font-bold text-secondary">
+                Submission requirements
+              </h2>
+              <p className="text-sm sm:text-base text-text-muted leading-relaxed max-w-[66ch]">
+                Accepted paper categories, page limits, and formatting guidelines will be published
+                here once finalized by the organizing committee.
               </p>
             </section>
 
-            <section className="space-y-3">
-              <h2 className="section-heading text-secondary flex items-center gap-2">
-                <ShieldAlert className="w-5 h-5 text-primary" aria-hidden="true" />
-                Originality &amp; Manuscript Preparation
+            <section className="space-y-2.5 pb-8 border-b border-border">
+              <h2 className="font-display text-xl font-bold text-secondary">
+                Originality and manuscript preparation
               </h2>
-              <p className="text-sm text-text-muted leading-relaxed">
+              <p className="text-sm sm:text-base text-text-muted leading-relaxed max-w-[66ch]">
                 Originality, similarity review, ethics, and author obligations will be specified
                 in the approved submission guidelines.
               </p>
             </section>
 
-            <section className="border border-border rounded-lg p-5 bg-surface space-y-2">
-              <h2 className="section-heading text-secondary flex items-center gap-2">
-                <GitBranch className="w-5 h-5 text-primary" aria-hidden="true" />
-                Review Process
+            <section className="space-y-2.5">
+              <h2 className="font-display text-xl font-bold text-secondary">
+                Review process
               </h2>
-              <p className="text-sm text-text-muted leading-relaxed">
-                Review stages and decision procedures have not been confirmed. No peer-review
-                process is described here until the organizers approve those details.
+              <p className="text-sm sm:text-base text-text-muted leading-relaxed max-w-[66ch]">
+                Review stages and decision procedures are pending committee confirmation and will
+                be posted ahead of submissions opening.
               </p>
             </section>
           </div>
 
-          <aside className="lg:col-span-4 min-w-0 space-y-5 lg:sticky lg:top-32">
-            <div className="border border-border rounded-lg p-5 bg-surface space-y-4">
-              <h2 className="font-display text-lg font-bold text-secondary">Submission Summary</h2>
-              <dl className="space-y-3 text-sm">
-                <div className="border-b border-border pb-2.5">
-                  <dt className="text-xs text-text-subtle">Conference Dates</dt>
-                  <dd className="font-semibold text-secondary mt-0.5">
+          <aside className="lg:col-span-4 min-w-0 lg:sticky lg:top-24">
+            <div className="border border-border rounded-md p-6 bg-surface space-y-5">
+              <h2 className="font-display text-lg font-bold text-secondary pb-3 border-b border-border">
+                Submission summary
+              </h2>
+              <dl className="divide-y divide-border text-sm">
+                <div className="pb-3">
+                  <dt className="text-xs text-text-subtle">Conference dates</dt>
+                  <dd className="font-semibold text-secondary mt-0.5 tabular-nums">
                     {dates.displayText} ({dates.daysText})
                   </dd>
                 </div>
-                <div className="border-b border-border pb-2.5">
-                  <dt className="text-xs text-text-subtle">Participation Mode</dt>
+                <div className="py-3">
+                  <dt className="text-xs text-text-subtle">Participation mode</dt>
                   <dd className="font-semibold text-secondary mt-0.5">
                     {participationMode.displayText} ({participationMode.detailText})
                   </dd>
                 </div>
-                <div className="border-b border-border pb-2.5">
-                  <dt className="text-xs text-text-subtle">Submission Deadline</dt>
-                  <dd className="font-semibold text-primary mt-0.5">{submissionDeadline}</dd>
+                <div className="py-3">
+                  <dt className="text-xs text-text-subtle">Proposed submission deadline</dt>
+                  <dd className="font-bold text-primary mt-0.5 tabular-nums">{submissionDeadline}</dd>
                 </div>
-                <div>
-                  <dt className="text-xs text-text-subtle">Submission Platform</dt>
+                <div className="pt-3">
+                  <dt className="text-xs text-text-subtle">Platform</dt>
                   <dd className="font-semibold text-secondary mt-0.5">
                     {submissionPortal.platformName}
                   </dd>
@@ -130,53 +122,55 @@ export function CallForPapersPage() {
                   href={submissionUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-primary hover:bg-primary-dark text-white text-sm font-semibold"
+                  className="btn-press w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-primary hover:bg-primary-dark text-white text-sm font-semibold"
                 >
                   <FileText className="w-4 h-4" aria-hidden="true" />
                   <span>Open Submission Portal</span>
                 </a>
               ) : (
-                <div className="rounded-md bg-white border border-border p-3.5 space-y-2">
+                <div className="border border-border bg-white rounded-md p-4 space-y-2">
                   <div className="flex items-center gap-2 text-xs font-semibold text-primary">
                     <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>Portal Opening Soon</span>
+                    <span>Portal opening soon</span>
                   </div>
                   <p className="text-xs text-text-muted leading-relaxed">
                     {submissionPortal.unavailableReason}
                   </p>
                   <Link
                     to="/paper-submission"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-secondary hover:text-primary"
+                    className="group inline-flex items-center gap-1 text-xs font-semibold text-secondary hover:text-primary pt-1"
                   >
-                    <span>Paper Submission Page</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Paper submission details</span>
+                    <ArrowRight
+                      className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   </Link>
                 </div>
               )}
 
-              <div className="pt-2 space-y-2">
-                <Link
-                  to="/tracks"
-                  className="w-full inline-flex items-center justify-between px-3.5 py-2.5 rounded-md border border-border bg-white hover:bg-surface-alt text-xs font-semibold text-secondary"
-                >
-                  <span>{tracksConfirmed ? 'Explore Research Tracks' : 'Explore Indicative Domains'}</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </Link>
-                <Link
-                  to="/author-guidelines"
-                  className="w-full inline-flex items-center justify-between px-3.5 py-2.5 rounded-md border border-border bg-white hover:bg-surface-alt text-xs font-semibold text-secondary"
-                >
-                  <span>Author Guidelines</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </Link>
-                <Link
-                  to="/downloads"
-                  className="w-full inline-flex items-center justify-between px-3.5 py-2.5 rounded-md border border-border bg-white hover:bg-surface-alt text-xs font-semibold text-secondary"
-                >
-                  <span>Templates &amp; Downloads</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </Link>
-              </div>
+              <nav aria-label="Related author links" className="divide-y divide-border border-t border-border">
+                {[
+                  [
+                    tracksConfirmed ? 'Explore research tracks' : 'Explore indicative domains',
+                    '/tracks',
+                  ],
+                  ['Author guidelines', '/author-guidelines'],
+                  ['Templates and downloads', '/downloads'],
+                ].map(([label, to]) => (
+                  <Link
+                    key={to}
+                    to={to}
+                    className="group flex items-center justify-between py-3 text-sm font-semibold text-secondary hover:text-primary transition-colors"
+                  >
+                    <span>{label}</span>
+                    <ArrowRight
+                      className="w-4 h-4 text-text-subtle group-hover:text-primary transition-transform duration-150 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                ))}
+              </nav>
             </div>
           </aside>
         </div>

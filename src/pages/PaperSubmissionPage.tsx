@@ -16,70 +16,61 @@ export function PaperSubmissionPage() {
       <PageHeader
         title="Paper Submission"
         subtitle="Check whether submissions are open and what to prepare before you upload your paper."
-        breadcrumbs={[
-          { label: 'Authors' },
-          { label: 'Paper Submission' },
-        ]}
+        breadcrumbs={[{ label: 'Authors' }, { label: 'Paper Submission' }]}
       />
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-        <section className="border border-border border-l-4 border-l-primary rounded-lg p-6 sm:p-8 bg-surface">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-2.5 max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
-                {submissionUrl ? (
-                  <CheckCircle2 className="w-4 h-4 text-success" aria-hidden="true" />
-                ) : (
-                  <AlertCircle className="w-4 h-4 text-primary" aria-hidden="true" />
-                )}
-                <span>
-                  {submissionUrl
-                    ? 'Submission Portal Active'
-                    : 'Submission Portal — Opening Soon'}
-                </span>
-              </div>
-              <h2 className="section-heading text-secondary">
-                {submissionPortal.platformName}
-              </h2>
-              <p className="text-sm text-text-muted leading-relaxed">
-                {submissionUrl
-                  ? 'Upload your formatted PDF manuscript directly via the official submission portal.'
-                  : submissionPortal.unavailableReason}
-              </p>
-            </div>
-
-            <div className="shrink-0">
+      <div className="container-wide py-12 lg:py-16 space-y-12">
+        <section className="border border-primary/25 rounded-md p-6 sm:p-8 bg-primary-tint/55 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2.5 max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-primary">
               {submissionUrl ? (
-                <a
-                  href={submissionUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-primary hover:bg-primary-dark text-white text-sm font-semibold"
-                >
-                  <FileText className="w-4 h-4" aria-hidden="true" />
-                  <span>Proceed to Submission Portal</span>
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </a>
+                <CheckCircle2 className="w-4 h-4 text-success" aria-hidden="true" />
               ) : (
-                <button
-                  type="button"
-                  disabled
-                  aria-disabled="true"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-border text-text-subtle text-sm font-semibold cursor-not-allowed"
-                >
-                  <FileText className="w-4 h-4" aria-hidden="true" />
-                  <span>Portal Link Not Yet Active</span>
-                </button>
+                <AlertCircle className="w-4 h-4 text-primary" aria-hidden="true" />
               )}
+              <span>
+                {submissionUrl ? 'Submission Portal Active' : 'Submission Portal — Opening Soon'}
+              </span>
             </div>
+            <h2 className="section-heading text-secondary">{submissionPortal.platformName}</h2>
+            <p className="text-sm sm:text-base text-text-muted leading-relaxed">
+              {submissionUrl
+                ? 'Upload your formatted PDF manuscript directly via the official submission portal.'
+                : submissionPortal.unavailableReason}
+            </p>
+          </div>
+
+          <div className="shrink-0">
+            {submissionUrl ? (
+              <a
+                href={submissionUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-press inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-primary hover:bg-primary-dark text-white text-sm font-semibold shadow-sm"
+              >
+                <FileText className="w-4 h-4" aria-hidden="true" />
+                <span>Proceed to Submission Portal</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            ) : (
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-white border border-border text-text-subtle text-sm font-semibold cursor-not-allowed"
+              >
+                <FileText className="w-4 h-4" aria-hidden="true" />
+                <span>Portal Link Not Yet Active</span>
+              </button>
+            )}
           </div>
         </section>
 
-        <section className="space-y-5">
-          <h2 className="section-heading text-secondary">
+        <section className="space-y-6">
+          <h2 className="section-heading">
             Step-by-Step Submission Workflow
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               {
                 step: '01',
@@ -102,16 +93,17 @@ export function PaperSubmissionPage() {
                 text: 'Follow the organizers’ approved instructions after a decision is issued.',
               },
             ].map((item) => (
-              <div key={item.step} className="bg-white border border-border rounded-lg p-5">
-                <span className="text-xs font-bold text-primary tabular-nums">
-                  Step {item.step}
+              <div
+                key={item.step}
+                className="bg-white border border-border rounded-md p-6 space-y-2.5"
+              >
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-secondary text-white text-xs font-bold tabular-nums">
+                  {item.step}
                 </span>
-                <h3 className="font-display text-base font-bold text-secondary mt-1.5">
+                <h3 className="font-display text-base font-bold text-secondary pt-1">
                   {item.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-text-muted mt-1.5 leading-relaxed">
-                  {item.text}
-                </p>
+                <p className="text-sm text-text-muted leading-relaxed">{item.text}</p>
               </div>
             ))}
           </div>
@@ -120,17 +112,23 @@ export function PaperSubmissionPage() {
         <div className="flex flex-wrap gap-3">
           <Link
             to="/tracks"
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md border border-border bg-white hover:bg-surface text-sm font-semibold text-secondary"
+            className="btn-press group inline-flex items-center gap-2 px-5 py-3 rounded-md border border-border-strong bg-white hover:border-primary hover:text-primary text-sm font-semibold text-secondary"
           >
             <span>Browse Tracks</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight
+              className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </Link>
           <Link
             to="/author-guidelines"
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md border border-border bg-white hover:bg-surface text-sm font-semibold text-secondary"
+            className="btn-press group inline-flex items-center gap-2 px-5 py-3 rounded-md border border-border-strong bg-white hover:border-primary hover:text-primary text-sm font-semibold text-secondary"
           >
             <span>Read Author Guidelines</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight
+              className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </Link>
         </div>
       </div>

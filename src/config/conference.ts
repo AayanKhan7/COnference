@@ -47,7 +47,7 @@ export const conferenceConfig: ConferenceConfig = {
     mapQueryUrl:
       'https://maps.google.com/?q=Trinity+Academy+of+Engineering+Survey+No+25+27+Kondhwa+Saswad+Road+near+Bopdeo+Ghat+Pune+411048',
     mapEmbedUrl:
-      'https://www.google.com/maps?q=Trinity+Academy+of+Engineering+Pune&output=embed',
+      'https://www.google.com/maps?q=Trinity+Academy+of+Engineering,+Survey+No+25+27,+Kondhwa-Saswad+Road,+near+Bopdeo+Ghat,+Pune+411048&output=embed',
   },
   participationMode: {
     confirmed: true,
@@ -97,7 +97,7 @@ export const conferenceConfig: ConferenceConfig = {
     platformName: 'Paper Submission Portal',
     url: null,
     unavailableReason:
-      'The official paper submission portal link has not been provided. It will be published when approved.',
+      'The official paper submission portal link will be published here once confirmed by the organizing committee.',
   },
   registrationPortal: {
     available: false,
@@ -111,7 +111,7 @@ export const conferenceConfig: ConferenceConfig = {
     available: false,
     url: null,
     unavailableReason:
-      'An approved conference brochure has not been provided.',
+      'An approved conference brochure will be published here once released by the organizing committee.',
   },
 };
 
@@ -245,35 +245,35 @@ export const importantDates: ImportantDateItem[] = [
     dateDisplay: '8 January 2027',
     status: 'tentative',
     description:
-      'Proposed Call for Papers release date, pending client approval.',
+      'Proposed Call for Papers release date, pending committee approval.',
   },
   {
     id: 'date-deadline',
     milestone: 'Full Paper Submission',
     dateDisplay: '28 February 2027',
     status: 'tentative',
-    description: 'Proposed full paper submission deadline, pending client approval.',
+    description: 'Proposed full paper submission deadline, pending committee approval.',
   },
   {
     id: 'date-notification',
     milestone: 'Acceptance Notification',
     dateDisplay: '12 March 2027',
     status: 'tentative',
-    description: 'Proposed acceptance notification date, pending client approval.',
+    description: 'Proposed acceptance notification date, pending committee approval.',
   },
   {
     id: 'date-camera-ready',
     milestone: 'Camera-Ready Paper Submission',
     dateDisplay: '20 March 2027',
     status: 'tentative',
-    description: 'Proposed camera-ready submission date, pending client approval.',
+    description: 'Proposed camera-ready submission date, pending committee approval.',
   },
   {
     id: 'date-author-reg',
     milestone: 'Author Registration',
     dateDisplay: '22 March 2027',
     status: 'tentative',
-    description: 'Proposed author registration date, pending client approval.',
+    description: 'Proposed author registration date, pending committee approval.',
   },
   {
     id: 'date-conference',
@@ -300,7 +300,7 @@ export const institutionalLeadership: CommitteeGroup[] = [
         designation: 'Founder President',
         affiliation: 'KJEI, Pune',
         photoUrl: '/images/leadership/01_Kalyan_J_Jadhav.jpg',
-        photoPosition: '50% 15%',
+        photoPosition: '50% 4%',
         altText:
           "Official portrait of Hon. Shri Kalyan Jadhav, Founder President, KJ's Educational Institutes, Pune",
       },
@@ -310,7 +310,7 @@ export const institutionalLeadership: CommitteeGroup[] = [
         designation: 'Treasurer',
         affiliation: 'KJEI, Pune',
         photoUrl: '/images/patrons/vinod-k-jadhav.webp',
-        photoPosition: '50% 20%',
+        photoPosition: '50% 6%',
         altText: 'Official portrait of Mr. Vinod K. Jadhav, Treasurer, KJEI, Pune',
       },
       {
@@ -347,7 +347,7 @@ export const institutionalLeadership: CommitteeGroup[] = [
         designation: 'Executive Director',
         affiliation: 'KJEI, Pune',
         photoUrl: '/images/patrons/maj-gen-sameer-kalla.webp',
-        photoPosition: '50% 20%',
+        photoPosition: '50% 4%',
         altText:
           'Official portrait of Maj. Gen. Sameer Kalla, VSM (Retd.), Executive Director, KJEI, Pune',
       },
@@ -367,7 +367,7 @@ export const institutionalLeadership: CommitteeGroup[] = [
         designation: 'Dean, Student Development & Welfare',
         affiliation: 'KJEI',
         photoUrl: '/images/patrons/dr-hemant-s-deshmukh.webp',
-        photoPosition: '50% 20%',
+        photoPosition: '50% 5%',
         altText:
           'Official portrait of Dr. Hemant Deshmukh, Dean of Student Development and Welfare, KJEI',
       },
@@ -412,7 +412,7 @@ export const conferenceLeadership: CommitteeGroup[] = [
         department: 'Department of Mechanical Engineering',
         affiliation: 'Trinity Academy of Engineering, Pune',
         photoUrl: '/images/leadership/04_Manoj_K_Chaudhary.png',
-        photoPosition: '50% 10%',
+        photoPosition: '50% 2%',
         altText:
           'Official portrait of Dr. M. K. Chaudhary, Coordinator, Department of Mechanical Engineering',
       },
@@ -434,7 +434,7 @@ export const conferenceLeadership: CommitteeGroup[] = [
         department: 'Department of MCA',
         affiliation: 'Trinity Academy of Engineering, Pune',
         photoUrl: '/images/leadership/06_Shabeena_W_Khan.webp',
-        photoPosition: '50% 15%',
+        photoPosition: '50% 4%',
         altText:
           'Official portrait of Dr. Khan Shabeena W., Co-Convener, Department of MCA',
       },
@@ -705,7 +705,7 @@ export const downloadResources: DownloadResource[] = [
     fileType: 'DOCX / ZIP',
     available: false,
     url: null,
-    statusNote: 'Pending client approval and publication guidance',
+    statusNote: 'Pending committee approval and publication guidance',
   },
   {
     id: 'dl-ppt-template',
@@ -715,7 +715,7 @@ export const downloadResources: DownloadResource[] = [
     fileType: 'PPTX',
     available: false,
     url: null,
-    statusNote: 'Pending client approval',
+    statusNote: 'Pending committee approval',
   },
   {
     id: 'dl-copyright',
@@ -725,7 +725,7 @@ export const downloadResources: DownloadResource[] = [
     fileType: 'PDF',
     available: false,
     url: null,
-    statusNote: 'Pending client approval and publisher confirmation',
+    statusNote: 'Pending committee approval and publisher confirmation',
   },
 ];
 
@@ -965,7 +965,7 @@ export const conferenceFaqs: FaqItem[] = [
     id: 'faq-4',
     question: 'What are the key submission deadlines, and when will tracks and fees be finalized?',
     answer:
-      'Proposed dates are Call for Papers on 8 January 2027, full paper submission on 28 February 2027, acceptance notification on 12 March 2027, camera-ready submission on 20 March 2027, and author registration on 22 March 2027. These milestones, research areas, and fees await client approval.',
+      'Proposed dates are Call for Papers on 8 January 2027, full paper submission on 28 February 2027, acceptance notification on 12 March 2027, camera-ready submission on 20 March 2027, and author registration on 22 March 2027. These milestones, research areas, and fees await committee approval.',
   },
   {
     id: 'faq-5',

@@ -13,27 +13,24 @@ export function DownloadsPage() {
       <PageHeader
         title="Downloads & Resources"
         subtitle="Approved conference and author documents will appear here when available."
-        breadcrumbs={[
-          { label: 'Authors' },
-          { label: 'Downloads & Resources' },
-        ]}
+        breadcrumbs={[{ label: 'Authors' }, { label: 'Downloads & Resources' }]}
       />
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="container-wide py-12 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {downloadResources.map((doc) => (
             <article
               key={doc.id}
-              className="border border-border rounded-lg p-6 bg-white flex flex-col justify-between gap-4"
+              className="card-interactive border border-border rounded-md p-6 bg-white flex flex-col justify-between gap-5"
             >
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-surface border border-border text-label font-bold uppercase tracking-wider text-secondary">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface border border-border text-[11px] font-bold text-secondary">
                     <FileText className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
                     {doc.fileType}
                   </span>
                   {doc.fileSize && (
-                    <span className="text-xs text-text-subtle">{doc.fileSize}</span>
+                    <span className="text-xs text-text-subtle tabular-nums">{doc.fileSize}</span>
                   )}
                 </div>
 
@@ -46,7 +43,7 @@ export function DownloadsPage() {
                   <a
                     href={doc.url}
                     download
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary hover:bg-primary-dark text-white text-xs sm:text-sm font-semibold transition-colors"
+                    className="btn-press inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-primary hover:bg-primary-dark text-white text-xs sm:text-sm font-semibold"
                   >
                     <FileDown className="w-4 h-4" aria-hidden="true" />
                     <span>Download {doc.fileType}</span>

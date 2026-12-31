@@ -1,4 +1,4 @@
-import { Building2, Link as LinkIcon } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
   conferenceConfig,
@@ -18,79 +18,82 @@ export function OrganizingCommitteePage() {
         description="Official Institutional Leadership, Convener, Coordinator, Co-Conveners, and Department-Wise Organizing Committee for ImCReTE 2027 at TAE Pune."
       />
       <PageHeader
-        title="Conference Leadership & Organizing Committee"
+        title="Conference leadership and organizing committee"
         subtitle={`Jointly organized by ${conferenceConfig.organizers}.`}
-        breadcrumbs={[
-          { label: 'Committees' },
-          { label: 'Organizing Committee' },
-        ]}
+        breadcrumbs={[{ label: 'Committees' }, { label: 'Organizing Committee' }]}
       />
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
-        {/* Related Committee Links */}
-        <div className="flex flex-wrap gap-2 pb-4 border-b border-border">
+      <div className="container-wide py-12 lg:py-16 space-y-16">
+        <nav aria-label="Related committees" className="flex flex-wrap gap-6 pb-5 border-b border-border text-sm font-semibold">
           <Link
             to="/advisory-committee"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border bg-surface hover:border-primary/40 text-xs font-semibold text-secondary"
+            className="group inline-flex items-center gap-1.5 text-secondary hover:text-primary transition-colors"
           >
-            <LinkIcon className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
-            <span>Advisory Committee &rarr;</span>
+            <span>Advisory Committee</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
           <Link
             to="/technical-program-committee"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border bg-surface hover:border-primary/40 text-xs font-semibold text-secondary"
+            className="group inline-flex items-center gap-1.5 text-secondary hover:text-primary transition-colors"
           >
-            <LinkIcon className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
-            <span>Technical Program Committee &rarr;</span>
+            <span>Technical Program Committee</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
-        </div>
+          <Link
+            to="/speakers"
+            className="group inline-flex items-center gap-1.5 text-secondary hover:text-primary transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4 sr-only" aria-hidden="true" />
+            <span>Keynote Speakers</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
+          </Link>
+        </nav>
 
-        {/* Institutional Leadership (Chief Patron & Principal) */}
         <CommitteeListView groups={institutionalLeadership} />
-
-        {/* Official Conference Leadership (Convener, Coordinator, Co-Conveners) */}
         <CommitteeListView groups={conferenceLeadership} />
 
-        {/* Department-wise Organizing Committee */}
-        <section id="department-committee" className="scroll-mt-28 space-y-5">
-          <div>
+        <section id="department-committee" className="scroll-mt-28 space-y-6">
+          <div className="space-y-1.5 pb-3 border-b border-border">
             <h2 className="section-heading text-secondary">
-              Department-Wise Organizing Committee
+              Department-wise organizing committee
             </h2>
-            <p className="text-sm text-text-muted mt-1">
+            <p className="text-sm sm:text-base text-text-muted">
               Faculty representatives across seven academic departments of Trinity Academy of
               Engineering, Pune.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <dl className="divide-y divide-border border-b border-border">
             {departmentOrganizingCommittee.map((dept) => (
-              <article
+              <div
                 key={dept.id}
-                className="bg-white border border-border rounded-lg p-5 space-y-3"
+                className="py-5 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 items-baseline"
               >
-                <div className="flex items-center gap-2.5 pb-2.5 border-b border-border">
-                  <div className="w-8 h-8 rounded bg-surface border border-border text-primary flex items-center justify-center shrink-0">
-                    <Building2 className="w-4 h-4" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-display text-base font-bold text-secondary">
-                    {dept.department}
-                  </h3>
-                </div>
-
-                <ul className="space-y-2.5">
-                  {dept.members.map((member) => (
-                    <li key={member.name} className="space-y-0.5">
-                      <p className="text-sm font-semibold text-text break-words">{member.name}</p>
-                      {member.roleNote && (
-                        <p className="text-xs font-medium text-primary">{member.roleNote}</p>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </article>
+                <dt className="md:col-span-4 font-display text-base font-bold text-secondary">
+                  {dept.department}
+                </dt>
+                <dd className="md:col-span-8">
+                  <ul className="space-y-2">
+                    {dept.members.map((member) => (
+                      <li
+                        key={member.name}
+                        className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5"
+                      >
+                        <span className="text-sm sm:text-[0.95rem] font-medium text-text">
+                          {member.name}
+                        </span>
+                        {member.roleNote && (
+                          <span className="text-xs font-semibold text-primary">
+                            {member.roleNote}
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </section>
       </div>
     </>

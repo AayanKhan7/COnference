@@ -27,18 +27,18 @@ export function ArchiveDocumentModal({
       role="dialog"
       aria-modal="true"
       aria-label={`Archived preview: ${title}`}
-      className="fixed inset-0 z-50 bg-secondary/90 flex items-center justify-center p-4 sm:p-6"
+      className="backdrop-animate fixed inset-0 z-50 bg-[#0b1624]/90 flex items-center justify-center p-4 sm:p-6"
       onClick={onClose}
     >
       <div
-        className="bg-white border border-border rounded-lg max-w-4xl w-full overflow-hidden flex flex-col max-h-[90vh]"
+        className="modal-animate bg-white border border-border rounded-md shadow-2xl max-w-4xl w-full overflow-hidden flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-5 py-3.5 border-b border-border bg-surface flex items-center justify-between gap-4">
+        <div className="px-5 py-3 border-b border-border bg-surface flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 min-w-0">
             <FileText className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
             <p className="text-xs sm:text-sm font-semibold text-secondary truncate">
-              Archived Material &mdash; {title}
+              Archived Material — {title}
             </p>
           </div>
 
@@ -47,7 +47,7 @@ export function ArchiveDocumentModal({
               <a
                 href={pdfUrl}
                 download
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary hover:bg-primary-dark text-white text-xs font-semibold transition-colors"
+                className="btn-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary hover:bg-primary-dark text-white text-xs font-semibold"
               >
                 <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Download PDF</span>
@@ -57,14 +57,14 @@ export function ArchiveDocumentModal({
               type="button"
               onClick={onClose}
               aria-label="Close preview"
-              className="w-8 h-8 rounded border border-border bg-white flex items-center justify-center text-secondary hover:text-primary"
+              className="btn-press w-8 h-8 rounded border border-border bg-white flex items-center justify-center text-secondary hover:text-primary"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        <div className="p-4 bg-surface-alt flex-1 overflow-auto flex items-center justify-center">
+        <div className="p-4 sm:p-5 bg-surface-alt flex-1 overflow-auto flex items-center justify-center">
           {imageUrl ? (
             <img
               src={imageUrl}

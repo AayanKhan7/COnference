@@ -14,25 +14,22 @@ export function TechnicalProgramCommitteePage() {
       <PageHeader
         title="Technical Program Committee"
         subtitle="Meet the chairs and reviewers responsible for paper selection."
-        breadcrumbs={[
-          { label: 'Committees' },
-          { label: 'Technical Program Committee' },
-        ]}
+        breadcrumbs={[{ label: 'Committees' }, { label: 'Technical Program Committee' }]}
       />
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-        <div className="flex flex-wrap gap-2 pb-4 border-b border-border">
+      <div className="container-wide py-12 lg:py-16 space-y-10">
+        <div className="flex flex-wrap gap-2.5 pb-6 border-b border-border">
           <Link
             to="/organizing-committee"
-            className="px-3 py-1.5 rounded-md border border-border bg-surface hover:border-primary/40 text-xs font-semibold text-secondary"
+            className="btn-press px-4 py-2 rounded-md border border-border bg-surface hover:border-primary/40 text-xs sm:text-sm font-semibold text-secondary hover:text-primary"
           >
-            &larr; Organizing Committee
+            ← Organizing Committee
           </Link>
           <Link
             to="/advisory-committee"
-            className="px-3 py-1.5 rounded-md border border-border bg-surface hover:border-primary/40 text-xs font-semibold text-secondary"
+            className="btn-press px-4 py-2 rounded-md border border-border bg-surface hover:border-primary/40 text-xs sm:text-sm font-semibold text-secondary hover:text-primary"
           >
-            Advisory Committee &rarr;
+            Advisory Committee →
           </Link>
         </div>
 

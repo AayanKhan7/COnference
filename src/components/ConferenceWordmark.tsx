@@ -13,8 +13,8 @@ export function ConferenceWordmark({
   variant = 'dark',
 }: ConferenceWordmarkProps) {
   const titleColor = variant === 'light' ? 'text-white' : 'text-secondary';
-  const subColor = variant === 'light' ? 'text-white/75' : 'text-text-subtle';
-  const yearColor = variant === 'light' ? 'text-accent' : 'text-primary';
+  const subColor = variant === 'light' ? 'text-white/65' : 'text-text-subtle';
+  const yearColor = variant === 'light' ? 'text-accent-light' : 'text-primary';
 
   const sizeClasses =
     size === 'sm'
@@ -25,23 +25,27 @@ export function ConferenceWordmark({
 
   return (
     <div className="inline-flex flex-col leading-none select-none min-w-0">
-      <div className="flex items-baseline gap-1.5">
+      <div className="flex items-center gap-2">
         <span
-          className={`font-display font-extrabold tracking-[-0.02em] whitespace-nowrap ${sizeClasses} ${titleColor}`}
+          className={`font-display font-extrabold tracking-[-0.035em] whitespace-nowrap ${sizeClasses} ${titleColor}`}
         >
           ImCReTE <span className={yearColor}>2027</span>
         </span>
         {size !== 'sm' && (
-          <span className="text-label font-bold uppercase tracking-[0.14em] text-primary border border-primary/25 bg-primary-tint px-1.5 py-0.5 rounded">
-            4ᵗʰ Ed.
+          <span
+            className={`text-[11px] font-semibold px-2 py-0.5 rounded border ${
+              variant === 'light'
+                ? 'text-accent-light border-accent/40'
+                : 'text-primary border-primary/25 bg-primary-tint'
+            }`}
+          >
+            4ᵗʰ Edition
           </span>
         )}
       </div>
       {showSubtitle && (
-        <span
-          className={`text-label font-semibold tracking-[0.12em] uppercase mt-1 truncate ${subColor}`}
-        >
-          4ᵗʰ International Conference &bull; TAE Pune
+        <span className={`text-[11px] font-medium mt-1.5 truncate ${subColor}`}>
+          4ᵗʰ International Conference · TAE Pune
         </span>
       )}
     </div>
