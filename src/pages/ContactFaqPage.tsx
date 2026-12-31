@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, ChevronDown, HelpCircle, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Minus, Plus } from 'lucide-react';
 import { conferenceConfig, conferenceFaqs } from '../config/conference';
 import { PageHeader } from '../components/PageHeader';
 import { PageMeta } from '../components/PageMeta';
@@ -15,49 +15,55 @@ export function ContactFaqPage() {
         description="Official contact details, conference secretariat information, and frequently asked questions for ImCReTE 2027 at TAE Pune."
       />
       <PageHeader
-        title="Contact & Frequently Asked Questions"
-        subtitle="Contact the college or find answers about submissions, registration and travel."
+        title="Contact and frequently asked questions"
+        subtitle="Reach the host institution or browse answers on submissions, registration, and travel."
         breadcrumbs={[{ label: 'Contact & FAQ' }]}
       />
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="container-wide py-12 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Contact Details */}
-          <div className="lg:col-span-5 min-w-0 space-y-5">
-            <div className="border border-border rounded-lg p-6 bg-white space-y-5">
-              <h2 className="section-heading text-secondary">
-                Institutional Contact
+          <aside className="lg:col-span-5 min-w-0 lg:sticky lg:top-24">
+            <div className="border border-border rounded-md p-6 sm:p-8 bg-surface space-y-6">
+              <h2 className="font-display text-xl font-bold text-secondary pb-3 border-b border-border">
+                Institutional contact
               </h2>
 
-              <div className="space-y-4 text-sm text-text-muted">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <p className="font-semibold text-secondary">{venue.institutionName}</p>
-                    <p className="mt-0.5 leading-relaxed">
-                      {venue.trustName}
-                      <br />
-                      {venue.addressLine1}, {venue.addressLine2}
-                      <br />
-                      {venue.cityStatePin}, {venue.country}
-                    </p>
-                  </div>
+              <dl className="divide-y divide-border text-sm text-text-muted">
+                <div className="pb-4 space-y-1">
+                  <dt className="text-xs font-semibold text-text-subtle">Address</dt>
+                  <dd className="leading-relaxed">
+                    <span className="font-semibold text-secondary block">
+                      {venue.institutionName}
+                    </span>
+                    {venue.trustName}
+                    <br />
+                    {venue.addressLine1}, {venue.addressLine2}
+                    <br />
+                    {venue.cityStatePin}, {venue.country}
+                  </dd>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <p className="font-semibold text-secondary">Telephone</p>
-                    <p className="mt-0.5">{institution.phones.join(' / ')}</p>
-                  </div>
+                <div className="py-4 space-y-1">
+                  <dt className="text-xs font-semibold text-text-subtle">Telephone</dt>
+                  <dd className="space-y-1 tabular-nums">
+                    {institution.phones.map((num) => (
+                      <a
+                        key={num}
+                        href={`tel:${num.replace(/\s+/g, '')}`}
+                        className="block font-medium text-secondary hover:text-primary transition-colors"
+                      >
+                        {num}
+                      </a>
+                    ))}
+                  </dd>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-                  <div className="space-y-1 min-w-0">
-                    <p className="font-semibold text-secondary">Official Email</p>
+                <div className="pt-4 space-y-1.5">
+                  <dt className="text-xs font-semibold text-text-subtle">Official email</dt>
+                  <dd className="space-y-1 min-w-0">
                     <p className="break-all">
-                      Principal Office:{' '}
+                      Principal:{' '}
                       <a
                         href={`mailto:${institution.principalEmail}`}
                         className="text-primary font-medium hover:underline"
@@ -66,7 +72,7 @@ export function ContactFaqPage() {
                       </a>
                     </p>
                     <p className="break-all">
-                      Administrative Office:{' '}
+                      Office:{' '}
                       <a
                         href={`mailto:${institution.officeEmail}`}
                         className="text-primary font-medium hover:underline"
@@ -77,69 +83,59 @@ export function ContactFaqPage() {
                     <p className="text-xs text-text-subtle pt-1">
                       {institution.conferenceEmailStatus}.
                     </p>
-                  </div>
+                  </dd>
                 </div>
-              </div>
+              </dl>
 
-              <div className="pt-4 border-t border-border">
-                <a
-                  href={institution.officialWebsite}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-secondary hover:bg-secondary-light text-white text-xs sm:text-sm font-semibold transition-colors"
-                >
-                  <span>Visit kjei.edu.in/trinityacademy</span>
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </a>
-              </div>
+              <a
+                href={institution.officialWebsite}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-press inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-md bg-secondary hover:bg-secondary-light text-white text-sm font-semibold"
+              >
+                <span>Visit kjei.edu.in/trinityacademy</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </a>
             </div>
-          </div>
+          </aside>
 
-          {/* Interactive FAQ Accordion */}
-          <div className="lg:col-span-7 min-w-0 space-y-4">
-            <div className="flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-primary" aria-hidden="true" />
-              <h2 className="section-heading text-secondary">
-                Frequently Asked Questions
-              </h2>
-            </div>
+          {/* Ruled Editorial FAQ Accordion */}
+          <div className="lg:col-span-7 min-w-0 space-y-5">
+            <h2 className="section-heading text-secondary pb-3 border-b border-border">
+              Frequently asked questions
+            </h2>
 
-            <div className="space-y-3">
+            <div className="divide-y divide-border-strong/70 border-b border-border-strong/70">
               {conferenceFaqs.map((faq) => {
                 const isOpen = openFaqId === faq.id;
                 return (
-                  <div
-                    key={faq.id}
-                    className={`border rounded-lg bg-white transition-colors ${
-                      isOpen ? 'border-primary/50' : 'border-border'
-                    }`}
-                  >
+                  <div key={faq.id}>
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       aria-controls={`${faq.id}-answer`}
                       onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
-                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left"
+                      className="w-full py-5 flex items-center justify-between gap-4 text-left group"
                     >
-                      <span className="font-display text-sm sm:text-base font-bold text-secondary">
+                      <span className="font-display text-base sm:text-[1.0625rem] font-semibold text-secondary group-hover:text-primary transition-colors">
                         {faq.question}
                       </span>
-                      <ChevronDown
-                        className={`w-4 h-4 text-text-subtle shrink-0 transition-transform duration-150 ${
-                          isOpen ? 'rotate-180 text-primary' : ''
-                        }`}
-                        aria-hidden="true"
-                      />
+                      <span className="text-primary shrink-0" aria-hidden="true">
+                        {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                      </span>
                     </button>
 
-                    {isOpen && (
-                      <div
-                        id={`${faq.id}-answer`}
-                        className="px-5 pb-4 pt-2 border-t border-border bg-surface/60 text-sm text-text-muted leading-relaxed"
-                      >
-                        {faq.answer}
+                    <div
+                      id={`${faq.id}-answer`}
+                      className="accordion-panel"
+                      data-open={isOpen}
+                    >
+                      <div>
+                        <p className="pb-5 pr-8 text-sm sm:text-[0.95rem] text-text-muted leading-relaxed max-w-[64ch]">
+                          {faq.answer}
+                        </p>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}

@@ -15,27 +15,18 @@ export function RegistrationPage() {
       <PageHeader
         title="Registration & Fees"
         subtitle="Review proposed fee categories and check whether registration is available."
-        breadcrumbs={[
-          { label: 'Authors' },
-          { label: 'Registration & Fees' },
-        ]}
+        breadcrumbs={[{ label: 'Authors' }, { label: 'Registration & Fees' }]}
       />
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-        <section className="border border-border border-l-4 border-l-primary rounded-lg p-6 bg-surface flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="space-y-1.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+      <div className="container-wide py-12 lg:py-16 space-y-12">
+        <section className="border border-primary/25 rounded-md p-6 sm:p-8 bg-primary-tint/55 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-primary">
               <AlertCircle className="w-4 h-4" aria-hidden="true" />
-              <span>
-                {registrationUrl
-                  ? 'Registration Open'
-                  : 'Registration Not Yet Open'}
-              </span>
+              <span>{registrationUrl ? 'Registration Open' : 'Registration Not Yet Open'}</span>
             </div>
-            <h2 className="section-heading text-secondary">
-              {registrationPortal.platformName}
-            </h2>
-            <p className="text-sm text-text-muted leading-relaxed">
+            <h2 className="section-heading text-secondary">{registrationPortal.platformName}</h2>
+            <p className="text-sm sm:text-base text-text-muted leading-relaxed">
               {registrationUrl
                 ? 'Use the registration portal to complete your enrollment.'
                 : registrationPortal.unavailableReason}
@@ -47,7 +38,7 @@ export function RegistrationPage() {
               href={registrationUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-5 py-3 rounded-md bg-primary hover:bg-primary-dark text-white text-sm font-semibold shrink-0"
+              className="btn-press inline-flex items-center justify-center px-6 py-3.5 rounded-md bg-primary hover:bg-primary-dark text-white text-sm font-semibold shrink-0"
             >
               Register Now
             </a>
@@ -56,44 +47,44 @@ export function RegistrationPage() {
               type="button"
               disabled
               aria-disabled="true"
-              className="inline-flex items-center justify-center px-5 py-3 rounded-md bg-border text-text-subtle text-sm font-semibold cursor-not-allowed shrink-0"
+              className="inline-flex items-center justify-center px-5 py-3 rounded-md bg-white border border-border text-text-subtle text-sm font-semibold cursor-not-allowed shrink-0"
             >
               Registration Not Yet Available
             </button>
           )}
         </section>
 
-        <section className="space-y-4">
-          <div>
-            <h2 className="section-heading text-secondary">
+        <section className="space-y-5">
+          <div className="space-y-1.5">
+            <h2 className="section-heading">
               Registration Categories &amp; Fee Structure
             </h2>
-            <p className="text-sm text-text-muted mt-1">
-              Proposed registration fees are shown for client review and require approval. No
+            <p className="text-sm sm:text-base text-text-muted">
+              Proposed registration fees are shown for committee review and require approval. No
               payment collection is enabled.
             </p>
           </div>
 
-          <div className="border border-border rounded-lg overflow-hidden bg-white">
+          <div className="border border-border rounded-md overflow-hidden bg-white">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse min-w-[420px]">
+              <table className="w-full text-left border-collapse min-w-[440px]">
                 <thead>
-                  <tr className="bg-secondary text-white text-xs uppercase tracking-wider">
-                    <th className="py-3.5 px-4 font-semibold">Category</th>
-                    <th className="py-3.5 px-4 font-semibold">Maximum Authors</th>
-                    <th className="py-3.5 px-4 font-semibold">Proposed Fee</th>
+                  <tr className="bg-secondary text-white text-xs font-semibold">
+                    <th className="py-4 px-5 sm:px-6">Category</th>
+                    <th className="py-4 px-5 sm:px-6">Maximum Authors</th>
+                    <th className="py-4 px-5 sm:px-6">Proposed Fee</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border text-sm">
                   {registrationCategories.map((cat) => (
-                    <tr key={cat.id} className="hover:bg-surface/60 transition-colors">
-                      <td className="py-4 px-4 font-semibold text-secondary">
+                    <tr key={cat.id}>
+                      <td className="py-4 px-5 sm:px-6 font-semibold text-secondary">
                         {cat.category}
                       </td>
-                      <td className="py-4 px-4 text-text-muted tabular-nums">
+                      <td className="py-4 px-5 sm:px-6 text-text-muted tabular-nums">
                         Up to {cat.maximumAuthors}
                       </td>
-                      <td className="py-4 px-4 text-text-subtle tabular-nums whitespace-nowrap">
+                      <td className="py-4 px-5 sm:px-6 font-semibold text-secondary tabular-nums whitespace-nowrap">
                         {cat.proposedFee}
                       </td>
                     </tr>
@@ -105,37 +96,34 @@ export function RegistrationPage() {
         </section>
 
         <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="border border-border rounded-lg p-5 bg-white space-y-2">
-            <CreditCard className="w-5 h-5 text-primary" aria-hidden="true" />
-            <h3 className="font-display text-base font-bold text-secondary">
-              Payment Instructions
-            </h3>
-            <p className="text-sm text-text-muted leading-relaxed">
-              Follow only the payment instructions issued by the organizers. Avoid sending
-              funds to unverified third-party links.
-            </p>
-          </div>
-
-          <div className="border border-border rounded-lg p-5 bg-white space-y-2">
-            <ShieldCheck className="w-5 h-5 text-primary" aria-hidden="true" />
-            <h3 className="font-display text-base font-bold text-secondary">
-              Registration Policies
-            </h3>
-            <p className="text-sm text-text-muted leading-relaxed">
-              Registration requirements and eligibility rules are awaiting client confirmation.
-            </p>
-          </div>
-
-          <div className="border border-border rounded-lg p-5 bg-white space-y-2">
-            <Info className="w-5 h-5 text-primary" aria-hidden="true" />
-            <h3 className="font-display text-base font-bold text-secondary">
-              Refund &amp; Cancellation Policy
-            </h3>
-            <p className="text-sm text-text-muted leading-relaxed">
-              Refund and cancellation terms have not been supplied. They will be published with the
-              approved fee schedule.
-            </p>
-          </div>
+          {[
+            {
+              icon: CreditCard,
+              title: 'Payment Instructions',
+              text: 'Follow only the payment instructions issued by the organizers. Avoid sending funds to unverified third-party links.',
+            },
+            {
+              icon: ShieldCheck,
+              title: 'Registration Policies',
+              text: 'Registration requirements and eligibility rules are awaiting committee confirmation.',
+            },
+            {
+              icon: Info,
+              title: 'Refund & Cancellation Policy',
+              text: 'Refund and cancellation terms have not been supplied. They will be published with the approved fee schedule.',
+            },
+          ].map(({ icon: Icon, title, text }) => (
+            <div
+              key={title}
+              className="border border-border rounded-md p-6 bg-surface space-y-2.5"
+            >
+              <div className="w-10 h-10 rounded-md bg-white border border-border text-primary grid place-items-center">
+                <Icon className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <h3 className="font-display text-base font-bold text-secondary pt-1">{title}</h3>
+              <p className="text-sm text-text-muted leading-relaxed">{text}</p>
+            </div>
+          ))}
         </section>
       </div>
     </>

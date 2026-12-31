@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  ArrowUpRight, Award, BookOpen, CalendarDays, CalendarRange, ChevronDown, Info,
+  ArrowRight, ArrowUpRight, Award, BookOpen, CalendarDays, CalendarRange, ChevronDown, Info,
   Clock, Download, FileText, GraduationCap, Images, Landmark, Layers, Library, MapPin,
   Menu, Mic, Phone, Send, Ticket, Users, X, type LucideIcon,
 } from 'lucide-react';
 import { conferenceConfig, previousEditions } from '../config/conference';
 import './Header.css';
 
-type NavLink = { label: string; to: string };
-type NavGroup = { label: string; children: (NavLink & { icon: LucideIcon })[] };
+type NavLinkItem = { label: string; to: string };
+type NavGroup = { label: string; children: (NavLinkItem & { icon: LucideIcon })[] };
 
-const navItems: (NavLink | NavGroup)[] = [
+const navItems: (NavLinkItem | NavGroup)[] = [
   { label: 'Home', to: '/' },
   {
     label: 'About',
@@ -72,24 +72,29 @@ function InstitutionBar() {
   return (
     <div className="institution-bar">
       <div className="nav-width flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Landmark size={15} className="text-accent" aria-hidden="true" />
-          <span className="hidden font-semibold md:inline">KJ&apos;s Educational Institutes</span>
+        <div className="flex items-center gap-1.5 min-w-0">
+          <Landmark size={13} className="text-accent shrink-0" aria-hidden="true" />
+          <span className="hidden font-semibold md:inline text-white">KJ&apos;s Educational Institutes</span>
           <span className="hidden md:inline institution-divider" aria-hidden="true" />
-          <span className="sm:hidden">Trinity Academy of Engineering</span>
-          <span className="hidden sm:inline">{venue.institutionName}</span>
+          <span className="truncate sm:hidden">Trinity Academy of Engineering</span>
+          <span className="hidden sm:inline truncate">{venue.institutionName}</span>
           <span className="hidden lg:inline institution-divider" aria-hidden="true" />
-          <span className="hidden lg:inline text-accent font-medium">{institution.naacGrade}</span>
+          <span className="hidden lg:inline text-accent-light font-medium">{institution.naacGrade}</span>
         </div>
-        <div className="flex items-center gap-2">
-          <a href={phoneHref} className="hidden min-[54rem]:flex items-center gap-2">
-            <Phone size={13} aria-hidden="true" />{phone}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <a href={phoneHref} className="hidden min-[54rem]:flex items-center gap-1.5 tabular-nums">
+            <Phone size={12} aria-hidden="true" />{phone}
           </a>
           <span className="hidden min-[54rem]:inline institution-divider" aria-hidden="true" />
-          <a href={institution.officialWebsite} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 font-medium">
+          <a
+            href={institution.officialWebsite}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1 font-medium text-white"
+          >
             <span className="sm:hidden">TAE Site</span>
             <span className="hidden sm:inline">Official TAE Website</span>
-            <ArrowUpRight size={14} aria-hidden="true" />
+            <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -101,7 +106,12 @@ function Brand() {
   return (
     <Link to="/" className="nav-brand" aria-label={shortName + ' Home — ' + venue.institutionName}>
       <img src="/images/trinity-logo.png" width="40" height="58" alt="" />
-      <span>{namePrefix} <em>{year}</em></span>
+      <span className="nav-brand-text">
+        <span className="nav-brand-title">
+          {namePrefix} <em>{year}</em>
+        </span>
+        <span className="nav-brand-sub">4ᵗʰ Edition · TAE Pune</span>
+      </span>
     </Link>
   );
 }
@@ -111,7 +121,7 @@ function PrimaryAction() {
   return (
     <Link className="nav-action" to={registrationOpen ? '/registration' : '/paper-submission'}>
       {registrationOpen ? 'Register Now' : 'Submit Paper'}
-      <ArrowUpRight size={17} aria-hidden="true" />
+      <ArrowRight size={15} aria-hidden="true" />
     </Link>
   );
 }
@@ -178,14 +188,16 @@ function Navigation({ mobile = false }: { mobile?: boolean }) {
               onClick={() => setExpanded(isOpen ? null : item.label)}
             >
               {item.label}
-              <ChevronDown size={mobile ? 18 : 15} aria-hidden="true" />
+              <ChevronDown size={mobile ? 17 : 14} aria-hidden="true" />
             </button>
             {isOpen && (
               <div id={panelId} className="nav-panel">
                 {item.children.map(({ to, label, icon: Icon }) => (
                   <Link key={to} to={to} aria-current={pathname === to ? 'page' : undefined}>
-                    <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
-                    {label}
+                    <span className="nav-panel-icon" aria-hidden="true">
+                      <Icon size={15} strokeWidth={1.9} />
+                    </span>
+                    <span>{label}</span>
                   </Link>
                 ))}
               </div>
@@ -200,10 +212,20 @@ function Navigation({ mobile = false }: { mobile?: boolean }) {
 export function Header() {
   const drawer = useRef<HTMLDialogElement>(null);
   const { key } = useLocation();
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     drawer.current?.close();
   }, [key]);
+
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 12);
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 64rem)');
@@ -217,7 +239,7 @@ export function Header() {
   return (
     <>
       <InstitutionBar />
-      <header className="site-header">
+      <header className="site-header" data-scrolled={scrolled}>
         <div className="nav-width nav-row">
           <Brand />
           <Navigation />
@@ -230,7 +252,7 @@ export function Header() {
             onClick={() => drawer.current?.showModal()}
             className="nav-toggle"
           >
-            <Menu size={23} aria-hidden="true" />
+            <Menu size={21} aria-hidden="true" />
           </button>
         </div>
         <dialog
@@ -251,17 +273,20 @@ export function Header() {
                 onClick={() => drawer.current?.close()}
                 className="nav-toggle"
               >
-                <X size={22} aria-hidden="true" />
+                <X size={20} aria-hidden="true" />
               </button>
             </div>
             <div className="flex-1 overflow-y-auto overscroll-contain">
               <Navigation mobile />
-              <div className="drawer-actions">
-                <PrimaryAction />
-                <a href={phoneHref} className="flex justify-center items-center gap-2 py-3 text-sm">
-                  <Phone size={15} aria-hidden="true" />{phone}
-                </a>
-              </div>
+            </div>
+            <div className="drawer-actions space-y-2.5">
+              <PrimaryAction />
+              <a
+                href={phoneHref}
+                className="flex justify-center items-center gap-2 py-2.5 rounded-lg border border-border bg-white text-sm font-medium text-secondary hover:text-primary transition-colors tabular-nums"
+              >
+                <Phone size={15} aria-hidden="true" />{phone}
+              </a>
             </div>
           </div>
         </dialog>

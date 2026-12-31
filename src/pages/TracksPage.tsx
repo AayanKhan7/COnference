@@ -14,20 +14,18 @@ export function TracksPage() {
       <PageHeader
         title="Research Tracks & Subtopics"
         subtitle="Filter multidisciplinary engineering domains or search keywords."
-        breadcrumbs={[
-          { label: 'Program' },
-          { label: 'Research Tracks' },
-        ]}
+        breadcrumbs={[{ label: 'Program' }, { label: 'Research Tracks' }]}
       />
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+      <div className="container-wide py-12 lg:py-16 space-y-6">
         {!tracksConfirmed && (
-          <div className="border border-border border-l-4 border-l-primary rounded-lg p-4 bg-surface flex items-start gap-3 text-sm text-text-muted">
+          <div className="border border-primary/25 rounded-md p-5 bg-primary-tint/55 flex items-start gap-3 text-sm text-text-muted">
             <Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-            <p>
-              <strong>Official Track List To Be Announced:</strong> The 17ᵗʰ December 2026 notice
-              does not yet finalize specific track names. Below are indicative multidisciplinary
-              domains mapped to TAE&apos;s participating departments for author preparation.
+            <p className="leading-relaxed">
+              <strong className="text-secondary">Official Track List To Be Announced:</strong> The
+              17ᵗʰ December 2026 notice does not yet finalize specific track names. Below are
+              indicative multidisciplinary domains mapped to TAE&apos;s participating departments
+              for author preparation.
             </p>
           </div>
         )}

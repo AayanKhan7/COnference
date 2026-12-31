@@ -14,39 +14,39 @@ export function AboutConferencePage() {
       <PageHeader
         title={`About ${conferenceConfig.shortName}`}
         subtitle={conferenceConfig.fullTitle}
-        breadcrumbs={[
-          { label: 'About' },
-          { label: 'About ImCReTE 2027' },
-        ]}
+        breadcrumbs={[{ label: 'About' }, { label: 'About ImCReTE 2027' }]}
       />
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="container-wide py-12 lg:py-16 space-y-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7 min-w-0 space-y-4">
-            <h2 className="section-heading text-secondary">
+            <h2 className="section-heading">
               4ᵗʰ Edition — Vision &amp; Organization
             </h2>
-            <p className="text-sm sm:text-base text-text-muted leading-relaxed">
+            <p className="text-sm sm:text-base text-text-muted leading-relaxed max-w-[66ch]">
               <strong>{conferenceConfig.shortName}</strong> is the{' '}
               {conferenceConfig.edition.toLowerCase()} hosted by{' '}
               {conferenceConfig.venue.institutionName} ({conferenceConfig.venue.trustName}). Jointly
               organized by the{' '}
-              <strong>
+              <strong className="text-secondary">
                 Department of Computer Engineering and Research &amp; Development (R&amp;D) Cell
               </strong>
               , the conference takes place on{' '}
-              <strong>{conferenceConfig.dates.displayText}</strong> ({conferenceConfig.dates.daysText}
-              ) in <strong>{conferenceConfig.participationMode.displayText}</strong> (online and
-              offline participation).
+              <strong className="text-secondary">{conferenceConfig.dates.displayText}</strong> (
+              {conferenceConfig.dates.daysText}) in{' '}
+              <strong className="text-secondary">
+                {conferenceConfig.participationMode.displayText}
+              </strong>{' '}
+              (online and offline participation).
             </p>
-            <p className="text-sm sm:text-base text-text-muted leading-relaxed">
+            <p className="text-sm sm:text-base text-text-muted leading-relaxed max-w-[66ch]">
               Designed as a truly multidisciplinary forum, ImCReTE 2027 connects Computer, IT,
               Electronics &amp; Telecommunication, Mechanical, Civil, MCA, and Applied Sciences
               researchers to share advances in research, technology, and engineering.
             </p>
           </div>
 
-          <div className="lg:col-span-5 min-w-0 border border-border rounded-lg overflow-hidden bg-white">
+          <div className="lg:col-span-5 min-w-0 border border-border rounded-md overflow-hidden bg-white">
             <img
               src="/images/learning2.jpg"
               alt="Student researchers collaborating on the TAE Pune campus"
@@ -57,47 +57,44 @@ export function AboutConferencePage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="bg-surface border border-border rounded-lg p-6 space-y-2">
-            <GraduationCap className="w-5 h-5 text-primary" aria-hidden="true" />
-            <h3 className="font-display text-lg font-bold text-secondary">Research Objectives</h3>
-            <p className="text-sm text-text-muted leading-relaxed">
-              Promote peer-reviewed scientific inquiry across engineering, computing, and applied
-              technologies, bridging academic research and practical deployment.
-            </p>
-          </div>
-          <div className="bg-surface border border-border rounded-lg p-6 space-y-2">
-            <Compass className="w-5 h-5 text-primary" aria-hidden="true" />
-            <h3 className="font-display text-lg font-bold text-secondary">
-              Hybrid Global Access
-            </h3>
-            <p className="text-sm text-text-muted leading-relaxed">
-              Conducted in Hybrid Mode so researchers can present in person at TAE Pune or join
-              virtually from international institutions.
-            </p>
-          </div>
-          <div className="bg-surface border border-border rounded-lg p-6 space-y-2">
-            <Award className="w-5 h-5 text-primary" aria-hidden="true" />
-            <h3 className="font-display text-lg font-bold text-secondary">
-              Proposed Collaborations
-            </h3>
-            <p className="text-sm text-text-muted leading-relaxed">
-              Proposed academic and publishing associations include Langbustech University (New
-              Jersey, USA) and Springer / ASME Publisher, subject to formal confirmation.
-            </p>
-          </div>
+          {[
+            {
+              icon: GraduationCap,
+              title: 'Research Objectives',
+              text: 'Promote peer-reviewed scientific inquiry across engineering, computing, and applied technologies, bridging academic research and practical deployment.',
+            },
+            {
+              icon: Compass,
+              title: 'Hybrid Global Access',
+              text: 'Conducted in Hybrid Mode so researchers can present in person at TAE Pune or join virtually from international institutions.',
+            },
+            {
+              icon: Award,
+              title: 'Proposed Collaborations',
+              text: 'Proposed academic and publishing associations include Langbustech University (New Jersey, USA) and Springer / ASME Publisher, subject to formal confirmation.',
+            },
+          ].map(({ icon: Icon, title, text }) => (
+            <div key={title} className="bg-surface border border-border rounded-md p-6 space-y-3">
+              <div className="w-10 h-10 rounded-md bg-white border border-border text-primary grid place-items-center">
+                <Icon className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <h3 className="font-display text-lg font-bold text-secondary">{title}</h3>
+              <p className="text-sm text-text-muted leading-relaxed">{text}</p>
+            </div>
+          ))}
         </div>
 
         <div className="flex flex-wrap gap-3">
           <Link
             to="/about-tae"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-secondary hover:bg-secondary-light text-white text-sm font-semibold transition-colors"
+            className="btn-press inline-flex items-center gap-2 px-5 py-3 rounded-md bg-secondary hover:bg-secondary-light text-white text-sm font-semibold"
           >
             <Building2 className="w-4 h-4" aria-hidden="true" />
             <span>Explore Host Institution (TAE &amp; KJEI)</span>
           </Link>
           <Link
             to="/organizing-committee"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-border bg-white hover:bg-surface text-secondary text-sm font-semibold transition-colors"
+            className="btn-press inline-flex items-center gap-2 px-5 py-3 rounded-md border border-border-strong bg-white hover:border-primary hover:text-primary text-secondary text-sm font-semibold"
           >
             <span>View Conference Leadership</span>
           </Link>

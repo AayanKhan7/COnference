@@ -15,11 +15,7 @@ function getInitials(name: string): string {
   const parts = cleaned.split(/\s+/).filter(Boolean);
 
   if (parts.length === 0) return 'TAE';
-
-  if (parts.length === 1) {
-    return parts[0].slice(0, 2).toUpperCase();
-  }
-
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
@@ -28,147 +24,55 @@ export function LeadershipPortraitCard({
   variant = 'patron',
 }: LeadershipPortraitCardProps) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
-
-  const showPhoto =
-    Boolean(member.photoUrl) && failedUrl !== member.photoUrl;
-
+  const showPhoto = Boolean(member.photoUrl) && failedUrl !== member.photoUrl;
   const initials = getInitials(member.name);
 
   return (
-    <article
-      className={`
-        relative flex h-full min-w-0
-        bg-white border border-border
-        rounded-lg overflow-hidden
-        ${variant === 'conference'
-          ? 'min-h-[190px]'
-          : 'min-h-[176px]'
-        }
-      `}
-    >
-      {/* Portrait */}
-      <div
-        className="
-          relative w-[35%] min-w-[90px] max-w-[128px]
-          shrink-0 self-stretch
-          bg-surface border-r border-border
-          overflow-hidden
-        "
-      >
+    <article className="flex flex-col h-full min-w-0 group">
+      {/* Clean editorial studio portrait — zero puffy card chrome */}
+      <div className="relative aspect-[4/4.6] w-full bg-[#e9edf2] rounded-md overflow-hidden border border-border">
         {showPhoto && member.photoUrl ? (
           <img
             key={member.photoUrl}
             src={member.photoUrl}
-            alt={
-              member.altText ??
-              `${member.name} — ${member.designation}`
-            }
-            loading="lazy"
+            alt={member.altText ?? `${member.name} — ${member.designation}`}
+            width={400}
+            height={460}
             decoding="async"
             onError={() => setFailedUrl(member.photoUrl ?? null)}
             style={{
-              objectPosition: member.photoPosition ?? '50% 20%',
+              objectPosition: member.photoPosition ?? '50% 18%',
             }}
-            className="absolute inset-0 w-full h-full object-cover"
+            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
           />
         ) : (
-          <div
-            className="
-              absolute inset-0 flex flex-col
-              items-center justify-center
-              p-2 text-center bg-surface
-            "
-          >
-            <div
-              className="
-                w-10 h-10 rounded-full bg-primary-tint
-                border border-primary/20 text-primary
-                flex items-center justify-center mb-2
-              "
-            >
-              <UserRound
-                className="w-5 h-5"
-                aria-hidden="true"
-              />
-            </div>
-
-            <span className="font-display text-xs font-bold text-secondary">
-              {initials}
-            </span>
-
-            <span className="text-[10px] text-text-subtle mt-1">
-              Official photo pending
-            </span>
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-surface-alt">
+            <UserRound className="w-8 h-8 text-text-subtle mb-2" aria-hidden="true" />
+            <span className="font-display text-sm font-bold text-secondary">{initials}</span>
+            <span className="text-xs text-text-subtle mt-1">Official photo pending</span>
           </div>
         )}
       </div>
 
-      {/* Profile information */}
-      <div
-        className="
-          min-w-0 flex-1
-          flex flex-col justify-center
-          px-3 py-4
-          gap-2
-        "
-      >
-        {/* Designation */}
-        <span
-          className="
-            text-primary font-semibold uppercase
-            break-words tracking-[0.05em]
-          "
-          style={{
-            fontSize: '11px',
-            lineHeight: '1.4',
-          }}
-        >
-          {member.designation}
-        </span>
-
-        {/* Name */}
-        <h3
-          className="
-            font-display font-bold
-            text-secondary break-words
-          "
-          style={{
-            fontSize: '14px',
-            lineHeight: '1.4',
-            margin: 0,
-          }}
-        >
+      {/* Direct typographic caption underneath */}
+      <div className="pt-3.5 space-y-1 flex-1 flex flex-col">
+        <span className="text-xs font-semibold text-primary">{member.designation}</span>
+        <h3 className="font-display text-base font-bold text-secondary leading-snug">
           {member.name}
         </h3>
-
-        {/* Department */}
         {member.department && (
-          <span
-            className="
-              font-medium text-text-muted break-words
-            "
-            style={{
-              fontSize: '12px',
-              lineHeight: '1.45',
-            }}
-          >
+          <p className="text-xs font-medium text-text-muted leading-relaxed">
             {member.department}
-          </span>
+          </p>
         )}
-
-        {/* Affiliation */}
         {member.affiliation && (
-          <div className="border-t border-border pt-2">
-            <span
-              className="text-text-subtle break-words"
-              style={{
-                fontSize: '11px',
-                lineHeight: '1.4',
-              }}
-            >
-              {member.affiliation}
-            </span>
-          </div>
+          <p
+            className={`text-xs text-text-subtle leading-relaxed mt-auto ${
+              variant === 'conference' ? 'pt-2' : 'pt-0.5'
+            }`}
+          >
+            {member.affiliation}
+          </p>
         )}
       </div>
     </article>

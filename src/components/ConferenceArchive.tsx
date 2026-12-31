@@ -7,7 +7,7 @@ import { ArchiveGalleryModal } from './ArchiveGalleryModal';
 
 function ArchiveLinks({ edition }: { edition: ArchiveEdition }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold">
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold">
       {edition.proceedingsUrl && (
         <a
           href={edition.proceedingsUrl}
@@ -30,9 +30,13 @@ function ArchiveLinks({ edition }: { edition: ArchiveEdition }) {
       )}
       <Link
         to={`/previous-conferences/${edition.slug}`}
-        className="inline-flex items-center gap-1 text-secondary hover:text-primary hover:underline"
+        className="group inline-flex items-center gap-1 text-secondary hover:text-primary"
       >
-        Details <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+        Details
+        <ArrowRight
+          className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+          aria-hidden="true"
+        />
       </Link>
     </div>
   );
@@ -48,84 +52,103 @@ function ArchiveEditionRow({ edition }: { edition: ArchiveEdition }) {
     edition.galleryImages[0];
 
   return (
-    <li className="overflow-hidden rounded-md border border-primary/30 bg-surface">
-      <article className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-3 p-3 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-x-5 sm:gap-y-1 sm:p-4">
-        <div className="flex h-[4.25rem] items-center justify-center overflow-hidden rounded border border-border bg-white sm:row-span-2 sm:h-20">
+    <li className="py-7 sm:py-8">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-7 items-start">
+        {/* Sharp editorial thumbnail */}
+        <div className="md:col-span-3 lg:col-span-2">
           {thumbnail ? (
-            <img
-              src={thumbnail.src}
-              alt={thumbnail.alt}
-              width={thumbnail.width}
-              height={thumbnail.height}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-contain"
-            />
+            <button
+              type="button"
+              onClick={() => setGalleryOpen(true)}
+              aria-label={`Open gallery for ${edition.name}`}
+              className="group block w-full max-w-[220px] aspect-[4/3] rounded overflow-hidden border border-border bg-surface p-1"
+            >
+              <img
+                src={thumbnail.src}
+                alt={thumbnail.alt}
+                width={thumbnail.width}
+                height={thumbnail.height}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-contain bg-white transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            </button>
           ) : (
-            <span className="px-1 text-center text-[10px] leading-tight text-text-subtle">
-              Media pending verification
-            </span>
+            <div className="w-full max-w-[220px] aspect-[4/3] rounded border border-dashed border-border-strong bg-surface flex items-center justify-center px-3 text-center">
+              <span className="text-xs text-text-subtle">Media pending verification</span>
+            </div>
           )}
         </div>
 
-        <div className="flex flex-wrap items-baseline justify-between self-center gap-x-3 gap-y-1">
-          <h3 className="font-display text-lg font-bold text-primary sm:text-xl">
-            {edition.name}
-          </h3>
-          <time className="text-xs text-text-subtle">{edition.date}</time>
-        </div>
-        <div className="col-span-2 sm:col-span-1">
+        {/* Clean ledger details */}
+        <div className="md:col-span-9 lg:col-span-10 min-w-0 space-y-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-secondary tracking-[-0.025em]">
+              {edition.name}
+            </h3>
+            <time className="text-xs sm:text-sm font-medium text-text-subtle">{edition.date}</time>
+          </div>
+
           {pending ? (
-            <p className="mt-1 text-xs leading-relaxed text-text-muted">
+            <p className="text-sm leading-relaxed text-text-muted">
               Verification pending. No unverified event details or photographs are published.
             </p>
           ) : (
-            <>
-              <p className="text-xs leading-relaxed text-text-muted">{edition.fullTitle}</p>
-              {edition.isbn && <p className="mt-1 text-[11px] text-text-subtle">ISBN: {edition.isbn}</p>}
-              {edition.associations.length > 0 && (
-                <p className="mt-1 text-[11px] leading-relaxed text-text-subtle">
-                  International partners: {edition.associations.join(' · ')}
-                </p>
-              )}
-            </>
-          )}
-        </div>
-      </article>
-
-      {edition.highlights && (
-        <dl className="mx-3 mb-3 grid grid-cols-2 divide-x divide-y divide-border border-y border-border sm:mx-4 sm:grid-cols-3 sm:divide-y-0 xl:grid-cols-5">
-          {edition.highlights.map((item) => (
-            <div key={item.label} className="px-2 py-2 sm:px-3">
-              <dt className="font-display text-base font-bold leading-tight text-secondary">{item.value}</dt>
-              <dd className="mt-0.5 text-[10px] leading-snug text-text-subtle">{item.label}</dd>
+            <div className="space-y-1.5">
+              <p className="text-sm leading-relaxed text-text-muted max-w-3xl">
+                {edition.fullTitle}
+              </p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-text-subtle">
+                {edition.isbn && <span className="tabular-nums">ISBN: {edition.isbn}</span>}
+                {edition.associations.length > 0 && (
+                  <span>International partners: {edition.associations.join(' · ')}</span>
+                )}
+              </div>
             </div>
-          ))}
-        </dl>
-      )}
+          )}
 
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border px-3 py-3 sm:px-4">
-        <ArchiveLinks edition={edition} />
-        {edition.galleryImages.length > 0 && (
-          <button
-            type="button"
-            onClick={() => setGalleryOpen(true)}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
-          >
-            <Images className="h-4 w-4" aria-hidden="true" />
-            View Gallery
-          </button>
-        )}
+          {edition.highlights && (
+            <dl className="pt-2 flex flex-wrap gap-x-8 gap-y-3 border-t border-border">
+              {edition.highlights.map((item) => (
+                <div key={item.label} className="min-w-[90px]">
+                  <dt className="font-display text-lg font-bold text-secondary tabular-nums leading-tight">
+                    {item.value}
+                  </dt>
+                  <dd className="text-xs text-text-subtle mt-0.5">{item.label}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
+            <ArchiveLinks edition={edition} />
+            {edition.galleryImages.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setGalleryOpen(true)}
+                className="btn-press inline-flex items-center gap-1.5 rounded border border-border-strong bg-white px-3 py-1.5 text-xs font-semibold text-secondary hover:border-primary hover:text-primary"
+              >
+                <Images className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>View Gallery ({edition.galleryImages.length})</span>
+              </button>
+            )}
+          </div>
+        </div>
       </div>
 
-      {galleryOpen && <ArchiveGalleryModal edition={edition} onClose={() => setGalleryOpen(false)} />}
+      {galleryOpen && (
+        <ArchiveGalleryModal edition={edition} onClose={() => setGalleryOpen(false)} />
+      )}
     </li>
   );
 }
 
 export function ConferenceArchive() {
   return (
-    <ol className="space-y-3" aria-label="Past conferences in chronological order">
+    <ol
+      className="divide-y divide-border border-y border-border"
+      aria-label="Past conferences in chronological order"
+    >
       {previousEditions.map((edition) => (
         <ArchiveEditionRow key={edition.id} edition={edition} />
       ))}

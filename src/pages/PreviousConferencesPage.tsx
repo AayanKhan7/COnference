@@ -14,7 +14,7 @@ export function PreviousConferencesPage() {
         subtitle="Celebrating research, innovation and academic collaboration."
         breadcrumbs={[{ label: 'Past Conferences' }]}
       />
-      <section className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <section className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <ConferenceArchive />
       </section>
     </>

@@ -39,14 +39,29 @@ export function CountdownStrip() {
   }, [canCountdown, dates.startDateISO]);
 
   if (!remaining) return null;
+
   return (
-    <section className="countdown" aria-label="Time until the conference">
-      <h2>Conference starts in</h2>
-      <div role="timer">
-        {Object.entries(remaining).map(([unit, value]) => (
-          <div key={unit}>
-            <strong>{String(value).padStart(2, '0')}</strong>
-            <span>{unit}</span>
+    <section className="shrink-0" aria-label="Time until the conference">
+      <p className="text-xs font-semibold text-primary mb-2 text-center lg:text-left">
+        Conference starts in
+      </p>
+      <div
+        role="timer"
+        className="flex items-baseline justify-center lg:justify-start divide-x divide-border"
+      >
+        {Object.entries(remaining).map(([unit, value], idx) => (
+          <div
+            key={unit}
+            className={`flex flex-col items-center lg:items-start ${
+              idx === 0 ? 'pr-4 sm:pr-5' : 'px-4 sm:px-5'
+            } ${idx === 3 ? 'pr-0' : ''}`}
+          >
+            <strong className="font-display text-2xl sm:text-[1.9rem] font-bold leading-none tracking-[-0.04em] text-secondary tabular-nums">
+              {String(value).padStart(2, '0')}
+            </strong>
+            <span className="text-[11px] font-medium text-text-subtle capitalize mt-1.5">
+              {unit}
+            </span>
           </div>
         ))}
       </div>

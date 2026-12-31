@@ -94,7 +94,7 @@ export function ArchiveGalleryModal({ edition, onClose }: ArchiveGalleryModalPro
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-secondary/90 p-2 sm:p-5"
+      className="backdrop-animate fixed inset-0 z-50 flex items-center justify-center bg-[#0b1624]/90 p-2 sm:p-5"
       onClick={onClose}
     >
       <div
@@ -103,22 +103,24 @@ export function ArchiveGalleryModal({ edition, onClose }: ArchiveGalleryModalPro
         aria-modal="true"
         aria-labelledby="archive-gallery-title"
         tabIndex={-1}
-        className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg border border-border bg-white"
+        className="modal-animate flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-md border border-border bg-white shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
-        <header className="flex items-center justify-between gap-3 border-b border-border bg-surface px-3 py-2.5 sm:px-5">
+        <header className="flex items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3 sm:px-6">
           <div className="min-w-0">
             <h2 id="archive-gallery-title" className="font-display text-base font-bold text-secondary sm:text-lg">
               {edition.name} Gallery
             </h2>
-            <p className="text-xs text-text-muted">{edition.date} · {edition.galleryImages.length} items</p>
+            <p className="text-xs text-text-muted tabular-nums">
+              {edition.date} · {edition.galleryImages.length} items
+            </p>
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={toggleFullscreen}
               aria-label={isFullscreen ? 'Exit full-screen gallery' : 'View gallery full screen'}
-              className="flex h-8 w-8 items-center justify-center rounded border border-border bg-white text-secondary hover:text-primary"
+              className="btn-press flex h-8 w-8 items-center justify-center rounded border border-border bg-white text-secondary hover:text-primary"
             >
               {isFullscreen
                 ? <Minimize2 className="h-4 w-4" aria-hidden="true" />
@@ -129,24 +131,25 @@ export function ArchiveGalleryModal({ edition, onClose }: ArchiveGalleryModalPro
               type="button"
               onClick={onClose}
               aria-label="Close gallery"
-              className="flex h-8 w-8 items-center justify-center rounded border border-border bg-white text-secondary hover:text-primary"
+              className="btn-press flex h-8 w-8 items-center justify-center rounded border border-border bg-white text-secondary hover:text-primary"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </header>
 
-        <div className="overflow-y-auto p-3 sm:p-5">
+        <div className="overflow-y-auto p-4 sm:p-6">
           <figure>
-            <div className="relative flex min-h-48 items-center justify-center overflow-hidden rounded bg-secondary p-2 sm:min-h-72">
+            <div className="relative flex min-h-44 items-center justify-center overflow-hidden rounded bg-[#0b1624] p-2 sm:min-h-60">
               <img
+                key={selectedPhoto.id}
                 src={selectedPhoto.src}
                 alt={selectedPhoto.alt}
                 width={selectedPhoto.width}
                 height={selectedPhoto.height}
                 loading="eager"
                 decoding="async"
-                className="max-h-[55vh] w-full object-contain"
+                className="max-h-[44vh] w-full object-contain soft-swap"
               />
               {edition.galleryImages.length > 1 && (
                 <>
@@ -154,7 +157,7 @@ export function ArchiveGalleryModal({ edition, onClose }: ArchiveGalleryModalPro
                     type="button"
                     onClick={() => step(-1)}
                     aria-label="Previous photograph"
-                    className="absolute left-2 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-secondary shadow hover:text-primary"
+                    className="btn-press absolute left-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-secondary shadow hover:text-primary"
                   >
                     <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                   </button>
@@ -162,16 +165,16 @@ export function ArchiveGalleryModal({ edition, onClose }: ArchiveGalleryModalPro
                     type="button"
                     onClick={() => step(1)}
                     aria-label="Next photograph"
-                    className="absolute right-2 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-secondary shadow hover:text-primary"
+                    className="btn-press absolute right-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-secondary shadow hover:text-primary"
                   >
                     <ChevronRight className="h-5 w-5" aria-hidden="true" />
                   </button>
                 </>
               )}
             </div>
-            <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2 text-xs text-text-muted" aria-live="polite">
-              <span>{selectedPhoto.caption}</span>
-              <span className="shrink-0 text-text-subtle">
+            <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3 text-xs sm:text-sm text-text-muted" aria-live="polite">
+              <span className="font-medium text-secondary">{selectedPhoto.caption}</span>
+              <span className="shrink-0 text-text-subtle tabular-nums">
                 {selectedPhoto.category} · {selectedIndex + 1} of {edition.galleryImages.length}
               </span>
             </figcaption>
@@ -181,24 +184,27 @@ export function ArchiveGalleryModal({ edition, onClose }: ArchiveGalleryModalPro
             <p className="mb-2 text-xs text-primary" role="status">{fullscreenError}</p>
           )}
 
-          <div className="space-y-4 border-t border-border pt-3">
+          <div className="space-y-4 border-t border-border pt-4">
             {groupedPhotos.map((group) => (
               <section key={group.category} aria-label={group.category}>
-                <h3 className="mb-2 text-[11px] font-bold uppercase tracking-wide text-text-subtle">
+                <h3 className="mb-2 text-xs font-semibold text-text-subtle">
                   {group.category}
                 </h3>
                 <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">
                   {group.photos.map((photo) => {
                     const index = edition.galleryImages.findIndex((item) => item.id === photo.id);
+                    const active = selectedIndex === index;
                     return (
                       <button
                         key={photo.id}
                         type="button"
                         onClick={() => setSelectedIndex(index)}
                         aria-label={`View ${photo.caption}`}
-                        aria-pressed={selectedIndex === index}
-                        className={`overflow-hidden rounded border bg-surface p-1 text-left ${
-                          selectedIndex === index ? 'border-primary ring-1 ring-primary' : 'border-border'
+                        aria-pressed={active}
+                        className={`btn-press overflow-hidden rounded border bg-surface p-1 text-left ${
+                          active
+                            ? 'border-primary ring-1 ring-primary'
+                            : 'border-border hover:border-border-strong'
                         }`}
                       >
                         <img
@@ -208,7 +214,7 @@ export function ArchiveGalleryModal({ edition, onClose }: ArchiveGalleryModalPro
                           height={photo.height}
                           loading="lazy"
                           decoding="async"
-                          className="aspect-[4/3] w-full object-contain"
+                          className="aspect-[4/3] w-full object-contain bg-white"
                         />
                         <span className="mt-1 block line-clamp-2 text-[10px] leading-tight text-text-muted">
                           {photo.caption}
