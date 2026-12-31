@@ -5,7 +5,7 @@ interface ConferenceWordmarkProps {
 }
 
 /**
- * Pure typographic identity for ImCReTE 2027 (no invented conference crest/logo).
+ * Editorial typographic identity for ImCReTE 2027 (no invented conference crest/logo).
  */
 export function ConferenceWordmark({
   size = 'md',
@@ -13,27 +13,28 @@ export function ConferenceWordmark({
   variant = 'dark',
 }: ConferenceWordmarkProps) {
   const titleColor = variant === 'light' ? 'text-white' : 'text-secondary';
-  const subColor = variant === 'light' ? 'text-white/65' : 'text-text-subtle';
-  const yearColor = variant === 'light' ? 'text-accent-light' : 'text-primary';
+  const subColor = variant === 'light' ? 'text-white/70' : 'text-text-subtle';
+  const yearColor = variant === 'light' ? 'text-accent' : 'text-primary';
 
   const sizeClasses =
     size === 'sm'
-      ? 'text-lg sm:text-xl'
+      ? 'text-xl sm:text-[1.35rem]'
       : size === 'lg'
         ? 'text-2xl sm:text-3xl'
-        : 'text-lg';
+        : 'text-xl';
 
   return (
     <div className="inline-flex flex-col leading-none select-none min-w-0">
-      <div className="flex items-center gap-2">
+      <div className="flex items-baseline gap-2.5">
         <span
-          className={`font-display font-extrabold tracking-[-0.035em] whitespace-nowrap ${sizeClasses} ${titleColor}`}
+          className={`font-display font-semibold tracking-[-0.028em] whitespace-nowrap ${sizeClasses} ${titleColor}`}
         >
-          ImCReTE <span className={yearColor}>2027</span>
+          ImCReTE{' '}
+          <span className={`font-normal italic ${yearColor}`}>2027</span>
         </span>
         {size !== 'sm' && (
           <span
-            className={`text-[11px] font-semibold px-2 py-0.5 rounded border ${
+            className={`text-[11px] font-semibold tracking-[0.04em] uppercase px-2 py-0.5 border ${
               variant === 'light'
                 ? 'text-accent-light border-accent/40'
                 : 'text-primary border-primary/25 bg-primary-tint'
@@ -44,7 +45,7 @@ export function ConferenceWordmark({
         )}
       </div>
       {showSubtitle && (
-        <span className={`text-[11px] font-medium mt-1.5 truncate ${subColor}`}>
+        <span className={`text-[11px] font-medium tracking-[0.015em] mt-1.5 truncate ${subColor}`}>
           4ᵗʰ International Conference · TAE Pune
         </span>
       )}

@@ -27,7 +27,7 @@ export function ArchiveDocumentModal({
       role="dialog"
       aria-modal="true"
       aria-label={`Archived preview: ${title}`}
-      className="backdrop-animate fixed inset-0 z-50 bg-[#0b1624]/90 flex items-center justify-center p-4 sm:p-6"
+      className="backdrop-animate fixed inset-0 z-50 bg-ink-deep/90 flex items-center justify-center p-4 sm:p-6"
       onClick={onClose}
     >
       <div

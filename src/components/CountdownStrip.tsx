@@ -29,25 +29,57 @@ export function CountdownStrip() {
 
   useEffect(() => {
     if (!canCountdown || !dates.startDateISO) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
     const target = dates.startDateISO;
-    const timer = window.setInterval(() => {
+    let timer: number | undefined;
+
+    const tick = () => {
       const next = calculateRemaining(target);
       setRemaining(next);
-      if (!next) window.clearInterval(timer);
-    }, 1000);
-    return () => window.clearInterval(timer);
+      if (!next && timer) {
+        window.clearInterval(timer);
+        timer = undefined;
+      }
+    };
+
+    const start = () => {
+      if (timer || document.hidden) return;
+      tick();
+      timer = window.setInterval(tick, 1000);
+    };
+
+    const stop = () => {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = undefined;
+      }
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) stop();
+      else start();
+    };
+
+    start();
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      stop();
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
   }, [canCountdown, dates.startDateISO]);
 
   if (!remaining) return null;
 
   return (
     <section className="shrink-0" aria-label="Time until the conference">
-      <p className="text-xs font-semibold text-primary mb-2 text-center lg:text-left">
-        Conference starts in
+      <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-primary mb-2 text-center lg:text-left">
+        Commences in · {dates.displayText}
       </p>
       <div
         role="timer"
-        className="flex items-baseline justify-center lg:justify-start divide-x divide-border"
+        aria-live="off"
+        className="flex items-baseline justify-center lg:justify-start divide-x divide-border-strong/80"
       >
         {Object.entries(remaining).map(([unit, value], idx) => (
           <div
@@ -56,10 +88,10 @@ export function CountdownStrip() {
               idx === 0 ? 'pr-4 sm:pr-5' : 'px-4 sm:px-5'
             } ${idx === 3 ? 'pr-0' : ''}`}
           >
-            <strong className="font-display text-2xl sm:text-[1.9rem] font-bold leading-none tracking-[-0.04em] text-secondary tabular-nums">
+            <strong className="font-display text-[1.75rem] sm:text-[2.1rem] font-semibold leading-none tracking-[-0.03em] text-secondary tabular-nums">
               {String(value).padStart(2, '0')}
             </strong>
-            <span className="text-[11px] font-medium text-text-subtle capitalize mt-1.5">
+            <span className="text-[11px] font-medium uppercase tracking-[0.05em] text-text-subtle mt-1.5">
               {unit}
             </span>
           </div>

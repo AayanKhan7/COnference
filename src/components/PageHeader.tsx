@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 
@@ -10,13 +11,18 @@ interface PageHeaderProps {
   title: string;
   subtitle: string;
   breadcrumbs: BreadcrumbItem[];
+  eyebrow?: string;
+  meta?: ReactNode;
 }
 
-export function PageHeader({ title, subtitle, breadcrumbs }: PageHeaderProps) {
+export function PageHeader({ title, subtitle, breadcrumbs, eyebrow, meta }: PageHeaderProps) {
   return (
-    <section className="relative bg-secondary text-white border-b border-primary/40">
-      <div className="container-wide py-11 sm:py-14">
-        <nav aria-label="Breadcrumb" className="mb-5">
+    <section className="relative overflow-hidden bg-secondary text-white border-b border-accent/35">
+      <div className="pointer-events-none absolute inset-0 bg-monograph-grid opacity-60" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-primary via-accent/60 to-transparent" aria-hidden="true" />
+
+      <div className="relative container-page py-12 sm:py-16">
+        <nav aria-label="Breadcrumb" className="mb-6">
           <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-white/65">
             <li>
               <Link to="/" className="hover:text-white transition-colors">
@@ -31,20 +37,31 @@ export function PageHeader({ title, subtitle, breadcrumbs }: PageHeaderProps) {
                     {crumb.label}
                   </Link>
                 ) : (
-                  <span className="text-white font-medium">{crumb.label}</span>
+                  <span className="text-accent-light font-medium">{crumb.label}</span>
                 )}
               </li>
             ))}
           </ol>
         </nav>
 
-        <div className="max-w-3xl space-y-2.5">
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-bold leading-[1.12] tracking-[-0.032em] text-white">
-            {title}
-          </h1>
-          <p className="text-sm sm:text-base text-white/75 leading-relaxed max-w-2xl">
-            {subtitle}
-          </p>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="max-w-3xl space-y-3 hero-enter">
+            {eyebrow && (
+              <p className="editorial-index editorial-index-light">{eyebrow}</p>
+            )}
+            <h1 className="font-display text-[clamp(2.15rem,4vw,3.25rem)] font-medium leading-[1.06] tracking-[-0.028em] text-white">
+              {title}
+            </h1>
+            <p className="text-sm sm:text-base text-white/76 leading-relaxed max-w-2xl">
+              {subtitle}
+            </p>
+          </div>
+
+          {meta && (
+            <div className="shrink-0 hero-enter-delay-1">
+              {meta}
+            </div>
+          )}
         </div>
       </div>
     </section>

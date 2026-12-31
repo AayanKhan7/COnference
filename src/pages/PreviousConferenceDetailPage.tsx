@@ -18,14 +18,14 @@ export function PreviousConferenceDetailPage() {
           title="Conference Record Not Found"
           description="The requested historical conference record could not be found."
         />
-        <section className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center space-y-5">
-          <h1 className="font-display text-3xl font-bold text-secondary">
+        <section className="container-page py-20 text-center space-y-5">
+          <h1 className="font-display text-3xl font-semibold text-secondary">
             Conference Record Not Found
           </h1>
           <div>
             <Link
               to="/previous-conferences"
-              className="btn-press inline-flex items-center gap-2 rounded-md border border-border bg-white px-5 py-2.5 text-sm font-semibold text-primary hover:border-primary/40"
+              className="btn-press inline-flex items-center gap-2 rounded-[3px] border border-border-strong bg-white px-5 py-2.5 text-sm font-semibold text-primary hover:border-primary"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               Back to Past Conferences
@@ -45,6 +45,7 @@ export function PreviousConferenceDetailPage() {
         description={`${edition.fullTitle} (${edition.date}), archived by Trinity Academy of Engineering.`}
       />
       <PageHeader
+        eyebrow="Archived Edition"
         title={edition.name}
         subtitle={edition.fullTitle}
         breadcrumbs={[
@@ -52,11 +53,11 @@ export function PreviousConferenceDetailPage() {
           { label: edition.name },
         ]}
       />
-      <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-6">
-        <article className="rounded-md border border-border bg-white p-6 sm:p-8 space-y-6">
+      <div className="container-page py-[var(--space-section-sm)] space-y-6">
+        <article className="rounded-[3px] border border-border-strong/70 bg-white p-6 sm:p-9 space-y-6">
           {edition.recordStatus === 'pending-confirmation' && (
             <p
-              className="rounded-md border border-border bg-surface px-4 py-3 text-sm text-text-muted"
+              className="rounded-[3px] border border-border bg-surface px-4 py-3 text-sm text-text-muted"
               role="status"
             >
               Verification pending. No unverified event details, proceedings or photographs are
@@ -64,16 +65,16 @@ export function PreviousConferenceDetailPage() {
             </p>
           )}
           <div className="flex flex-wrap gap-2.5 text-xs font-semibold">
-            <time className="inline-flex items-center rounded-full bg-surface border border-border px-3 py-1 text-secondary">
+            <time className="inline-flex items-center rounded-[2px] bg-surface border border-border px-3 py-1 text-secondary tabular-nums">
               {edition.date}
             </time>
             {edition.mode && (
-              <span className="inline-flex items-center rounded-full bg-surface border border-border px-3 py-1 text-text-muted">
+              <span className="inline-flex items-center rounded-[2px] bg-surface border border-border px-3 py-1 text-text-muted">
                 {edition.mode}
               </span>
             )}
             {edition.isbn && (
-              <span className="inline-flex items-center rounded-full bg-primary-tint border border-primary/20 px-3 py-1 text-primary tabular-nums">
+              <span className="inline-flex items-center rounded-[2px] bg-primary-tint border border-primary/20 px-3 py-1 text-primary tabular-nums">
                 ISBN: {edition.isbn}
               </span>
             )}
@@ -88,13 +89,13 @@ export function PreviousConferenceDetailPage() {
           )}
 
           {edition.highlights && (
-            <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-2">
+            <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 pt-2">
               {edition.highlights.map((item) => (
                 <div
                   key={item.label}
-                  className="rounded-md bg-surface border border-border p-4 space-y-1"
+                  className="rounded-[3px] bg-surface border border-border p-4 space-y-1"
                 >
-                  <dt className="font-display text-xl font-bold text-secondary tabular-nums">
+                  <dt className="font-display text-2xl font-semibold text-secondary tabular-nums">
                     {item.value}
                   </dt>
                   <dd className="text-xs text-text-subtle leading-snug">{item.label}</dd>
@@ -109,7 +110,7 @@ export function PreviousConferenceDetailPage() {
                 href={edition.proceedingsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-press inline-flex items-center gap-1.5 rounded-md bg-primary hover:bg-primary-dark px-4 py-2.5 text-white"
+                className="btn-press inline-flex items-center gap-1.5 rounded-[3px] bg-primary hover:bg-primary-dark px-5 py-2.5 text-white"
               >
                 View Proceedings <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
@@ -119,7 +120,7 @@ export function PreviousConferenceDetailPage() {
                 href={edition.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-press inline-flex items-center gap-1.5 rounded-md border border-border bg-white hover:border-primary/40 px-4 py-2.5 text-secondary hover:text-primary"
+                className="btn-press inline-flex items-center gap-1.5 rounded-[3px] border border-border-strong bg-white hover:border-primary px-5 py-2.5 text-secondary hover:text-primary"
               >
                 Official conference record <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
@@ -128,7 +129,7 @@ export function PreviousConferenceDetailPage() {
               <button
                 type="button"
                 onClick={() => setGalleryOpen(true)}
-                className="btn-press inline-flex items-center gap-2 rounded-md border border-border bg-surface hover:border-primary/40 hover:bg-primary-tint px-4 py-2.5 text-primary"
+                className="btn-press inline-flex items-center gap-2 rounded-[3px] border border-border-strong bg-surface hover:border-primary hover:bg-primary-tint px-5 py-2.5 text-primary"
               >
                 <Images className="w-4 h-4" aria-hidden="true" />
                 View Gallery ({edition.galleryImages.length})

@@ -94,7 +94,7 @@ export function ArchiveGalleryModal({ edition, onClose }: ArchiveGalleryModalPro
 
   return (
     <div
-      className="backdrop-animate fixed inset-0 z-50 flex items-center justify-center bg-[#0b1624]/90 p-2 sm:p-5"
+      className="backdrop-animate fixed inset-0 z-50 flex items-center justify-center bg-ink-deep/92 p-2 sm:p-5"
       onClick={onClose}
     >
       <div
@@ -140,7 +140,7 @@ export function ArchiveGalleryModal({ edition, onClose }: ArchiveGalleryModalPro
 
         <div className="overflow-y-auto p-4 sm:p-6">
           <figure>
-            <div className="relative flex min-h-44 items-center justify-center overflow-hidden rounded bg-[#0b1624] p-2 sm:min-h-60">
+            <div className="relative flex min-h-44 items-center justify-center overflow-hidden rounded-[3px] bg-ink-deep p-2 sm:min-h-60">
               <img
                 key={selectedPhoto.id}
                 src={selectedPhoto.src}

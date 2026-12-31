@@ -10,12 +10,13 @@ export function PreviousConferencesPage() {
         description="A verified chronological archive of conferences hosted by Trinity Academy of Engineering."
       />
       <PageHeader
+        eyebrow="Institutional Legacy"
         title="Past Conferences"
-        subtitle="Celebrating research, innovation and academic collaboration."
+        subtitle="Verified proceedings, ISBN records, and event photography across previous editions."
         breadcrumbs={[{ label: 'Past Conferences' }]}
       />
-      <section className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <ConferenceArchive />
+      <section className="container-page py-[var(--space-section-sm)]">
+        <ConferenceArchive defaultMode="ledger" />
       </section>
     </>
   );

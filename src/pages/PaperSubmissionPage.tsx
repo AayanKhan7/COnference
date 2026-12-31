@@ -14,13 +14,14 @@ export function PaperSubmissionPage() {
         description="Paper submission workflow, portal availability, and author checklist for ImCReTE 2027 at TAE Pune."
       />
       <PageHeader
+        eyebrow="Authors"
         title="Paper Submission"
         subtitle="Check whether submissions are open and what to prepare before you upload your paper."
         breadcrumbs={[{ label: 'Authors' }, { label: 'Paper Submission' }]}
       />
 
-      <div className="container-wide py-12 lg:py-16 space-y-12">
-        <section className="border border-primary/25 rounded-md p-6 sm:p-8 bg-primary-tint/55 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div className="container-page py-[var(--space-section-sm)] space-y-12">
+        <section className="border border-primary/25 border-l-2 border-l-primary rounded-[3px] p-6 sm:p-8 bg-primary-tint flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-primary">
               {submissionUrl ? (
@@ -95,9 +96,9 @@ export function PaperSubmissionPage() {
             ].map((item) => (
               <div
                 key={item.step}
-                className="bg-white border border-border rounded-md p-6 space-y-2.5"
+                className="bg-white border border-border-strong/70 rounded-[3px] p-6 space-y-2.5"
               >
-                <span className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-secondary text-white text-xs font-bold tabular-nums">
+                <span className="font-display italic text-xl font-semibold text-primary tabular-nums block">
                   {item.step}
                 </span>
                 <h3 className="font-display text-base font-bold text-secondary pt-1">

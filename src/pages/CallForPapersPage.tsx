@@ -14,12 +14,13 @@ export function CallForPapersPage() {
         description={`Call for Papers for ${conferenceConfig.shortName} (${dates.displayText}) at Trinity Academy of Engineering, Pune.`}
       />
       <PageHeader
+        eyebrow="Call for Submissions"
         title="Call for Papers"
         subtitle="Original, unpublished contributions are invited from researchers, students, and practising engineers."
         breadcrumbs={[{ label: 'Program' }, { label: 'Call for Papers' }]}
       />
 
-      <div className="container-wide py-12 lg:py-16">
+      <div className="container-page py-[var(--space-section-sm)]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-8 min-w-0 space-y-10">
             <section className="space-y-4">
@@ -88,7 +89,7 @@ export function CallForPapersPage() {
           </div>
 
           <aside className="lg:col-span-4 min-w-0 lg:sticky lg:top-24">
-            <div className="border border-border rounded-md p-6 bg-surface space-y-5">
+            <div className="border border-border-strong/70 rounded-[3px] p-6 sm:p-7 bg-white space-y-5">
               <h2 className="font-display text-lg font-bold text-secondary pb-3 border-b border-border">
                 Submission summary
               </h2>

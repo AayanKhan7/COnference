@@ -28,15 +28,15 @@ export function AnnouncementsBar() {
         aria-live="polite"
         aria-atomic="true"
       >
-        <div className="flex flex-wrap items-center gap-2.5 mb-1">
-          <span className="text-xs font-semibold text-primary">
-            Announcements
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1.5">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-primary">
+            Notice
           </span>
-          <span className="text-xs text-text-subtle">
+          <span className="text-[11px] font-semibold text-accent-ink border border-accent-ink/25 bg-accent-tint/70 px-1.5 py-0.5 rounded-[2px]">
             {current.dateLabel}
           </span>
           <span className="text-xs text-text-subtle tabular-nums ml-auto sm:ml-0">
-            {activeIndex + 1} of {announcements.length}
+            {String(activeIndex + 1).padStart(2, '0')} / {String(announcements.length).padStart(2, '0')}
           </span>
         </div>
         <Link
@@ -57,7 +57,7 @@ export function AnnouncementsBar() {
             type="button"
             onClick={handlePrev}
             aria-label="Previous announcement"
-            className="btn-press grid place-items-center w-9 h-9 rounded-full border border-border bg-white text-secondary hover:border-primary hover:text-primary"
+            className="btn-press grid place-items-center w-9 h-9 rounded-[3px] border border-border-strong bg-white text-secondary hover:border-primary hover:text-primary"
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -65,7 +65,7 @@ export function AnnouncementsBar() {
             type="button"
             onClick={handleNext}
             aria-label="Next announcement"
-            className="btn-press grid place-items-center w-9 h-9 rounded-full border border-border bg-white text-secondary hover:border-primary hover:text-primary"
+            className="btn-press grid place-items-center w-9 h-9 rounded-[3px] border border-border-strong bg-white text-secondary hover:border-primary hover:text-primary"
           >
             <ChevronRight className="w-4 h-4" aria-hidden="true" />
           </button>
